@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>interACTIVE EDUCATION – Chapter 6: Anatomy of Flowering Plants | NEET Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --navy:   #0d2137;
+    --navy2:  #122840;
+    --teal:   #1a9e8f;
+    --teal2:  #14b8a6;
+    --orange: #f07c35;
+    --orange2:#f59e0b;
+    --white:  #f8fafc;
+    --card:   #ffffff;
+    --border: #dde6ed;
+    --correct-bg: #d4f5e2;
+    --correct-bd: #27ae60;
+    --wrong-bg:   #fde8e8;
+    --wrong-bd:   #cb4335;
+    --text:   #1e293b;
+    --muted:  #64748b;
+    --shadow: 0 4px 20px rgba(13,33,55,0.10);
+    --shadow2: 0 2px 8px rgba(13,33,55,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: linear-gradient(135deg, #e8f5f3 0%, #f0f7ff 50%, #fef9f0 100%);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 3rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0e3a5c 60%, #0d4a40 100%);
+    color: #fff;
+    text-align: center;
+    padding: 2.4rem 1.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(26,158,143,.04) 0px, rgba(26,158,143,.04) 1px, transparent 1px, transparent 14px);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    letter-spacing: 0.12em;
+    color: var(--teal2);
+    text-transform: uppercase;
+  }
+  header h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.70);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+  .header-badge {
+    margin-top: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 700;
+    background: rgba(255,255,255,0.13);
+    color: var(--orange2);
+    display: inline-block;
+    padding: 0.45rem 1.4rem;
+    border-radius: 30px;
+    border: 1px solid rgba(240,124,53,.4);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 2.5rem auto 0;
+    padding: 0 1.2rem 2rem;
+  }
+
+  /* ── RULES CARD ── */
+  .rules-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.4rem 1.8rem;
+    border-left: 5px solid var(--teal);
+    box-shadow: var(--shadow);
+    margin-bottom: 2.2rem;
+  }
+  .rules-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .rules-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .rules-card .scoring {
+    display: flex; gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap;
+  }
+  .score-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+  .score-pill.correct { background: #d4f5e2; color: #186a3b; border: 1px solid #27ae60; }
+  .score-pill.wrong   { background: #fde8e8; color: #922b21; border: 1px solid #cb4335; }
+
+  /* ── SECTION ── */
+  .section-container {
+    margin-bottom: 2.4rem;
+  }
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.82rem, 2.2vw, 0.96rem);
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy2), var(--teal));
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px 10px 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 3px solid var(--orange);
+  }
+
+  /* ── QUESTION BLOCK ── */
+  .question-block {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    padding: 1.4rem 1.6rem 1.2rem;
+    margin-bottom: 0.5rem;
+    box-shadow: var(--shadow2);
+    transition: border-color 0.2s;
+  }
+  .question-block + .question-block {
+    border-radius: 12px;
+    margin-top: 0.8rem;
+  }
+  .question-block:not(:first-of-type) { border-radius: 12px; }
+  .question-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .question-text {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  /* ── OPTIONS ── */
+  .options-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.1rem; }
+  .option-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+    background: #f8fafc;
+  }
+  .option-item label:hover { background: #e8f5f3; border-color: var(--teal2); }
+  .option-item input[type="radio"] {
+    margin-top: 2px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+  }
+
+  /* ── LOCKED STATES ── */
+  .option-item.correct label {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct-bd) !important;
+    color: #145a32;
+    font-weight: 600;
+  }
+  .option-item.wrong label {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong-bd) !important;
+    color: #7b241c;
+    font-weight: 600;
+  }
+  .option-item.locked label { cursor: not-allowed; }
+  .question-block.locked { border-color: #c8d6df; }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-btn {
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .submit-btn:hover { opacity: 0.87; transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  /* ── FEEDBACK ── */
+  .feedback-message {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .feedback-message.show { display: block; }
+  .feedback-message.correct-fb {
+    background: #eafaf1;
+    border-left: 4px solid var(--correct-bd);
+    color: #145a32;
+  }
+  .feedback-message.wrong-fb {
+    background: #fdf2f2;
+    border-left: 4px solid var(--wrong-bd);
+    color: #7b241c;
+  }
+  .feedback-message strong { font-weight: 700; }
+
+  /* ── FLOATING DASHBOARD ── */
+  .score-dashboard {
+    position: fixed;
+    top: 120px; right: 18px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 1rem 1.2rem 1.1rem;
+    min-width: 175px;
+    box-shadow: 0 8px 30px rgba(13,33,55,0.35);
+    z-index: 999;
+    border: 1px solid rgba(26,158,143,0.25);
+  }
+  .score-dashboard h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal2);
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.55rem;
+  }
+  .score-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    margin-bottom: 0.55rem;
+    gap: 0.5rem;
+  }
+  .score-metric span:first-child { color: rgba(255,255,255,0.65); font-size: 0.78rem; }
+  .score-metric span:last-child  { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; }
+  .score-total {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .score-total span:last-child { color: var(--orange2); font-size: 1rem !important; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 1.6rem 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 660px) {
+    .score-dashboard {
+      top: auto; bottom: 12px; right: 10px; left: 10px;
+      display: flex; flex-direction: row; flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      min-width: unset;
+      border-radius: 12px;
+    }
+    .score-dashboard h4 { width: 100%; margin-bottom: 0.4rem; }
+    .score-metric { flex: 1 1 40%; min-width: 110px; margin-bottom: 0.3rem; }
+    body { padding-bottom: 8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>interACTIVE EDUCATION</h1>
+  <h2>By Dr. Shobhit Saxena</h2>
+  <div class="header-badge">Chapter 6 – Anatomy of Flowering Plants &nbsp;|&nbsp; Complete Line-by-Line NEET Database</div>
+</header>
+
+<div class="container">
+
+  <div class="rules-card">
+    <h3>Exhaustive Line-by-Line Review Database</h3>
+    <p>Every conceptual assertion in NCERT Chapter 6 has been systematically isolated into a testing prompt. Questions are grouped by PDF sub-headings. Assessment is instantaneous upon submitting each individual question block. Options are locked after submission.</p>
+    <div class="scoring">
+      <span class="score-pill correct">✔ Correct → +4 Marks</span>
+      <span class="score-pill wrong">✘ Wrong → −1 Mark</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1 – Chapter Introduction & Overview
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ Chapter Introduction & Overview</h3>
+
+    <div class="question-block" id="qblock-1">
+      <div class="question-number">Q1</div>
+      <div class="question-text">The study of the internal structure of plants is called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q1" value="A">A) Morphology</label></li>
+        <li class="option-item"><label><input type="radio" name="q1" value="B">B) Anatomy</label></li>
+        <li class="option-item"><label><input type="radio" name="q1" value="C">C) Physiology</label></li>
+        <li class="option-item"><label><input type="radio" name="q1" value="D">D) Taxonomy</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(1,'B','The textbook explicitly states: \"Study of internal structure of plants is called anatomy.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-1"></div>
+    </div>
+
+    <div class="question-block" id="qblock-2">
+      <div class="question-number">Q2</div>
+      <div class="question-text">In plants, cells are organised into tissues, and tissues are organised into:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q2" value="A">A) Organelles</label></li>
+        <li class="option-item"><label><input type="radio" name="q2" value="B">B) Systems</label></li>
+        <li class="option-item"><label><input type="radio" name="q2" value="C">C) Organs</label></li>
+        <li class="option-item"><label><input type="radio" name="q2" value="D">D) Organisms</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(2,'C','The text states cells are organised into tissues and tissues are organised into organs.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-2"></div>
+    </div>
+
+    <div class="question-block" id="qblock-3">
+      <div class="question-number">Q3</div>
+      <div class="question-text">Within angiosperms, which two groups show anatomical differences from each other?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q3" value="A">A) Gymnosperms and Angiosperms</label></li>
+        <li class="option-item"><label><input type="radio" name="q3" value="B">B) Monocots and Dicots</label></li>
+        <li class="option-item"><label><input type="radio" name="q3" value="C">C) Pteridophytes and Bryophytes</label></li>
+        <li class="option-item"><label><input type="radio" name="q3" value="D">D) Herbs and Shrubs</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(3,'B','The chapter states: \"Within angiosperms, the monocots and dicots are also seen to be anatomically different.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-3"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2 – 6.1 The Tissue System
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.1 – The Tissue System</h3>
+
+    <div class="question-block" id="qblock-4">
+      <div class="question-number">Q4</div>
+      <div class="question-text">How many types of tissue systems exist in plants based on structure and location?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q4" value="A">A) Two</label></li>
+        <li class="option-item"><label><input type="radio" name="q4" value="B">B) Four</label></li>
+        <li class="option-item"><label><input type="radio" name="q4" value="C">C) Three</label></li>
+        <li class="option-item"><label><input type="radio" name="q4" value="D">D) Five</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(4,'C','The text states: \"On the basis of their structure and location, there are three types of tissue systems.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-4"></div>
+    </div>
+
+    <div class="question-block" id="qblock-5">
+      <div class="question-number">Q5</div>
+      <div class="question-text">Which of the following is NOT one of the three tissue systems in plants?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q5" value="A">A) Epidermal tissue system</label></li>
+        <li class="option-item"><label><input type="radio" name="q5" value="B">B) Ground tissue system</label></li>
+        <li class="option-item"><label><input type="radio" name="q5" value="C">C) Vascular tissue system</label></li>
+        <li class="option-item"><label><input type="radio" name="q5" value="D">D) Meristematic tissue system</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(5,'D','The three systems are epidermal, ground (fundamental) and vascular (conducting). Meristematic tissue system is not listed as one of the three location-based tissue systems.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-5"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 3 – 6.1.1 Epidermal Tissue System
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.1.1 – Epidermal Tissue System</h3>
+
+    <div class="question-block" id="qblock-6">
+      <div class="question-number">Q6</div>
+      <div class="question-text">The epidermal tissue system comprises epidermal cells, stomata, and the epidermal appendages. Which of the following are epidermal appendages?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q6" value="A">A) Guard cells and subsidiary cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q6" value="B">B) Trichomes and hairs</label></li>
+        <li class="option-item"><label><input type="radio" name="q6" value="C">C) Cuticle and stomata</label></li>
+        <li class="option-item"><label><input type="radio" name="q6" value="D">D) Parenchyma and collenchyma</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(6,'B','The text specifies: \"the epidermal appendages – the trichomes and hairs.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-6"></div>
+    </div>
+
+    <div class="question-block" id="qblock-7">
+      <div class="question-number">Q7</div>
+      <div class="question-text">The epidermis is the outermost layer of the primary plant body. It is usually:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q7" value="A">A) Double-layered</label></li>
+        <li class="option-item"><label><input type="radio" name="q7" value="B">B) Single-layered</label></li>
+        <li class="option-item"><label><input type="radio" name="q7" value="C">C) Triple-layered</label></li>
+        <li class="option-item"><label><input type="radio" name="q7" value="D">D) Multi-layered</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(7,'B','The text explicitly states: \"Epidermis is usually single-layered.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-7"></div>
+    </div>
+
+    <div class="question-block" id="qblock-8">
+      <div class="question-number">Q8</div>
+      <div class="question-text">Epidermal cells are parenchymatous. Which of the following correctly describes their cytology?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q8" value="A">A) Large cytoplasm and small vacuole</label></li>
+        <li class="option-item"><label><input type="radio" name="q8" value="B">B) Small amount of cytoplasm lining the cell wall and a large vacuole</label></li>
+        <li class="option-item"><label><input type="radio" name="q8" value="C">C) No vacuole and abundant cytoplasm</label></li>
+        <li class="option-item"><label><input type="radio" name="q8" value="D">D) Cytoplasm filling the entire cell</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(8,'B','The text states: \"Epidermal cells are parenchymatous with a small amount of cytoplasm lining the cell wall and a large vacuole.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-8"></div>
+    </div>
+
+    <div class="question-block" id="qblock-9">
+      <div class="question-number">Q9</div>
+      <div class="question-text">The waxy thick layer called the cuticle on the outside of the epidermis prevents loss of water. Where is the cuticle ABSENT?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q9" value="A">A) Stems</label></li>
+        <li class="option-item"><label><input type="radio" name="q9" value="B">B) Leaves</label></li>
+        <li class="option-item"><label><input type="radio" name="q9" value="C">C) Roots</label></li>
+        <li class="option-item"><label><input type="radio" name="q9" value="D">D) Fruits</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(9,'C','The text states: \"Cuticle is absent in roots.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-9"></div>
+    </div>
+
+    <div class="question-block" id="qblock-10">
+      <div class="question-number">Q10</div>
+      <div class="question-text">Stomata regulate the processes of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q10" value="A">A) Photosynthesis and respiration only</label></li>
+        <li class="option-item"><label><input type="radio" name="q10" value="B">B) Transpiration and gaseous exchange</label></li>
+        <li class="option-item"><label><input type="radio" name="q10" value="C">C) Water absorption and mineral uptake</label></li>
+        <li class="option-item"><label><input type="radio" name="q10" value="D">D) Food storage and translocation</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(10,'B','The text states: \"Stomata regulate the process of transpiration and gaseous exchange.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-10"></div>
+    </div>
+
+    <div class="question-block" id="qblock-11">
+      <div class="question-number">Q11</div>
+      <div class="question-text">Each stoma is composed of two cells that enclose the stomatal pore. What are these cells called?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q11" value="A">A) Subsidiary cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q11" value="B">B) Epidermal cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q11" value="C">C) Guard cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q11" value="D">D) Bulliform cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(11,'C','The text states: \"Each stoma is composed of two bean-shaped cells known as guard cells which enclose stomatal pore.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-11"></div>
+    </div>
+
+    <div class="question-block" id="qblock-12">
+      <div class="question-number">Q12</div>
+      <div class="question-text">In most plants, guard cells are bean-shaped. In grasses specifically, guard cells are:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q12" value="A">A) Bean-shaped</label></li>
+        <li class="option-item"><label><input type="radio" name="q12" value="B">B) Dumb-bell shaped</label></li>
+        <li class="option-item"><label><input type="radio" name="q12" value="C">C) Spherical</label></li>
+        <li class="option-item"><label><input type="radio" name="q12" value="D">D) Elongated cylindrical</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(12,'B','The text states: \"In grasses, the guard cells are dumb-bell shaped.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-12"></div>
+    </div>
+
+    <div class="question-block" id="qblock-13">
+      <div class="question-number">Q13</div>
+      <div class="question-text">Regarding the wall thickness of guard cells, which of the following statements is CORRECT?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q13" value="A">A) Outer walls (away from stomatal pore) are thickened; inner walls (towards pore) are thin</label></li>
+        <li class="option-item"><label><input type="radio" name="q13" value="B">B) Outer walls are thin; inner walls (towards pore) are highly thickened</label></li>
+        <li class="option-item"><label><input type="radio" name="q13" value="C">C) Both walls are equally thickened</label></li>
+        <li class="option-item"><label><input type="radio" name="q13" value="D">D) Both walls are uniformly thin</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(13,'B','The text states: \"The outer walls of guard cells (away from the stomatal pore) are thin and the inner walls (towards the stomatal pore) are highly thickened.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-13"></div>
+    </div>
+
+    <div class="question-block" id="qblock-14">
+      <div class="question-number">Q14</div>
+      <div class="question-text">Which organelle do guard cells possess that allows them to regulate opening and closing of stomata?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q14" value="A">A) Mitochondria</label></li>
+        <li class="option-item"><label><input type="radio" name="q14" value="B">B) Ribosomes</label></li>
+        <li class="option-item"><label><input type="radio" name="q14" value="C">C) Chloroplasts</label></li>
+        <li class="option-item"><label><input type="radio" name="q14" value="D">D) Golgi bodies</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(14,'C','The text states: \"The guard cells possess chloroplasts and regulate the opening and closing of stomata.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-14"></div>
+    </div>
+
+    <div class="question-block" id="qblock-15">
+      <div class="question-number">Q15</div>
+      <div class="question-text">Epidermal cells near guard cells that are specialised in shape and size are called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q15" value="A">A) Accessory cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q15" value="B">B) Subsidiary cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q15" value="C">C) Companion cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q15" value="D">D) Guard mother cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(15,'B','The text states: \"a few epidermal cells, in the vicinity of the guard cells become specialised in their shape and size and are known as subsidiary cells.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-15"></div>
+    </div>
+
+    <div class="question-block" id="qblock-16">
+      <div class="question-number">Q16</div>
+      <div class="question-text">The stomatal apparatus is defined as the combination of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q16" value="A">A) Guard cells and epidermal cells only</label></li>
+        <li class="option-item"><label><input type="radio" name="q16" value="B">B) Stomatal pore and cuticle only</label></li>
+        <li class="option-item"><label><input type="radio" name="q16" value="C">C) Stomatal aperture, guard cells and surrounding subsidiary cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q16" value="D">D) Guard cells, subsidiary cells and cuticle</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(16,'C','The text defines stomatal apparatus as: \"The stomatal aperture, guard cells and the surrounding subsidiary cells are together called stomatal apparatus.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-16"></div>
+    </div>
+
+    <div class="question-block" id="qblock-17">
+      <div class="question-number">Q17</div>
+      <div class="question-text">Root hairs are unicellular elongations of epidermal cells. Their primary function is to:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q17" value="A">A) Provide mechanical support to roots</label></li>
+        <li class="option-item"><label><input type="radio" name="q17" value="B">B) Absorb water and minerals from the soil</label></li>
+        <li class="option-item"><label><input type="radio" name="q17" value="C">C) Prevent water loss by transpiration</label></li>
+        <li class="option-item"><label><input type="radio" name="q17" value="D">D) Store food materials</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(17,'B','The text states: \"root hairs are unicellular elongations of the epidermal cells and help absorb water and minerals from the soil.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-17"></div>
+    </div>
+
+    <div class="question-block" id="qblock-18">
+      <div class="question-number">Q18</div>
+      <div class="question-text">Trichomes are epidermal hairs found on the stem. In the shoot system, trichomes are usually:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q18" value="A">A) Unicellular and unbranched</label></li>
+        <li class="option-item"><label><input type="radio" name="q18" value="B">B) Multicellular; may be branched or unbranched and soft or stiff; may be secretory</label></li>
+        <li class="option-item"><label><input type="radio" name="q18" value="C">C) Always branched and secretory</label></li>
+        <li class="option-item"><label><input type="radio" name="q18" value="D">D) Multicellular but always non-secretory</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(18,'B','The text states trichomes in shoot system are usually multicellular; they may be branched or unbranched and soft or stiff and may even be secretory.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-18"></div>
+    </div>
+
+    <div class="question-block" id="qblock-19">
+      <div class="question-number">Q19</div>
+      <div class="question-text">The functional role of trichomes in plants is to:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q19" value="A">A) Facilitate gaseous exchange</label></li>
+        <li class="option-item"><label><input type="radio" name="q19" value="B">B) Prevent water loss due to transpiration</label></li>
+        <li class="option-item"><label><input type="radio" name="q19" value="C">C) Absorb water from the atmosphere</label></li>
+        <li class="option-item"><label><input type="radio" name="q19" value="D">D) Carry out photosynthesis</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(19,'B','The text states: \"The trichomes help in preventing water loss due to transpiration.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-19"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 4 – 6.1.2 Ground Tissue System
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.1.2 – The Ground Tissue System</h3>
+
+    <div class="question-block" id="qblock-20">
+      <div class="question-number">Q20</div>
+      <div class="question-text">The ground tissue consists of all tissues EXCEPT:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q20" value="A">A) Parenchyma and collenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q20" value="B">B) Epidermis and vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q20" value="C">C) Sclerenchyma and parenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q20" value="D">D) Pith and medullary rays</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(20,'B','The text states: \"All tissues except epidermis and vascular bundles constitute the ground tissue.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-20"></div>
+    </div>
+
+    <div class="question-block" id="qblock-21">
+      <div class="question-number">Q21</div>
+      <div class="question-text">Parenchymatous cells of the ground tissue are usually present in cortex, pericycle, pith and medullary rays. In leaves, the ground tissue consists of thin-walled chloroplast-containing cells called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q21" value="A">A) Endodermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q21" value="B">B) Pericycle</label></li>
+        <li class="option-item"><label><input type="radio" name="q21" value="C">C) Mesophyll</label></li>
+        <li class="option-item"><label><input type="radio" name="q21" value="D">D) Hypodermis</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(21,'C','The text states: \"In leaves, the ground tissue consists of thin-walled chloroplast containing cells and is called mesophyll.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-21"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 5 – 6.1.3 Vascular Tissue System
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.1.3 – The Vascular Tissue System</h3>
+
+    <div class="question-block" id="qblock-22">
+      <div class="question-number">Q22</div>
+      <div class="question-text">Xylem and phloem together constitute:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q22" value="A">A) Ground tissue</label></li>
+        <li class="option-item"><label><input type="radio" name="q22" value="B">B) Vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q22" value="C">C) Epidermal tissue system</label></li>
+        <li class="option-item"><label><input type="radio" name="q22" value="D">D) Stele</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(22,'B','The text states: \"The xylem and phloem together constitute vascular bundles.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-22"></div>
+    </div>
+
+    <div class="question-block" id="qblock-23">
+      <div class="question-number">Q23</div>
+      <div class="question-text">In dicotyledonous stems, cambium is present between phloem and xylem. Such vascular bundles that can form secondary xylem and phloem are called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q23" value="A">A) Closed vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q23" value="B">B) Radial vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q23" value="C">C) Open vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q23" value="D">D) Conjoint vascular bundles</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(23,'C','The text states dicot bundles with cambium possess ability to form secondary tissues \"and hence are called open vascular bundles.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-23"></div>
+    </div>
+
+    <div class="question-block" id="qblock-24">
+      <div class="question-number">Q24</div>
+      <div class="question-text">In monocotyledons, vascular bundles have no cambium. These are therefore referred to as:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q24" value="A">A) Open bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q24" value="B">B) Radial bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q24" value="C">C) Closed bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q24" value="D">D) Conjoint closed open bundles</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(24,'C','The text states: \"the vascular bundles have no cambium present in them. Hence, since they do not form secondary tissues they are referred to as closed.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-24"></div>
+    </div>
+
+    <div class="question-block" id="qblock-25">
+      <div class="question-number">Q25</div>
+      <div class="question-text">When xylem and phloem within a vascular bundle are arranged alternately along different radii, the arrangement is called radial. This type is characteristic of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q25" value="A">A) Stems</label></li>
+        <li class="option-item"><label><input type="radio" name="q25" value="B">B) Leaves</label></li>
+        <li class="option-item"><label><input type="radio" name="q25" value="C">C) Roots</label></li>
+        <li class="option-item"><label><input type="radio" name="q25" value="D">D) Flowers</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(25,'C','The text states radial arrangement (alternate xylem and phloem) occurs \"such as in roots.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-25"></div>
+    </div>
+
+    <div class="question-block" id="qblock-26">
+      <div class="question-number">Q26</div>
+      <div class="question-text">In conjoint type of vascular bundles, the phloem is usually located:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q26" value="A">A) Only on the inner side of xylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q26" value="B">B) Only on the outer side of xylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q26" value="C">C) On both inner and outer sides of xylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q26" value="D">D) Alternating with xylem</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(26,'B','The text states: \"The conjoint vascular bundles usually have the phloem located only on the outer side of xylem.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-26"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 6 – 6.2.1 Dicotyledonous Root
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.1 – Dicotyledonous Root</h3>
+
+    <div class="question-block" id="qblock-27">
+      <div class="question-number">Q27</div>
+      <div class="question-text">The outermost layer of the dicot root is:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q27" value="A">A) Endodermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q27" value="B">B) Cortex</label></li>
+        <li class="option-item"><label><input type="radio" name="q27" value="C">C) Epiblema</label></li>
+        <li class="option-item"><label><input type="radio" name="q27" value="D">D) Pericycle</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(27,'C','The text describes the transverse section of sunflower root: \"The outermost layer is epiblema.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-27"></div>
+    </div>
+
+    <div class="question-block" id="qblock-28">
+      <div class="question-number">Q28</div>
+      <div class="question-text">The cortex in the dicot root consists of several layers of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q28" value="A">A) Thick-walled sclerenchyma cells with no intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q28" value="B">B) Thin-walled parenchyma cells with intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q28" value="C">C) Collenchymatous cells with large vacuoles</label></li>
+        <li class="option-item"><label><input type="radio" name="q28" value="D">D) Chloroplast-containing mesophyll cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(28,'B','The text states: \"The cortex consists of several layers of thin-walled parenchyma cells with intercellular spaces.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-28"></div>
+    </div>
+
+    <div class="question-block" id="qblock-29">
+      <div class="question-number">Q29</div>
+      <div class="question-text">The innermost layer of the cortex in the dicot root is called the endodermis. It comprises:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q29" value="A">A) Multiple layers of barrel-shaped cells with large intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q29" value="B">B) A single layer of barrel-shaped cells without any intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q29" value="C">C) A single layer of elongated cells with many intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q29" value="D">D) Multiple layers of thin-walled parenchyma cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(29,'B','The text states endodermis \"comprises a single layer of barrel-shaped cells without any intercellular spaces.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-29"></div>
+    </div>
+
+    <div class="question-block" id="qblock-30">
+      <div class="question-number">Q30</div>
+      <div class="question-text">The Casparian strips in the endodermal cells are deposits of which water-impermeable, waxy material?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q30" value="A">A) Lignin</label></li>
+        <li class="option-item"><label><input type="radio" name="q30" value="B">B) Cutin</label></li>
+        <li class="option-item"><label><input type="radio" name="q30" value="C">C) Suberin</label></li>
+        <li class="option-item"><label><input type="radio" name="q30" value="D">D) Cellulose</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(30,'C','The text states: \"tangential as well as radial walls of the endodermal cells have a deposition of water-impermeable, waxy material suberin in the form of casparian strips.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-30"></div>
+    </div>
+
+    <div class="question-block" id="qblock-31">
+      <div class="question-number">Q31</div>
+      <div class="question-text">Next to the endodermis lies the pericycle. Initiation of which two structures takes place in pericycle cells?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q31" value="A">A) Adventitious roots and cork cambium</label></li>
+        <li class="option-item"><label><input type="radio" name="q31" value="B">B) Lateral roots and vascular cambium (during secondary growth)</label></li>
+        <li class="option-item"><label><input type="radio" name="q31" value="C">C) Shoot buds and leaf primordia</label></li>
+        <li class="option-item"><label><input type="radio" name="q31" value="D">D) Xylem vessels and sieve tubes</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(31,'B','The text states: \"Initiation of lateral roots and vascular cambium during the secondary growth takes place in these cells.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-31"></div>
+    </div>
+
+    <div class="question-block" id="qblock-32">
+      <div class="question-number">Q32</div>
+      <div class="question-text">In the dicot root, the pith is described as:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q32" value="A">A) Large and well-developed</label></li>
+        <li class="option-item"><label><input type="radio" name="q32" value="B">B) Small or inconspicuous</label></li>
+        <li class="option-item"><label><input type="radio" name="q32" value="C">C) Absent entirely</label></li>
+        <li class="option-item"><label><input type="radio" name="q32" value="D">D) Composed of sclerenchyma cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(32,'B','The text explicitly states: \"The pith is small or inconspicuous\" in the dicot root.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-32"></div>
+    </div>
+
+    <div class="question-block" id="qblock-33">
+      <div class="question-number">Q33</div>
+      <div class="question-text">Parenchymatous cells lying between the xylem and phloem in the dicot root are called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q33" value="A">A) Medullary rays</label></li>
+        <li class="option-item"><label><input type="radio" name="q33" value="B">B) Pericycle</label></li>
+        <li class="option-item"><label><input type="radio" name="q33" value="C">C) Conjunctive tissue</label></li>
+        <li class="option-item"><label><input type="radio" name="q33" value="D">D) Ground tissue</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(33,'C','The text states: \"The parenchymatous cells which lie between the xylem and the phloem are called conjuctive tissue.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-33"></div>
+    </div>
+
+    <div class="question-block" id="qblock-34">
+      <div class="question-number">Q34</div>
+      <div class="question-text">In the dicot root, how many xylem and phloem patches are there usually?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q34" value="A">A) One to two</label></li>
+        <li class="option-item"><label><input type="radio" name="q34" value="B">B) Two to four</label></li>
+        <li class="option-item"><label><input type="radio" name="q34" value="C">C) Five to six</label></li>
+        <li class="option-item"><label><input type="radio" name="q34" value="D">D) More than six</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(34,'B','The text states: \"There are usually two to four xylem and phloem patches.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-34"></div>
+    </div>
+
+    <div class="question-block" id="qblock-35">
+      <div class="question-number">Q35</div>
+      <div class="question-text">The STELE in the root consists of all tissues on the innerside of the endodermis. These are:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q35" value="A">A) Cortex, endodermis and pericycle</label></li>
+        <li class="option-item"><label><input type="radio" name="q35" value="B">B) Pericycle, vascular bundles and pith</label></li>
+        <li class="option-item"><label><input type="radio" name="q35" value="C">C) Epidermis, cortex and endodermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q35" value="D">D) Xylem, phloem and endodermis</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(35,'B','The text states: \"All tissues on the innerside of the endodermis such as pericycle, vascular bundles and pith constitute the stele.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-35"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 7 – 6.2.2 Monocotyledonous Root
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.2 – Monocotyledonous Root</h3>
+
+    <div class="question-block" id="qblock-36">
+      <div class="question-number">Q36</div>
+      <div class="question-text">Compared to the dicot root, monocot roots have more xylem bundles. In monocot roots, there are usually:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q36" value="A">A) Two to four xylem bundles (oligarch)</label></li>
+        <li class="option-item"><label><input type="radio" name="q36" value="B">B) Exactly six xylem bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q36" value="C">C) More than six (polyarch) xylem bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q36" value="D">D) Only one xylem bundle (monarch)</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(36,'C','The text states: \"there are usually more than six (polyarch) xylem bundles in the monocot root.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-36"></div>
+    </div>
+
+    <div class="question-block" id="qblock-37">
+      <div class="question-number">Q37</div>
+      <div class="question-text">In monocot roots, the pith is:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q37" value="A">A) Small or inconspicuous</label></li>
+        <li class="option-item"><label><input type="radio" name="q37" value="B">B) Absent</label></li>
+        <li class="option-item"><label><input type="radio" name="q37" value="C">C) Large and well developed</label></li>
+        <li class="option-item"><label><input type="radio" name="q37" value="D">D) Replaced by sclerenchyma</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(37,'C','The text states: \"Pith is large and well developed\" in monocot roots, in contrast to dicot roots where it is small or inconspicuous.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-37"></div>
+    </div>
+
+    <div class="question-block" id="qblock-38">
+      <div class="question-number">Q38</div>
+      <div class="question-text">Monocotyledonous roots differ from dicotyledonous roots in one crucial developmental aspect. Monocot roots:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q38" value="A">A) Undergo extensive secondary growth</label></li>
+        <li class="option-item"><label><input type="radio" name="q38" value="B">B) Do not undergo any secondary growth</label></li>
+        <li class="option-item"><label><input type="radio" name="q38" value="C">C) Form a large cambium ring</label></li>
+        <li class="option-item"><label><input type="radio" name="q38" value="D">D) Develop lateral roots from endodermis</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(38,'B','The text explicitly states: \"Monocotyledonous roots do not undergo any secondary growth.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-38"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 8 – 6.2.3 Dicotyledonous Stem
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.3 – Dicotyledonous Stem</h3>
+
+    <div class="question-block" id="qblock-39">
+      <div class="question-number">Q39</div>
+      <div class="question-text">In the dicot stem, the outermost cortical zone just below the epidermis is called hypodermis. It consists of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q39" value="A">A) Parenchymatous cells that store starch</label></li>
+        <li class="option-item"><label><input type="radio" name="q39" value="B">B) Collenchymatous cells that provide mechanical strength</label></li>
+        <li class="option-item"><label><input type="radio" name="q39" value="C">C) Sclerenchymatous cells forming bundle sheaths</label></li>
+        <li class="option-item"><label><input type="radio" name="q39" value="D">D) Guard cells and subsidiary cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(39,'B','The text states: \"The outer hypodermis, consists of a few layers of collenchymatous cells just below the epidermis, which provide mechanical strength to the young stem.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-39"></div>
+    </div>
+
+    <div class="question-block" id="qblock-40">
+      <div class="question-number">Q40</div>
+      <div class="question-text">The innermost layer of the cortex in the dicot stem is rich in starch grains and is also referred to as the:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q40" value="A">A) Casparian strip</label></li>
+        <li class="option-item"><label><input type="radio" name="q40" value="B">B) Starch sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q40" value="C">C) Bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q40" value="D">D) Hypodermis</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(40,'B','The text states: \"The cells of the endodermis are rich in starch grains and the layer is also referred to as the starch sheath.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-40"></div>
+    </div>
+
+    <div class="question-block" id="qblock-41">
+      <div class="question-number">Q41</div>
+      <div class="question-text">In the dicot stem, the pericycle is present in the form of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q41" value="A">A) A continuous ring of parenchyma above xylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q41" value="B">B) Semi-lunar patches of sclerenchyma on the inner side of endodermis above phloem</label></li>
+        <li class="option-item"><label><input type="radio" name="q41" value="C">C) Scattered patches of collenchyma throughout the cortex</label></li>
+        <li class="option-item"><label><input type="radio" name="q41" value="D">D) Barrel-shaped cells forming a single uninterrupted layer</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(41,'B','The text states pericycle is \"present on the inner side of the endodermis and above the phloem in the form of semi-lunar patches of sclerenchyma.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-41"></div>
+    </div>
+
+    <div class="question-block" id="qblock-42">
+      <div class="question-number">Q42</div>
+      <div class="question-text">The radially placed parenchymatous cells between vascular bundles in the dicot stem are called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q42" value="A">A) Conjunctive tissue</label></li>
+        <li class="option-item"><label><input type="radio" name="q42" value="B">B) Medullary rays</label></li>
+        <li class="option-item"><label><input type="radio" name="q42" value="C">C) Bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q42" value="D">D) Cortical parenchyma</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(42,'B','The text states: \"In between the vascular bundles there are a few layers of radially placed parenchymatous cells, which constitute medullary rays.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-42"></div>
+    </div>
+
+    <div class="question-block" id="qblock-43">
+      <div class="question-number">Q43</div>
+      <div class="question-text">A characteristic feature of the dicot stem is the arrangement of vascular bundles. How are they arranged?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q43" value="A">A) Scattered throughout the ground tissue</label></li>
+        <li class="option-item"><label><input type="radio" name="q43" value="B">B) Arranged in a ring</label></li>
+        <li class="option-item"><label><input type="radio" name="q43" value="C">C) Clustered at the centre only</label></li>
+        <li class="option-item"><label><input type="radio" name="q43" value="D">D) Present only in the peripheral region</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(43,'B','The text states: \"A large number of vascular bundles are arranged in a ring; the ring arrangement of vascular bundles is a characteristic of dicot stem.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-43"></div>
+    </div>
+
+    <div class="question-block" id="qblock-44">
+      <div class="question-number">Q44</div>
+      <div class="question-text">Each vascular bundle in the dicot stem is described as conjoint, open, and with:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q44" value="A">A) Exarch protoxylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q44" value="B">B) Endarch protoxylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q44" value="C">C) Mesarch protoxylem</label></li>
+        <li class="option-item"><label><input type="radio" name="q44" value="D">D) No protoxylem</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(44,'B','The text states: \"Each vascular bundle is conjoint, open, and with endarch protoxylem.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-44"></div>
+    </div>
+
+    <div class="question-block" id="qblock-45">
+      <div class="question-number">Q45</div>
+      <div class="question-text">The central portion of the dicot stem is occupied by the pith, which consists of:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q45" value="A">A) Sclerenchymatous cells with no intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q45" value="B">B) Large number of rounded parenchymatous cells with large intercellular spaces</label></li>
+        <li class="option-item"><label><input type="radio" name="q45" value="C">C) Collenchymatous cells providing mechanical support</label></li>
+        <li class="option-item"><label><input type="radio" name="q45" value="D">D) Thin-walled cells containing chloroplasts</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(45,'B','The text states: \"A large number of rounded, parenchymatous cells with large intercellular spaces which occupy the central portion of the stem constitute the pith.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-45"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 9 – 6.2.4 Monocotyledonous Stem
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.4 – Monocotyledonous Stem</h3>
+
+    <div class="question-block" id="qblock-46">
+      <div class="question-number">Q46</div>
+      <div class="question-text">In the monocot stem, the hypodermis is:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q46" value="A">A) Collenchymatous</label></li>
+        <li class="option-item"><label><input type="radio" name="q46" value="B">B) Parenchymatous</label></li>
+        <li class="option-item"><label><input type="radio" name="q46" value="C">C) Sclerenchymatous</label></li>
+        <li class="option-item"><label><input type="radio" name="q46" value="D">D) Absent</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(46,'C','The text states: \"The monocot stem has a sclerenchymatous hypodermis...\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-46"></div>
+    </div>
+
+    <div class="question-block" id="qblock-47">
+      <div class="question-number">Q47</div>
+      <div class="question-text">In the monocot stem, each vascular bundle is surrounded by a:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q47" value="A">A) Parenchymatous bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q47" value="B">B) Sclerenchymatous bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q47" value="C">C) Collenchymatous bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q47" value="D">D) Endodermal bundle sheath</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(47,'B','The text states monocot stem has \"a large number of scattered vascular bundles, each surrounded by a sclerenchymatous bundle sheath.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-47"></div>
+    </div>
+
+    <div class="question-block" id="qblock-48">
+      <div class="question-number">Q48</div>
+      <div class="question-text">In the monocot stem, how are the vascular bundles arranged?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q48" value="A">A) In a ring like the dicot stem</label></li>
+        <li class="option-item"><label><input type="radio" name="q48" value="B">B) Scattered throughout the ground tissue</label></li>
+        <li class="option-item"><label><input type="radio" name="q48" value="C">C) Only in the central pith region</label></li>
+        <li class="option-item"><label><input type="radio" name="q48" value="D">D) In two distinct concentric rings</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(48,'B','The text states: \"a large number of scattered vascular bundles\" in the monocot stem, contrasting with the ring arrangement of dicot stem.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-48"></div>
+    </div>
+
+    <div class="question-block" id="qblock-49">
+      <div class="question-number">Q49</div>
+      <div class="question-text">Regarding peripheral vs centrally located vascular bundles in the monocot stem:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q49" value="A">A) Peripheral bundles are larger than the centrally located ones</label></li>
+        <li class="option-item"><label><input type="radio" name="q49" value="B">B) Peripheral bundles are generally smaller than the centrally located ones</label></li>
+        <li class="option-item"><label><input type="radio" name="q49" value="C">C) All bundles are of equal size</label></li>
+        <li class="option-item"><label><input type="radio" name="q49" value="D">D) No vascular bundles are present at the periphery</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(49,'B','The text states: \"Peripheral vascular bundles are generally smaller than the centrally located ones.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-49"></div>
+    </div>
+
+    <div class="question-block" id="qblock-50">
+      <div class="question-number">Q50</div>
+      <div class="question-text">In the monocot stem, vascular bundles are conjoint and closed. Additionally:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q50" value="A">A) Phloem parenchyma is present and water-containing cavities are absent</label></li>
+        <li class="option-item"><label><input type="radio" name="q50" value="B">B) Phloem parenchyma is absent and water-containing cavities are present within the vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q50" value="C">C) Phloem parenchyma is present and water-containing cavities are also present</label></li>
+        <li class="option-item"><label><input type="radio" name="q50" value="D">D) Phloem parenchyma is absent and there are no water-containing cavities</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(50,'B','The text states: \"The phloem parenchyma is absent, and water-containing cavities are present within the vascular bundles.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-50"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 10 – 6.2.5 Dorsiventral (Dicotyledonous) Leaf
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.5 – Dorsiventral (Dicotyledonous) Leaf</h3>
+
+    <div class="question-block" id="qblock-51">
+      <div class="question-number">Q51</div>
+      <div class="question-text">A vertical section of a dorsiventral leaf through the lamina shows three main parts. Which option correctly lists ALL three?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q51" value="A">A) Epidermis, mesophyll and vascular system</label></li>
+        <li class="option-item"><label><input type="radio" name="q51" value="B">B) Cuticle, stomata and vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q51" value="C">C) Palisade, spongy and bundle sheath</label></li>
+        <li class="option-item"><label><input type="radio" name="q51" value="D">D) Guard cells, subsidiary cells and mesophyll</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(51,'A','The text states: \"The vertical section of a dorsiventral leaf through the lamina shows three main parts, namely, epidermis, mesophyll and vascular system.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-51"></div>
+    </div>
+
+    <div class="question-block" id="qblock-52">
+      <div class="question-number">Q52</div>
+      <div class="question-text">Which surface of the dicot leaf epidermis generally bears MORE stomata?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q52" value="A">A) Adaxial (upper) epidermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q52" value="B">B) Abaxial (lower) epidermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q52" value="C">C) Both surfaces bear equal numbers</label></li>
+        <li class="option-item"><label><input type="radio" name="q52" value="D">D) Neither surface bears stomata</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(52,'B','The text states: \"The abaxial epidermis generally bears more stomata than the adaxial epidermis. The latter may even lack stomata.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-52"></div>
+    </div>
+
+    <div class="question-block" id="qblock-53">
+      <div class="question-number">Q53</div>
+      <div class="question-text">The mesophyll tissue in a dicot leaf is made up of two cell types. Which option correctly identifies BOTH?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q53" value="A">A) Collenchyma and sclerenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q53" value="B">B) Palisade parenchyma and spongy parenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q53" value="C">C) Parenchyma and collenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q53" value="D">D) Guard cells and subsidiary cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(53,'B','The text states: \"It has two types of cells – the palisade parenchyma and the spongy parenchyma.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-53"></div>
+    </div>
+
+    <div class="question-block" id="qblock-54">
+      <div class="question-number">Q54</div>
+      <div class="question-text">The palisade parenchyma in a dicot leaf is located adaxially (towards the upper surface). The cells are:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q54" value="A">A) Oval or round and loosely arranged</label></li>
+        <li class="option-item"><label><input type="radio" name="q54" value="B">B) Elongated, arranged vertically and parallel to each other</label></li>
+        <li class="option-item"><label><input type="radio" name="q54" value="C">C) Irregular in shape with large air cavities</label></li>
+        <li class="option-item"><label><input type="radio" name="q54" value="D">D) Barrel-shaped with no intercellular spaces</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(54,'B','The text states: \"The adaxially placed palisade parenchyma is made up of elongated cells, which are arranged vertically and parallel to each other.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-54"></div>
+    </div>
+
+    <div class="question-block" id="qblock-55">
+      <div class="question-number">Q55</div>
+      <div class="question-text">The spongy parenchyma in the dicot leaf is situated below the palisade cells. Its characteristic feature is:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q55" value="A">A) Tightly packed elongated cells with no air cavities</label></li>
+        <li class="option-item"><label><input type="radio" name="q55" value="B">B) Oval/round, loosely arranged with numerous large spaces and air cavities between cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q55" value="C">C) Thick-walled cells with Casparian strips</label></li>
+        <li class="option-item"><label><input type="radio" name="q55" value="D">D) Cells arranged in a palisade-like vertical column</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(55,'B','The text describes spongy parenchyma as \"oval or round and loosely arranged\" with \"numerous large spaces and air cavities between these cells.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-55"></div>
+    </div>
+
+    <div class="question-block" id="qblock-56">
+      <div class="question-number">Q56</div>
+      <div class="question-text">In the dicot leaf, the vascular bundles are surrounded by a layer of thick-walled cells called:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q56" value="A">A) Subsidiary cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q56" value="B">B) Medullary ray cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q56" value="C">C) Bundle sheath cells</label></li>
+        <li class="option-item"><label><input type="radio" name="q56" value="D">D) Pericycle cells</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(56,'C','The text states: \"The vascular bundles are surrounded by a layer of thick walled bundle sheath cells.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-56"></div>
+    </div>
+
+    <div class="question-block" id="qblock-57">
+      <div class="question-number">Q57</div>
+      <div class="question-text">In dicot leaves, the venation is reticulate. How does the size of vascular bundles relate to vein size?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q57" value="A">A) All vascular bundles are of uniform size regardless of vein size</label></li>
+        <li class="option-item"><label><input type="radio" name="q57" value="B">B) The size of vascular bundles depends on the size of the veins</label></li>
+        <li class="option-item"><label><input type="radio" name="q57" value="C">C) Larger veins have smaller vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q57" value="D">D) There is no relationship between vein size and vascular bundle size</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(57,'B','The text states: \"The size of the vascular bundles are dependent on the size of the veins. The veins vary in thickness in the reticulate venation of the dicot leaves.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-57"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 11 – 6.2.6 Isobilateral (Monocotyledonous) Leaf
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ 6.2.6 – Isobilateral (Monocotyledonous) Leaf</h3>
+
+    <div class="question-block" id="qblock-58">
+      <div class="question-number">Q58</div>
+      <div class="question-text">Which of the following is a characteristic feature distinguishing an isobilateral (monocot) leaf from a dorsiventral (dicot) leaf?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q58" value="A">A) Stomata present only on the abaxial surface; mesophyll differentiated into palisade and spongy</label></li>
+        <li class="option-item"><label><input type="radio" name="q58" value="B">B) Stomata present on both surfaces; mesophyll NOT differentiated into palisade and spongy parenchyma</label></li>
+        <li class="option-item"><label><input type="radio" name="q58" value="C">C) Stomata present only on the adaxial surface; mesophyll differentiated</label></li>
+        <li class="option-item"><label><input type="radio" name="q58" value="D">D) Stomata absent on both surfaces; mesophyll not differentiated</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(58,'B','The text states: \"In an isobilateral leaf, the stomata are present on both the surfaces of the epidermis; and the mesophyll is not differentiated into palisade and spongy parenchyma.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-58"></div>
+    </div>
+
+    <div class="question-block" id="qblock-59">
+      <div class="question-number">Q59</div>
+      <div class="question-text">Bulliform cells are found in grass leaves. They are adaxial epidermal cells along the veins that are large, empty, and colourless. When turgid (water-filled), what do they cause?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q59" value="A">A) The leaf surface to be exposed (opened out)</label></li>
+        <li class="option-item"><label><input type="radio" name="q59" value="B">B) The leaves to curl inwards to minimise water loss</label></li>
+        <li class="option-item"><label><input type="radio" name="q59" value="C">C) The stomata to close permanently</label></li>
+        <li class="option-item"><label><input type="radio" name="q59" value="D">D) An increase in transpiration rate</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(59,'A','The text states: \"When the bulliform cells in the leaves have absorbed water and are turgid, the leaf surface is exposed.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-59"></div>
+    </div>
+
+    <div class="question-block" id="qblock-60">
+      <div class="question-number">Q60</div>
+      <div class="question-text">When bulliform cells are FLACCID due to water stress, what happens to the grass leaf?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q60" value="A">A) The leaf surface is exposed to maximise photosynthesis</label></li>
+        <li class="option-item"><label><input type="radio" name="q60" value="B">B) The leaves curl inwards to minimise water loss</label></li>
+        <li class="option-item"><label><input type="radio" name="q60" value="C">C) The leaves increase transpiration rate</label></li>
+        <li class="option-item"><label><input type="radio" name="q60" value="D">D) The leaves become permanently flat</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(60,'B','The text states: \"When they are flaccid due to water stress, they make the leaves curl inwards to minimise water loss.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-60"></div>
+    </div>
+
+    <div class="question-block" id="qblock-61">
+      <div class="question-number">Q61</div>
+      <div class="question-text">In monocot leaves, the parallel venation is reflected in the vascular bundle sizes as seen in vertical sections. Except in main veins, the sizes are:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q61" value="A">A) Highly variable</label></li>
+        <li class="option-item"><label><input type="radio" name="q61" value="B">B) Near similar in size</label></li>
+        <li class="option-item"><label><input type="radio" name="q61" value="C">C) The peripheral ones are always largest</label></li>
+        <li class="option-item"><label><input type="radio" name="q61" value="D">D) All absent except in the midrib</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(61,'B','The text states: \"The parallel venation in monocot leaves is reflected in the near similar sizes of vascular bundles (except in main veins) as seen in vertical sections of the leaves.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-61"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 12 – Summary & High-Yield Comparisons (NEET)
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="section-container">
+    <h3 class="section-title">§ Summary & High-Yield Comparative NEET Questions</h3>
+
+    <div class="question-block" id="qblock-62">
+      <div class="question-number">Q62</div>
+      <div class="question-text">Which plant group undergoes secondary growth in most of its roots and stems?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q62" value="A">A) Monocotyledonous plants</label></li>
+        <li class="option-item"><label><input type="radio" name="q62" value="B">B) Dicotyledonous plants</label></li>
+        <li class="option-item"><label><input type="radio" name="q62" value="C">C) Both equally</label></li>
+        <li class="option-item"><label><input type="radio" name="q62" value="D">D) Neither</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(62,'B','The Summary states: \"The secondary growth occurs in most of the dicotyledonous roots and stems.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-62"></div>
+    </div>
+
+    <div class="question-block" id="qblock-63">
+      <div class="question-number">Q63</div>
+      <div class="question-text">A transverse section of plant material shows: vascular bundles conjoint, scattered, surrounded by sclerenchymatous bundle sheaths, with phloem parenchyma absent. This plant material is most likely:</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q63" value="A">A) Dicot stem</label></li>
+        <li class="option-item"><label><input type="radio" name="q63" value="B">B) Dicot root</label></li>
+        <li class="option-item"><label><input type="radio" name="q63" value="C">C) Monocot stem</label></li>
+        <li class="option-item"><label><input type="radio" name="q63" value="D">D) Monocot root</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(63,'C','All features: conjoint, closed, scattered bundles in sclerenchymatous bundle sheaths, absent phloem parenchyma = monocot stem. This is also NCERT Exercise Q3.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-63"></div>
+    </div>
+
+    <div class="question-block" id="qblock-64">
+      <div class="question-number">Q64</div>
+      <div class="question-text">Which of the following features is UNIQUE to the monocot stem compared to the dicot stem?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q64" value="A">A) Presence of hypodermis</label></li>
+        <li class="option-item"><label><input type="radio" name="q64" value="B">B) Presence of epidermis with cuticle</label></li>
+        <li class="option-item"><label><input type="radio" name="q64" value="C">C) Presence of a large parenchymatous ground tissue with scattered vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q64" value="D">D) Presence of vascular bundles with endarch protoxylem</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(64,'C','The monocot stem has scattered vascular bundles in a large, conspicuous parenchymatous ground tissue, unlike the dicot ring arrangement. Hypodermis is present in both; epidermis with cuticle is present in both.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-64"></div>
+    </div>
+
+    <div class="question-block" id="qblock-65">
+      <div class="question-number">Q65</div>
+      <div class="question-text">The ground tissue system forms the main bulk of the plant. According to the summary, it is divided into three zones. What are they?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q65" value="A">A) Epidermis, mesophyll, and vascular bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q65" value="B">B) Cortex, pericycle and pith</label></li>
+        <li class="option-item"><label><input type="radio" name="q65" value="C">C) Hypodermis, endodermis and medullary rays</label></li>
+        <li class="option-item"><label><input type="radio" name="q65" value="D">D) Phloem, xylem and cambium</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(65,'B','The Summary states: \"The ground tissue system forms the main bulk of the plant. It is divided into three zones – cortex, pericycle and pith.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-65"></div>
+    </div>
+
+    <div class="question-block" id="qblock-66">
+      <div class="question-number">Q66</div>
+      <div class="question-text">In the dicot root, where does the vascular arrangement type fall, and in stems/leaves?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q66" value="A">A) Roots – conjoint; Stems/Leaves – radial</label></li>
+        <li class="option-item"><label><input type="radio" name="q66" value="B">B) Roots – radial; Stems/Leaves – conjoint</label></li>
+        <li class="option-item"><label><input type="radio" name="q66" value="C">C) Roots – open; Stems/Leaves – closed</label></li>
+        <li class="option-item"><label><input type="radio" name="q66" value="D">D) Roots – scattered; Stems/Leaves – radial</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(66,'B','The text states radial arrangement (alternate xylem and phloem) is found \"such as in roots\" while conjoint type \"are common in stems and leaves.\"')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-66"></div>
+    </div>
+
+    <div class="question-block" id="qblock-67">
+      <div class="question-number">Q67</div>
+      <div class="question-text">Which of the following is the correct NEET-relevant difference between dicot root and monocot root?</div>
+      <ul class="options-list">
+        <li class="option-item"><label><input type="radio" name="q67" value="A">A) Dicot root has polyarch xylem; monocot root has 2–4 xylem bundles</label></li>
+        <li class="option-item"><label><input type="radio" name="q67" value="B">B) Dicot root has 2–4 xylem bundles and small pith; monocot root has polyarch xylem and large pith</label></li>
+        <li class="option-item"><label><input type="radio" name="q67" value="C">C) Dicot root has large pith; monocot root has small pith</label></li>
+        <li class="option-item"><label><input type="radio" name="q67" value="D">D) Dicot root undergoes no secondary growth; monocot root does</label></li>
+      </ul>
+      <button class="submit-btn" onclick="checkAnswer(67,'B','Dicot root: 2–4 xylem bundles, small/inconspicuous pith, undergoes secondary growth. Monocot root: polyarch (>6) xylem bundles, large well-developed pith, no secondary growth.')">Submit Answer</button>
+      <div class="feedback-message" id="feedback-67"></div>
+    </div>
+  </div>
+
+</div><!-- end .container -->
+
+<!-- ══ FLOATING LIVE TRACKER ══ -->
+<div class="score-dashboard" id="floating-score">
+  <h4>🎯 NEET Live Tracker</h4>
+  <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 67</span></div>
+  <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color:#27ae60;">0</span></div>
+  <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color:#cb4335;">0</span></div>
+  <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+</div>
+
+<footer>
+  &copy; Copyright 2026. All Rights Reserved. &nbsp;|&nbsp; interACTIVE EDUCATION System Portfolio &nbsp;|&nbsp; Dr. Shobhit Saxena &nbsp;|&nbsp; Content adapted line-by-line from NCERT Biology Class XI, Chapter 6.
+</footer>
+
+<script>
+  const TOTAL = 67;
+  let attempted = 0, correct = 0, incorrect = 0;
+
+  function updateDashboard() {
+    document.getElementById('stat-attempted').textContent = attempted + ' / ' + TOTAL;
+    document.getElementById('stat-correct').textContent = correct;
+    document.getElementById('stat-incorrect').textContent = incorrect;
+    const net = (correct * 4) - (incorrect * 1);
+    const scoreEl = document.getElementById('stat-score');
+    scoreEl.textContent = (net >= 0 ? '+' : '') + net + ' M';
+    scoreEl.style.color = net >= 0 ? '#f59e0b' : '#cb4335';
+  }
+
+  function checkAnswer(qNum, correctLetter, explanation) {
+    const block = document.getElementById('qblock-' + qNum);
+    const radios = block.querySelectorAll('input[type="radio"]');
+    const submitBtn = block.querySelector('.submit-btn');
+    const feedback = document.getElementById('feedback-' + qNum);
+
+    // Find selected
+    let selected = null;
+    radios.forEach(r => { if (r.checked) selected = r.value; });
+
+    if (!selected) {
+      feedback.className = 'feedback-message show wrong-fb';
+      feedback.innerHTML = '<strong>⚠ Please select an option before submitting.</strong>';
+      return;
+    }
+
+    // Lock block
+    radios.forEach(r => { r.disabled = true; });
+    submitBtn.disabled = true;
+    block.classList.add('locked');
+
+    attempted++;
+
+    // Highlight all options
+    const items = block.querySelectorAll('.option-item');
+    items.forEach(item => {
+      const radio = item.querySelector('input[type="radio"]');
+      item.classList.add('locked');
+      if (radio.value === correctLetter) {
+        item.classList.add('correct');
+      } else if (radio.value === selected && selected !== correctLetter) {
+        item.classList.add('wrong');
+      }
+    });
+
+    let isCorrect = (selected === correctLetter);
+    if (isCorrect) {
+      correct++;
+      feedback.className = 'feedback-message show correct-fb';
+      feedback.innerHTML = '<strong>✔ Correct! (+4 Marks)</strong><br>' + explanation;
+    } else {
+      incorrect++;
+      feedback.className = 'feedback-message show wrong-fb';
+      feedback.innerHTML = '<strong>✘ Incorrect. (−1 Mark)</strong> Correct answer: <strong>' + correctLetter + '</strong><br>' + explanation;
+    }
+
+    updateDashboard();
+  }
+</script>
+</body>
+</html>

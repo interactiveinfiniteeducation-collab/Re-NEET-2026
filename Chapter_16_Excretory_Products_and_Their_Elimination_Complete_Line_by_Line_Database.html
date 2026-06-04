@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Excretory Products and Their Elimination Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #2c3e50;
+            --accent-color: #16a085;
+            --bg-color: #f4f6f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --correct-color: #27ae60;
+            --correct-bg: #e8f8f5;
+            --incorrect-color: #cb4335;
+            --incorrect-bg: #fead9a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0d2c22 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-tag {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.18);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2.5rem;
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+            font-size: 1.2rem;
+        }
+
+        .rules-card p {
+            font-size: 0.95rem;
+            color: #566573;
+        }
+
+        .section-container {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a252f;
+            margin-bottom: 1.2rem;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .option-item {
+            margin-bottom: 0.6rem;
+            border: 1px solid #d5dbdb;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .option-item:hover:not(.locked) {
+            background-color: #f2f4f4;
+        }
+
+        .option-item label {
+            display: block;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.15);
+            vertical-align: middle;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #117a65;
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        /* Dynamic Feedback Styles */
+        .option-correct {
+            border-color: var(--correct-color) !important;
+            background-color: var(--correct-bg) !important;
+            font-weight: 600;
+            color: #196f3d;
+        }
+
+        .option-incorrect {
+            border-color: var(--incorrect-color) !important;
+            background-color: var(--incorrect-bg) !important;
+            color: #78281f;
+        }
+
+        .feedback-correct {
+            background-color: var(--correct-bg);
+            border-left: 4px solid var(--correct-color);
+            color: #196f3d;
+            display: block;
+        }
+
+        .feedback-incorrect {
+            background-color: #fdf2e9;
+            border-left: 4px solid var(--incorrect-color);
+            color: #78281f;
+            display: block;
+        }
+
+        /* Sticky Live Tracker Widget */
+        .score-dashboard {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 220px;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .score-dashboard h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #eaeded;
+            padding-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 2px dashed #bdc3c7;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        @media (max-width: 1280px) {
+            .score-dashboard {
+                position: sticky;
+                top: auto;
+                bottom: 0;
+                right: auto;
+                width: 100%;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                padding: 0.8rem;
+                box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+                background: white;
+            }
+            .score-dashboard h4 {
+                display: none;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                gap: 8px;
+            }
+            .score-total {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+            body {
+                padding-bottom: 80px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .score-dashboard { font-size: 0.85rem; flex-wrap: wrap; }
+            .score-total { font-size: 0.95rem; width: 100%; text-align: center; justify-content: center; margin-top: 0.3rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div class="header-tag">
+            Chapter 16: Excretory Products and Their Elimination - Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database (NEET Rigor)</h3>
+            <p>Every single conceptual assertion within the text has been systematically isolated into a testing prompt. Marking Scheme: <strong>+4 Marks</strong> for a correct response, <strong>-1 Mark</strong> for an incorrect selection. Instant evaluation upon submitting each individual block.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Introduction & Modes of Nitrogenous Waste Excretion</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Which of the following groups contains substances that are accumulated by animals either by metabolic activities or by other means like excess ingestion?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Ammonia, urea, uric acid only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Carbon dioxide, water, and proteins only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Ammonia, urea, uric acid, carbon dioxide, water, Na+, K+, Cl-, phosphate, sulphate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Nitrogen, oxygen, calcium ions, and glucose</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'C', 'Text explicitly lists ammonia, urea, uric acid, carbon dioxide, water and ions like Na+, K+, Cl-, phosphate, sulphate, etc., as substances accumulated by animals.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. Select the correct statement regarding the toxicity and water requirements for elimination of nitrogenous wastes.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Urea is the most toxic form and requires a large amount of water.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Ammonia is the most toxic form and requires large amount of water for its elimination.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Uric acid is highly toxic and requires a moderate amount of water.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Ammonia is the least toxic and can be removed with a minimum loss of water.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'B', 'The text states: \'Ammonia is the most toxic form and requires large amount of water for its elimination, whereas uric acid, being the least toxic, can be removed with a minimum loss of water.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Which of the following organisms are ammonotelic in nature?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Mammals, terrestrial amphibians, and marine fishes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Many bony fishes, aquatic amphibians, and aquatic insects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Reptiles, birds, land snails, and insects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Marine fishes, birds, and land snails</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'Text validation: \'Many bony fishes, aquatic amphibians and aquatic insects are ammonotelic in nature.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. How is ammonia generally eliminated from the body of ammonotelic aquatic animals, and what role do kidneys play in its removal?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Active transport across the skin; kidneys filter 50% of it.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Excreted as a paste through the cloaca; kidneys play a major role.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) By diffusion across body surfaces or gill surfaces as ammonium ions; kidneys do not play any significant role.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Filtered exclusively via glomerular filtration in the kidneys.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'Text states that ammonia is readily soluble and generally excreted by diffusion across body/gill surfaces as ammonium ions, and kidneys do not play any significant role.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. In ureotelic animals, ammonia produced by metabolism is converted into urea in which organ before being released into the blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Kidneys</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Liver</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Spleen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Urinary bladder</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'Text validation: \'Ammonia produced by metabolism is converted into urea in the liver of these animals and released into the blood...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Why is some amount of urea retained in the kidney matrix of certain ureotelic animals?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) To be used as a metabolic fuel reservoir</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) To maintain a desired osmolarity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Because the kidneys lack the capability to filter it completely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) To prevent the entry of water into the cortical region</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'B', 'The text explicit states: \'Some amount of urea may be retained in the kidney matrix of some of these animals to maintain a desired osmolarity.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. Which group contains exclusively uricotelic animals that excrete nitrogenous waste as a pellet or paste with minimum loss of water?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Mammals, amphibians, and land snails</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Bony fishes, reptiles, and insects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Reptiles, birds, land snails, and insects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Aquatic insects, birds, and marine fishes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'Text validation: \'Reptiles, birds, land snails and insects excrete nitrogenous wastes as uric acid in the form of pellet or paste with a minimum loss of water and are called uricotelic animals.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Excretory Structures across Animal Kingdom</h3>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Protonephridia or flame cells are the primary excretory structures in which of the following sets of organisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Earthworms, cockroaches, and prawns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Platyhelminthes (e.g., Planaria), rotifers, some annelids, and the cephalochordate Amphioxus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Land snails, insects, and birds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Planaria, earthworms, and aquatic insects</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'Text validation: \'Protonephridia or flame cells are the excretory structures in Platyhelminthes (Flatworms, e.g., Planaria), rotifers, some annelids and the cephalochordate Amphioxus.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. What is the primary functional concern of protonephridia in the animals where they are present?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Elimination of complex protein metabolites only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Gaseous exchange of carbon dioxide</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Ionic and fluid volume regulation, i.e., osmoregulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Active secretion of urea pellets</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'C', 'Text states: \'Protonephridia are primarily concerned with ionic and fluid volume regulation, i.e., osmoregulation.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. Match the structures \'Nephridia\' and \'Malpighian tubules\' with their respective representative animals as mentioned in the text:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Nephridia - Cockroaches; Malpighian tubules - Earthworms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Nephridia - Prawns; Malpighian tubules - Planaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Nephridia - Earthworms and other annelids; Malpighian tubules - Most insects including cockroaches</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Nephridia - Amphioxus; Malpighian tubules - Rotifers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'C', 'The text notes that Nephridia are tubular excretory structures of earthworms/annelids, and Malpighian tubules are for most insects including cockroaches.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Antennal glands or green glands perform the excretory function in which of the following organisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Insects like cockroaches</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Flatworms like Planaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Crustaceans like prawns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Cephalochordates like Amphioxus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'C', 'Text explicitly states: \'Antennal glands or green glands perform the excretory function in crustaceans like prawns.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Human Excretory System - Gross Anatomy & Dimensions</h3>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. What are the constituent anatomical parts of the human excretory system as listed in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) A single large kidney, one ureter, a urinary bladder, and a urethra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) A pair of kidneys, a pair of vasa recta, a pelvis, and a urethra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) A pair of kidneys, one pair of ureters, a urinary bladder, and a urethra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) A pair of kidneys, a pair of adrenal glands, a pair of calyces, and a bladder</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'C', 'Text validation: \'In humans, the excretory system consists of a pair of kidneys, one pair of ureters, a urinary bladder and a urethra...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Identify the correct spatial position and vertebral levels between which the human kidneys are situated inside the abdominal cavity.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Between the 5th thoracic and 12th thoracic vertebra close to the ventral wall</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Between the last thoracic and third lumbar vertebra close to the dorsal inner wall</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Between the 1st lumbar and 5th lumbar vertebra close to the dorsal inner wall</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Between the last cervical and 12th thoracic vertebra close to the lateral wall</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'B', 'Text validation: \'situated between the levels of last thoracic and third lumbar vertebra close to the dorsal inner wall of the abdominal cavity.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. What are the average dimensional measurements (length, width, thickness) and weight of an adult human kidney?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Length: 5-7 cm, Width: 2-3 cm, Thickness: 10-12 cm, Weight: 200-250 g</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Length: 15-20 cm, Width: 10-12 cm, Thickness: 5-7 cm, Weight: 120-170 g</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Length: 10-12 cm, Width: 5-7 cm, Thickness: 2-3 cm, Weight: 120-170 g</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Length: 10-12 cm, Width: 3-4 cm, Thickness: 1-2 cm, Weight: 150-180 g</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'C', 'Text validation: \'Each kidney of an adult human measures 10-12 cm in length, 5-7 cm in width, 2-3 cm in thickness with an average weight of 120-170 g.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Towards the center of the inner concave surface of the kidney is a notch called ______, through which the ureter, blood vessels, and nerves enter.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Calyx</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Hilum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Medullary pyramid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'C', 'Text states: \'Towards the centre of the inner concave surface of the kidney is a notch called hilum through which ureter, blood vessels and nerves enter.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Inner to the hilum is a broad funnel-shaped space called the ______ with projections called ______ .</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Medulla, medullary pyramids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Renal pelvis, calyces</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Renal capsule, renal columns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Columns of Bertini, cortex</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'Text validation: \'Inner to the hilum is a broad funnel shaped space called the renal pelvis with projections called calyces.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Inside the kidney, the two distinct zones are an outer ______ and an inner ______ .</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Medulla, cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Capsule, pelvis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Cortex, medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Column, pyramid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'C', 'Text validation: \'Inside the kidney, there are two zones, an outer cortex and an inner medulla.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. What are Columns of Bertini (renal columns)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Projections of the medullary pyramids into the cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) The tough outer connective tissue layer of the renal capsule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Extensions of the cortex in between the medullary pyramids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Specialized blood vessel networks running parallel to the collecting duct</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'C', 'Text states: \'The cortex extends in between the medullary pyramids as renal columns called Columns of Bertini\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Anatomy of the Nephron - Functional Units</h3>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. Approximately how many complex tubular structures (nephrons) are contained within each human kidney?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) 10,000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Nearly 500,000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Nearly one million</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Two million</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'Text states: \'Each kidney has nearly one million complex tubular structures called nephrons...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. Every single nephron consists of which two primary constituent parts?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Afferent arteriole and efferent arteriole</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Cortex and medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Glomerulus and renal tubule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Bowman\'s capsule and Henle\'s loop</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'C', 'Text states: \'Each nephron has two parts the glomerulus and the renal tubule.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. What is the glomerulus, and what blood vessel structure forms it?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) A collection of renal tubules formed by the efferent arteriole</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) A tuft of capillaries formed by the afferent arteriole (a fine branch of renal artery)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) A secondary plexus formed by the vasa recta</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) The opening funnel of the renal pelvis</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'Text states: \'Glomerulus is a tuft of capillaries formed by the afferent arteriole a fine branch of renal artery.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. Blood is carried AWAY from the glomerulus by which of the following structures?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Afferent arteriole</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Efferent arteriole</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Renal vein</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Vasa recta</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'B', 'Text validation: \'Blood from the glomerulus is carried away by an efferent arteriole.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. The Malpighian body or renal corpuscle is structurally composed of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Glomerulus along with Proximal Convoluted Tubule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Bowman\'s capsule along with Henle\'s loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Glomerulus along with Bowman\'s capsule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Distal Convoluted Tubule and Collecting duct</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'C', 'Text states: \'Glomerulus alongwith Bowman\'s capsule, is called the malpighian body or renal corpuscle...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. Tracing the sequential parts of the renal tubule downstream from Bowman\'s capsule, what is the exact chronological sequence?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) DCT &rarr; Henle\'s loop &rarr; PCT &rarr; Collecting duct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) PCT &rarr; Henle\'s loop (descending then ascending limb) &rarr; DCT &rarr; Collecting duct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Henle\'s loop &rarr; PCT &rarr; DCT &rarr; Pelvis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) PCT &rarr; DCT &rarr; Vasa recta &rarr; Collecting duct</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'According to the text, the tubule continues as highly coiled PCT, then hairpin shaped Henle\'s loop with descending/ascending limbs, continuing as highly coiled DCT, opening into the straight collecting duct.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Which specific parts of the nephron are located in the cortical region of the kidney, and which parts dip into the medulla?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Loop of Henle is in the cortex; Malpighian corpuscle, PCT, and DCT dip into the medulla.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) All segments of the nephron are entirely contained within the cortical region.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Malpighian corpuscle, PCT, and DCT are in the cortical region; the loop of Henle dips into the medulla.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Only the collecting duct is in the cortex; all other structures are inside the inner medulla.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'C', 'Text states: \'The Malpighian corpuscle, PCT and DCT of the nephron are situated in the cortical region of the kidney whereas the loop of Henle dips into the medulla.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. Differentiate between Cortical Nephrons and Juxta medullary Nephrons based on the length of Henle\'s loop and its extension into the medulla.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Cortical: loop of Henle is long and deep. Juxta medullary: loop of Henle is absent.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Cortical: loop of Henle is too short and extends very little into medulla. Juxta medullary: loop is very long and runs deep into the medulla.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Cortical: lack a proximal convoluted tubule. Juxta medullary: lack a distal convoluted tubule.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) There is no difference in length; they differ only in their relative weights.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'Text validation: In majority (cortical), loop of Henle is too short and extends very little into medulla. In some (juxta medullary), the loop of Henle is very long and runs deep into the medulla.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. What are peritubular capillaries and the vasa recta?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Thick structural muscular fibers supporting the outer renal capsule shape.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Fine capillary network around the renal tubule (from efferent arteriole) and a minute U-shaped vessel running parallel to Henle\'s loop respectively.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Major branches of the inferior vena cava that bypass blood filtration completely.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Lymphatic drainage capillaries clustered around the straight collecting duct.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'Text specifies: \'The efferent arteriole... forms a fine capillary network around the renal tubule called the peritubular capillaries. A minute vessel of this network runs parallel to the Henle\'s loop forming a \'U\' shaped vasa recta.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. What is the status of the vasa recta in cortical nephrons?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) It is highly hypertrophied and elongated</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) It is absent or highly reduced</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) It takes the shape of a double-walled cup enclosing the PCT</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) It completely replaces the peritubular capillary network</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'Text validation: \'Vasa recta is absent or highly reduced in cortical nephrons.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">The Process of Urine Formation - Step 1: Ultrafiltration</h3>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. What are the three main processes involved sequentially in the formation of urine by the nephron?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Deamination, transition, and excretion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Glomerular filtration, reabsorption, and secretion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Diffusion, active ingestion, and osmotic concentration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Dialysis, ultrafiltration, and voluntary micturition</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'B', 'Text states: \'Urine formation involves three main processes namely, glomerular filtration, reabsorption and secretion...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. On average, how much blood is filtered by the human kidneys per minute, and what fraction of the cardiac output does this represent?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) 5000 ml/min, which is roughly 100% of cardiac output</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) 1100-1200 ml/min, which constitutes roughly 1/5th of the blood pumped out by each ventricle per minute</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) 180 ml/min, which constitutes roughly 1/50th of cardiac output</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) 125 ml/min, which constitutes roughly 1/10th of total blood volume</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'Text states: \'On an average, 1100-1200 ml of blood is filtered by the kidneys per minute which constitute roughly 1/5th of the blood pumped out by each ventricle of the heart in a minute.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. Filtration of blood through the glomerulus occurs across three distinct structural layers. What is their precise anatomical sequence?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Capsule wall, podocytes, and tubular lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Afferent endothelium, efferent epithelium, and vasa recta</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Endothelium of glomerular blood vessels, epithelium of Bowman\'s capsule, and a basement membrane between them</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Cortical endothelium, medullary interstitial membrane, and calyx wall</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'C', 'Text states: \'filtration of blood through 3 layers, i.e., the endothelium of glomerular blood vessels, the epithelium of Bowman\'s capsule and a basement membrane between these two layers.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. What are podocytes, and what are filtration slits or slit pores?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Secretory epithelial cells located inside the Proximal Convoluted Tubule brush border.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Epithelial cells of Bowman\'s capsule arranged intricately to leave minute spaces for fine plasma filtration.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Endothelial cells of the loop of Henle that are impermeable to major ionic species.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Cells forming the vasa recta walls that permit counter current exchange.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'B', 'Text validation: \'The epithelial cells of Bowman\'s capsule called podocytes are arranged in an intricate manner so as to leave some minute spaces called filtration slits or slit pores.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. Why is glomerular filtration considered a process of \'ultrafiltration\'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Because it consumes massive amounts of ATP energy to force fluid out.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Because blood is filtered so finely that almost all constituents of plasma except the proteins pass onto the lumen of Bowman\'s capsule.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Because it exclusively filters out large structural proteins while leaving all fluids behind.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Because the process takes place at an extremely slow and regulated pace.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'Text validation: \'Blood is filtered so finely through these membranes, that almost all the constituents of the plasma except the proteins pass onto the lumen of the Bowman\'s capsule. Therefore, it is considered as a process of ultra filtration.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. Define the baseline Glomerular Filtration Rate (GFR) values of a healthy individual per minute and per day.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) 1.5 ml/minute, equivalent to 180 ml per day</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) 1200 ml/minute, equivalent to 500 litres per day</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Approximately 125 ml/minute, equivalent to 180 litres per day</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) 70 ml/minute, equivalent to 1.5 litres per day</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'C', 'Text states: \'GFR in a healthy individual is approximately 125 ml/minute, i.e., 180 litres per day!\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. What is the Juxtaglomerular Apparatus (JGA), and how is it structurally formed?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) A nervous plexus located entirely inside the inner core of the medullary pyramid.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) A special sensitive region formed by cellular modifications in the distal convoluted tubule and the afferent arteriole at the location of their contact.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) A specialized loop structure running alongside the descending limb of Henle\'s loop.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) An endocrine gland sitting directly on top of the tough renal capsule layer.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'Text states: \'JGA is a special sensitive region formed by cellular modifications in the distal convoluted tubule and the afferent arteriole at the location of their contact.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. How does the JGA homeostatically respond to an acute fall in the Glomerular Filtration Rate (GFR)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) It triggers the neurohypophysis to release excessive amounts of vasopressin.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) It suppresses the action of podocytes to make filtration slits completely shut.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) It activates the JG cells to release renin, which stimulates glomerular blood flow and brings GFR back to normal.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) It secretes aldosterone directly into the renal pelvis to decrease osmolarity.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'C', 'Text states: \'A fall in GFR can activate the JG cells to release renin which can stimulate the glomerular blood flow and thereby the GFR back to normal.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Urine Formation - Steps 2 & 3: Reabsorption & Secretion</h3>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Given that 180 liters of filtrate is formed daily while the average daily volume of urine excreted is only 1.5 liters, what percentage of the filtrate must be reabsorbed by the renal tubules?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) 10 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) 50 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) 75 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Nearly 99 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'D', 'Text validation: \'A comparison of the volume... suggest that nearly 99 per cent of the filtrate has to be reabsorbed by the renal tubules. This process is called reabsorption.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. Categorize the transport mechanisms (Active vs Passive) utilized for the reabsorption of glucose, amino acids, Na+, nitrogenous wastes, and water.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Glucose, amino acids, Na+ active; Nitrogenous wastes, water passive.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Nitrogenous wastes, glucose active; Na+, water, amino acids passive.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) All components are exclusively absorbed via active transport mechanics.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Water and glucose active; Na+ and nitrogenous wastes passive.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'A', 'Text validation: \'substances like glucose, amino acids, Na+, etc., in the filtrate are reabsorbed actively whereas the nitrogenous wastes are absorbed by passive transport. Reabsorption of water also occurs passively...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. What substances are selectively secreted into the filtrate by tubular cells during urine formation, and what is its homeostatic significance?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Glucose and plasma proteins; to maintain blood viscosity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) H+, K+ and ammonia; helps in the maintenance of ionic and acid-base balance of body fluids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Sodium and urea; to lower interstitial medullary fluid osmolarity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Carbon dioxide and bile pigments; to clear digestive waste</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'Text validation: \'the tubular cells secrete substances like H+, K+ and ammonia into the filtrate. Tubular secretion is also an important step... helps in the maintenance of ionic and acid base balance of body fluids.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Segment-wise Function of the Tubules</h3>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. What type of cellular epithelium lines the Proximal Convoluted Tubule (PCT), and what percentage of essential nutrients, electrolytes, and water is reabsorbed here?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Simple squamous epithelium; 10-20% reabsorption</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Simple cuboidal brush border epithelium; nearly all essential nutrients, and 70-80 per cent of electrolytes and water</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Stratified columnar ciliated epithelium; 50% reabsorption</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Glandular keratinized epithelium; 99% of nitrogenous waste</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'Text specifies: \'PCT is lined by simple cuboidal brush border epithelium... Nearly all of the essential nutrients, and 70-80 per cent of electrolytes and water are reabsorbed by this segment.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. How does the PCT specifically maintain the pH and ionic balance of body fluids?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) By absorbing glucose and secreting large amounts of NaCl crystals.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) By selective secretion of hydrogen ions and ammonia into the filtrate and absorption of HCO3- from it.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) By blocking water passage while allowing free diffusion of lipids.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) By secreting potassium ions exclusively into the medullary interstitium.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'Text states: \'PCT also helps to maintain the pH and ionic balance of the body fluids by selective secretion of hydrogen ions and ammonia into the filtrate and by absorption of HCO3- from it.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Compare the reabsorption characteristics and permeability of the descending and ascending limbs of Henle\'s loop.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Descending limb is impermeable to water, ascending limb is permeable to water.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Descending limb is permeable to electrolytes; ascending limb is impermeable to both water and electrolytes.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Descending limb is permeable to water but almost impermeable to electrolytes (concentrates filtrate); Ascending limb is impermeable to water but allows transport of electrolytes (dilutes filtrate).</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Reabsorption is maximum in the ascending limb for all components.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'C', 'Text states: \'The descending limb of loop of Henle is permeable to water but almost impermeable to electrolytes. This concentrates the filtrate... The ascending limb is impermeable to water but allows transport of electrolytes... gets diluted\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Where does conditional reabsorption of Na+ and water take place within the nephron tubule?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Bowman\'s capsule lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Proximal Convoluted Tubule (PCT)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Descending limb of Henle\'s loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Distal Convoluted Tubule (DCT)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'D', 'Text validation: \'Distal Convoluted Tubule (DCT): Conditional reabsorption of Na+ and water takes place in this segment.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. What are the reabsorption and secretion capabilities of the DCT as mentioned in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Reabsorption of glucose; selective secretion of urea pellets.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Capable of reabsorption of HCO3- and selective secretion of hydrogen, potassium ions, and NH3.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Complete impermeability to sodium-potassium balance mechanisms.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Secretion of plasma proteins directly into the urine filtrate.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'Text specifies: \'DCT is also capable of reabsorption of HCO3- and selective secretion of hydrogen and potassium ions and NH3 to maintain the pH and sodium-potassium balance in blood.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. What roles does the Collecting Duct play in concentrating urine and maintaining interstitial osmolarity?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) It absorbs electrolytes actively to cause complete dilution of the urine output.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) It allows large amounts of water to be reabsorbed to produce concentrated urine, and allows passage of small amounts of urea into medullary interstitium.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) It functions as a completely closed pipeline with zero fluid movement.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) It converts filtrate into uric acid crystal sheets before excretion.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'Text specifies: \'Large amounts of water could be reabsorbed from this region to produce a concentrated urine. This segment allows passage of small amounts of urea into the medullary interstitium to keep up the osmolarity.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Mechanism of Concentration of the Filtrate - Counter Current</h3>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Which two specific structural loops play a significant role in the counter current mechanism to produce concentrated urine?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Glomerulus and Bowman\'s capsule layers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) PCT and DCT vascular branches</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Henle\'s loop and vasa recta</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Renal pelvis and collecting duct systems</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'C', 'Text states: \'The Henle\'s loop and vasa recta play a significant role in this [producing concentrated urine].\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. What dynamic fact forms the basic structural framework of the counter current mechanism within the limbs of Henle\'s loop and vasa recta?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) The flow of material is parallel and moving in identical directions.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) The flow of filtrate in the two limbs of Henle\'s loop is in opposite directions, and the flow of blood through the two limbs of vasa recta is also in a counter current pattern.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Blood flows away from the cortex while filtrate remains completely static.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Materials cross over exclusively via high pressure lymphatic pumps.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'Text validation: \'The flow of filtrate in the two limbs of Henle\'s loop is in opposite directions and thus forms a counter current. The flow of blood through the two limbs of vasa recta is also in a counter current pattern.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. Describe the osmolarity gradient from the outer cortex to the inner medullary interstitium in human kidneys as detailed in the text.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Drops from 1200 mOsmol/L in the cortex down to 300 mOsmol/L in the medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Increases from 300 mOsmol/L in the cortex to about 1200 mOsmol/L in the inner medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Remains uniformly constant at 300 mOsmol/L throughout all zones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Fluctuates strictly between 100 and 200 mOsmol/L daily</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'Text states: \'maintaining an increasing osmolarity towards the inner medullary interstitium, i.e., from 300 mOsmolL^-1 in the cortex to about 1200 mOsmolL^-1 in the inner medulla.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Which two distinct chemical substances are mainly responsible for causing the medullary interstitial concentration gradient?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Glucose and Potassium chloride</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) NaCl and urea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Ammonia and bicarbonate ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Bilirubin and steroid hormones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'Text validation: \'This gradient is mainly caused by NaCl and urea.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Trace the exact exchange pathway of NaCl between Henle\'s loop and the vasa recta.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Filtered directly by the glomerulus and reabsorbed entirely by the collecting tubule.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Transported by ascending limb of Henle\'s loop, exchanged with descending limb of vasa recta, and returned to interstitium by ascending portion of vasa recta.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Absorbed passively into the cortex from the Bowman\'s capsule epithelium.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Secreted into the vasa recta via active transport across the adrenal gland cortex.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'Text states: \'NaCl is transported by the ascending limb of Henle\'s loop which is exchanged with the descending limb of vasa recta. NaCl is returned to the interstitium by the ascending portion of vasa recta.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. Trace the movement pathway of urea that helps maintain the high medullary interstitial gradient.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Enters thin segment of ascending limb of Henle\'s loop and is transported back to interstitium by the collecting tubule.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Completely excreted via active secretion in the PCT without returning to the matrix.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Diffuses across the cortex into the renal capsule wall.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Exchanged between the afferent and efferent arteriole in the Malpighian body.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'A', 'Text states: \'Similarly, small amounts of urea enter the thin segment of the ascending limb of Henle\'s loop which is transported back to the interstitium by the collecting tubule.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Human kidneys can produce urine nearly ______ times more concentrated than the initial filtrate formed.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Two</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Four</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Ten</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) One hundred</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'Text validation: \'Human kidneys can produce urine nearly four times concentrated than the initial filtrate formed.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Regulation of Kidney Function - Hormonal Feedback</h3>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. Which three regulatory/hormonal feedback systems efficiently monitor and regulate kidney function in humans?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Medulla oblongata, thyroid gland, and pancreas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Hypothalamus, JGA, and to a certain extent, the heart</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Skin, lungs, and liver enzymes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Adrenal capsule, salivary glands, and urinary bladder</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'Text states: \'efficiently monitored and regulated by hormonal feedback mechanisms involving the hypothalamus, JGA and to a certain extent, the heart.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. What factors activate the body\'s osmoreceptors, and what happens when there is an excessive loss of fluid?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Increases in body weight; triggers thyroid hormone secretion.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Changes in blood volume, body fluid volume and ionic concentration; stimulates hypothalamus to release ADH (vasopressin).</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Fluctuations in temperature; switches off the posterior pituitary gland.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Decrease in urea excretion; stimulates the heart to release ANF.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'B', 'Text specifies that osmoreceptors are activated by changes in blood volume, body fluid volume, and ionic concentration. Excessive fluid loss stimulates hypothalamus to release ADH/vasopressin from neurohypophysis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. What is the precise physiological function of Antidiuretic Hormone (ADH) or vasopressin on the tubules, and how does its feedback loop close?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) It inhibits reabsorption of Na+; loop closes when blood volume falls.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) It facilitates water reabsorption from latter parts of the tubule, preventing diuresis; increase in body fluid volume switches off osmoreceptors and suppresses ADH.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) It acts as a powerful vasodilator that lowers blood pressure across the glomerulus.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) It actively secretes excess water into the collecting duct.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'Text validation: \'ADH facilitates water reabsorption from latter parts of the tubule, thereby preventing diuresis. An increase in body fluid volume can switch off the osmoreceptors and suppress the ADH release to complete the feedback.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Beyond fluid reabsorption, how does ADH alter kidney function through vascular effects?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) It dilates blood vessels, decreasing blood pressure and GFR.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) It has constrictory effects on blood vessels, increasing blood pressure, which increases glomerular blood flow and thereby GFR.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) It completely shuts down blood flow via the renal artery.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) It forces blood to bypass the cortical nephrons into vasa recta.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'Text states: \'ADH can also affect the kidney function by its constrictory effects on blood vessels. This causes an increase in blood pressure. An increase in blood pressure can increase the glomerular blood flow and thereby the GFR.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. Trace the precise molecular cascade of the Renin-Angiotensin mechanism triggered by a fall in glomerular blood flow, pressure, or GFR.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) JG cells release aldosterone &rarr; converts renin to angiotensinogen &rarr; activates heart atria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) JG cells release renin &rarr; converts angiotensinogen in blood to angiotensin I &rarr; further to angiotensin II (powerful vasoconstrictor)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Podocytes release angiotensin I &rarr; converts vasopressin to renin &rarr; dilates vessels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Liver releases aldosterone &rarr; converts angiotensin II into active sodium channels</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'Text states: \'activate the JG cells to release renin which converts angiotensinogen in blood to angiotensin I and further to angiotensin II. Angiotensin II, being a powerful vasoconstrictor, increases the glomerular blood pressure and thereby GFR.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. What additional endocrine role does Angiotensin II play regarding the adrenal cortex, and what are its consequences?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Suppresses adrenal cortex; halts sodium absorption.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Activates adrenal cortex to release Aldosterone &rarr; causes reabsorption of Na+ and water from distal parts of tubule &rarr; increases blood pressure and GFR.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Causes direct release of heparin into the artificial kidney matrix.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Stimulates the release of ANF from the adrenal cortex zone.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'Text validation: \'Angiotensin II also activates the adrenal cortex to release Aldosterone. Aldosterone causes reabsorption of Na+ and water from the distal parts of the tubule. This also leads to an increase in blood pressure and GFR.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. What factor stimulates the release of Atrial Natriuretic Factor (ANF), what is its mechanism, and how does it affect the Renin-Angiotensin system?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Decreased fluid loss; constricts blood vessels to raise GFR further.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Excessive conversion of urea in liver; stimulates aldosterone pathways.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) An increase in blood flow to the atria of the heart; causes vasodilation (dilation of blood vessels) and decreases blood pressure, acting as a check on the renin-angiotensin mechanism.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Stretching of the urinary bladder walls; blocks the posterior pituitary feedback.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'C', 'Text states: \'An increase in blood flow to the atria of the heart can cause the release of Atrial Natriuretic Factor (ANF). ANF can cause vasodilation... and decrease blood pressure. ANF mechanism, therefore, acts as a check on the renin-angiotensin mechanism.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Micturition & Clinical Evaluation of Urine</h3>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. Describe the sequence of events involved in the neural mechanism called the micturition reflex.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Constriction of ureters &rarr; signaling to JGA &rarr; passive release via renal pelvis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Bladder filling stretches walls &rarr; stretch receptors send signals to CNS &rarr; CNS passes motor messages to contract bladder smooth muscles and simultaneously relax urethral sphincter &rarr; urine release.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) CNS signals sphincter contraction &rarr; relaxation of smooth muscles &rarr; urine retention feedback.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Voluntary contraction of vasa recta vessels &rarr; forcing fluid directly into urethra.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'According to the text, bladder filling causes stretching, stretch receptors signal CNS, which passes motor messages initiating smooth muscle contraction and simultaneous urethral sphincter relaxation, releasing urine.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. What are the key baseline baseline characteristics (volume, color, pH, daily urea content) of human urine excreted per day?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Volume: 5 liters/day, dark red, highly alkaline (pH 8.5), 10 gm urea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Volume: 1 to 1.5 litres per day, light yellow coloured watery fluid, slightly acidic (pH-6.0), 25-30 gm of urea excreted</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Volume: 180 liters/day, colorless, completely neutral (pH 7.0), 100 gm urea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Volume: 0.5 liters/day, deep orange, highly acidic (pH 4.5), 50 gm urea</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'Text states: \'An adult human excretes, on an average, 1 to 1.5 litres of urine per day. The urine formed is a light yellow coloured watery fluid which is slightly acidic (pH-6.0)... On an average, 25-30 gm of urea is excreted out per day.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. Clinical analysis of urine reveals presence of glucose (Glycosuria) and ketone bodies (Ketonuria). What metabolic disorder do these findings indicate?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Glomerulonephritis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Uremia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Diabetes mellitus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Renal calculi</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'C', 'Text explicit validation: \'presence of glucose (Glycosuria) and ketone bodies (Ketonuria) in urine are indicative of diabetes mellitus.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Role of Accessory Organs in Excretion</h3>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. What are the specific excretory contributions of human Lungs and Liver as specified by the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Lungs remove oxygen; Liver removes large sheets of structural glycogen.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Lungs remove large amounts of CO2 (approx. 200mL/minute) and water; Liver secretes bile containing bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins and drugs.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Lungs excrete urea paste; Liver filters 125 ml plasma per minute actively.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) They do not play any real accessory role; excretion is 100% handled by kidneys.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'Text states: \'Our lungs remove large amounts of CO2 (approximately 200mL/minute) and also significant quantities of water... Liver, the largest gland... secretes bile-containing substances like bilirubin, biliverdin, cholesterol, degraded steroid hormones, vitamins and drugs.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. Differentiate between the excretory content eliminated via Sweat glands and Sebaceous glands in human skin.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Sweat glands eliminate sterols and waxes; Sebaceous glands eliminate lactic acid and water.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Sweat glands eliminate bile pigments; Sebaceous glands eliminate large protein crystals.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Sweat glands eliminate watery fluid containing NaCl, small amounts of urea, and lactic acid; Sebaceous glands eliminate sterols, hydrocarbons, and waxes through sebum.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Both glands eliminate exactly identical proportions of pure ammonium ions.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'C', 'Text states: \'Sweat... is a watery fluid containing NaCl, small amounts of urea, lactic acid... Sebaceous glands eliminate certain substances like sterols, hydrocarbons and waxes through sebum.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Complete the statement based on text assertions: Small amounts of nitrogenous wastes can be eliminated through ______ too.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Tears</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Saliva</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Sweat only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Gastric juice</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'Text explicit validation: \'Do you know that small amounts of nitrogenous wastes could be eliminated through saliva too?\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Disorders of the Excretory System</h3>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. What is uremia, and what clinical method is used to remove urea from the blood of such patients?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) Inflammation of glomeruli; corrected via renal calculi mass removal.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) Accumulation of glucose in urine; corrected via insulin feedback injections.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) Accumulation of urea in blood due to malfunctioning of kidneys; treated via a process called hemodialysis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) Stone formation inside calyces; treated via extensive water reabsorption.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'C', 'Text states: \'Malfunctioning of kidneys can lead to accumulation of urea in blood, a condition called uremia... In such patients, urea can be removed by a process called hemodialysis.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. Trace the step-by-step structural mechanics of Hemodialysis inside an artificial kidney unit as detailed by the textbook.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Blood drained from a vein &rarr; added anti-heparin &rarr; passed through porous steel lines &rarr; back via artery.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) Blood drained from convenient artery &rarr; pumped into dialysing unit after adding heparin &rarr; passes through coiled cellophane tube surrounded by dialysing fluid (plasma composition without nitrogenous waste) &rarr; cleared blood pumped back via vein after adding anti-heparin.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Blood is completely replaced with synthetic plasma fluid inside the renal pelvis matrix directly.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Blood is filtered based on active transport using cellular modifications of podocyte cells.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'B', 'The text detailed description: Blood from convenient artery + heparin enters a coiled cellophane tube surrounded by dialysing fluid lacking nitrogenous waste; molecules move down gradient; blood returned via vein + anti-heparin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. What is the ultimate therapeutic method used in the correction of acute renal failure?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Chronic high-frequency hemodialysis for life</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Kidney transplantation from a functioning donor, preferably a close relative</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Injection of anti-heparin into the Bowman\'s capsule lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Surgical reconstruction of the Columns of Bertini</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'B', 'Text states: \'Kidney transplantation is the ultimate method in the correction of acute renal failures (kidney failure). A functioning kidney is used... from a donor, preferably a close relative, to minimise its chances of rejection by the immune system of the host.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. Differentiate between Renal calculi and Glomerulonephritis based on their text definitions.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Renal calculi: accumulation of glucose; Glomerulonephritis: accumulation of urea pellets.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Renal calculi: inflammation of glomeruli; Glomerulonephritis: stone formed within the calyx.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Renal calculi: Stone or insoluble mass of crystallised salts (oxalates, etc.) formed within the kidney; Glomerulonephritis: Inflammation of glomeruli of kidney.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) They represent identical terms for structural variations of uremia.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'C', 'Text validation: \'Renal calculi: Stone or insoluble mass of crystallised salts (oxalates, etc.) formed within the kidney. Glomerulonephritis: Inflammation of glomeruli of kidney.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 69</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: var(--correct-color);">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: var(--incorrect-color);">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. High-Yield Line-by-Line Complete Evaluation Database.
+    </footer>
+
+    <script>
+        // Quiz State Management Dictionary
+        const totalQuestions = 69;
+        const quizState = {};
+        
+        let attemptedCount = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Guard clause to prevent double submission
+            if (quizState[qNum]) return;
+
+            const radioGroup = document.getElementsByName('q' + qNum);
+            let selectedValue = null;
+            let selectedRadio = null;
+
+            // Extract user selection
+            for (let i = 0; i < radioGroup.length; i++) {
+                if (radioGroup[i].checked) {
+                    selectedValue = radioGroup[i].value;
+                    selectedRadio = radioGroup[i];
+                    break;
+                }
+            }
+
+            // Alert user if no selection was made before submitting
+            if (!selectedValue) {
+                alert("Please select an option before submitting your answer!");
+                return;
+            }
+
+            // Register question block as locked/attempted
+            quizState[qNum] = {
+                userAnswer: selectedValue,
+                isCorrect: selectedValue === correctLetter
+            };
+
+            attemptedCount++;
+
+            // Lock UI elements within this question block card
+            const qBlock = document.getElementById('qblock-' + qNum);
+            const optionsItems = qBlock.querySelectorAll('.option-item');
+            optionsItems.forEach(item => {
+                item.classList.add('locked');
+                const radio = item.querySelector('input[type="radio"]');
+                radio.disabled = true;
+
+                // Color validation mapping
+                const currentVal = radio.value;
+                if (currentVal === correctLetter) {
+                    item.classList.add('option-correct');
+                } else if (currentVal === selectedValue && selectedValue !== correctLetter) {
+                    item.classList.add('option-incorrect');
+                }
+            });
+
+            // Disable block's submit button
+            const submitBtn = qBlock.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+
+            // Handle localized message evaluation block feedback
+            const feedbackBlock = document.getElementById('feedback-' + qNum);
+            if (quizState[qNum].isCorrect) {
+                correctCount++;
+                feedbackBlock.className = "feedback-message feedback-correct";
+                feedbackBlock.innerHTML = `<strong>CORRECT! [+4 Marks]</strong><br>${explanationText}`;
+            } else {
+                incorrectCount++;
+                feedbackBlock.className = "feedback-message feedback-incorrect";
+                feedbackBlock.innerHTML = `<strong>INCORRECT! [-1 Mark]</strong><br>Correct Answer: <strong>${correctLetter}</strong><br>${explanationText}`;
+            }
+
+            // Repaint and update live metrics values on dashboard
+            updateLiveTracker();
+        }
+
+        function updateLiveTracker() {
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            
+            // Compute Net marks according to target rules (+4 for correct, -1 for incorrect)
+            const netScore = (correctCount * 4) - (incorrectCount * 1);
+            document.getElementById('stat-score').innerText = `${netScore} M`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interACTIVE EDUCATION – Chapter 3: Plant Kingdom | Exhaustive NEET Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --navy: #0d1b2a;
+            --forest: #1a3a2a;
+            --teal: #0e9e8c;
+            --teal-light: #14c4ae;
+            --teal-dim: rgba(14,158,140,0.12);
+            --orange: #f07c2a;
+            --orange-light: #ffa85c;
+            --white: #f8faf9;
+            --card: #ffffff;
+            --border: #d4e4dc;
+            --correct-bg: #e8f8f1;
+            --correct-border: #27ae60;
+            --wrong-bg: #fdf0ee;
+            --wrong-border: #cb4335;
+            --text-main: #1a2e24;
+            --text-muted: #5a7a68;
+            --section-bg: #f0f7f4;
+            --shadow: 0 2px 16px rgba(14,158,140,0.10);
+            --shadow-hover: 0 6px 28px rgba(14,158,140,0.18);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--section-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 4rem;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--navy) 60%, #0b2233 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2.8rem 1.2rem 2.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(14,158,140,0.05) 28px, rgba(14,158,140,0.05) 30px);
+            pointer-events: none;
+        }
+        header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.5rem, 4vw, 2.4rem);
+            letter-spacing: 0.12em;
+            color: var(--teal-light);
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(14,196,174,0.4);
+        }
+        header h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.06em;
+            margin-top: 0.3rem;
+        }
+        .chapter-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            background: rgba(240,124,42,0.18);
+            border: 1.5px solid var(--orange);
+            color: var(--orange-light);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            padding: 0.4rem 1.4rem;
+            border-radius: 30px;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── LAYOUT ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1rem 2rem;
+        }
+
+        /* ── RULES CARD ── */
+        .rules-card {
+            background: var(--card);
+            border-left: 4px solid var(--teal);
+            border-radius: 10px;
+            padding: 1.2rem 1.6rem;
+            margin-bottom: 2.2rem;
+            box-shadow: var(--shadow);
+        }
+        .rules-card h3 {
+            font-family: 'Space Mono', monospace;
+            color: var(--teal);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+        .rules-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .scoring-info {
+            display: flex; gap: 1.2rem; margin-top: 0.8rem; flex-wrap: wrap;
+        }
+        .score-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+        }
+        .score-tag.correct { background: var(--correct-bg); color: var(--correct-border); border: 1px solid var(--correct-border); }
+        .score-tag.wrong   { background: var(--wrong-bg);   color: var(--wrong-border);   border: 1px solid var(--wrong-border); }
+
+        /* ── SECTION ── */
+        .section-container {
+            margin-bottom: 2.4rem;
+        }
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(90deg, var(--forest), var(--teal) 80%);
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0;
+        }
+        .section-body {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 1.4rem 1.4rem 0.6rem;
+            display: flex; flex-direction: column; gap: 1.4rem;
+        }
+
+        /* ── QUESTION BLOCK ── */
+        .question-block {
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem 1.3rem 1rem;
+            background: #fafdfc;
+            transition: box-shadow 0.2s;
+        }
+        .question-block:hover { box-shadow: var(--shadow-hover); }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 0.97rem;
+            line-height: 1.55;
+            color: var(--text-main);
+            margin-bottom: 0.9rem;
+        }
+        .q-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--teal);
+            background: var(--teal-dim);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 0.55rem;
+            margin-bottom: 1rem;
+        }
+        .option-item label {
+            display: flex; align-items: flex-start; gap: 0.7rem;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            transition: border-color 0.15s, background 0.15s;
+            background: #fff;
+        }
+        .option-item label:hover { border-color: var(--teal); background: var(--teal-dim); }
+        .option-item input[type="radio"] { margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
+
+        /* Correct / wrong state */
+        .option-item.correct-choice label {
+            border-color: var(--correct-border) !important;
+            background: var(--correct-bg) !important;
+            color: #1a5c36;
+            font-weight: 600;
+        }
+        .option-item.wrong-choice label {
+            border-color: var(--wrong-border) !important;
+            background: var(--wrong-bg) !important;
+            color: #7b2020;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            background: linear-gradient(90deg, var(--forest), var(--teal));
+            color: #fff;
+            border: none;
+            padding: 0.55rem 1.4rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .submit-btn:disabled { background: #aac5bc; cursor: not-allowed; transform: none; opacity: 1; }
+
+        /* ── FEEDBACK ── */
+        .feedback-message {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        .feedback-message.show { display: block; }
+        .feedback-message.feedback-correct {
+            background: var(--correct-bg);
+            border-left: 4px solid var(--correct-border);
+            color: #1a5c36;
+        }
+        .feedback-message.feedback-wrong {
+            background: var(--wrong-bg);
+            border-left: 4px solid var(--wrong-border);
+            color: #7b2020;
+        }
+        .feedback-message strong { font-weight: 700; }
+
+        /* ── FLOATING SCORE DASHBOARD ── */
+        .score-dashboard {
+            position: fixed;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            background: var(--navy);
+            color: #fff;
+            border-radius: 14px;
+            padding: 1.1rem 1rem;
+            min-width: 150px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            border: 1.5px solid rgba(14,158,140,0.3);
+            z-index: 999;
+        }
+        .score-dashboard h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--teal-light);
+            text-align: center;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            padding: 0.28rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            gap: 0.6rem;
+        }
+        .score-metric:last-child { border-bottom: none; }
+        .score-metric span:first-child { color: rgba(255,255,255,0.6); font-size: 0.77rem; }
+        .score-metric span:last-child { font-family: 'Space Mono', monospace; font-size: 0.82rem; font-weight: 700; }
+        .score-total span:last-child { color: var(--orange-light); font-size: 0.95rem; }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding: 2rem 1rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ── MOBILE ── */
+        @media (max-width: 680px) {
+            .score-dashboard {
+                position: fixed;
+                top: auto; bottom: 0; right: 0; left: 0;
+                transform: none;
+                border-radius: 14px 14px 0 0;
+                display: flex; flex-wrap: wrap; align-items: center;
+                padding: 0.7rem 1rem;
+                min-width: unset;
+                gap: 0.3rem 1rem;
+            }
+            .score-dashboard h4 { display: none; }
+            .score-metric { border-bottom: none; font-size: 0.78rem; }
+            body { padding-bottom: 6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>INTERACTIVE EDUCATION</h1>
+    <h2>By DR. SHOBHIT SAXENA</h2>
+    <div class="chapter-badge">Chapter 3 – Plant Kingdom &nbsp;|&nbsp; Complete Line-by-Line NEET Database</div>
+</header>
+
+<div class="container">
+    <div class="rules-card">
+        <h3>📋 Exhaustive Line-by-Line Review Database</h3>
+        <p>Every conceptual assertion from NCERT Chapter 3 (Plant Kingdom) has been systematically isolated into a unique testing prompt. Questions follow the chronological sequence of the PDF. Assessment is instantaneous — submit each question block independently.</p>
+        <div class="scoring-info">
+            <span class="score-tag correct">✔ Correct: +4 Marks</span>
+            <span class="score-tag wrong">✘ Incorrect: −1 Mark</span>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 1 : INTRODUCTION & CLASSIFICATION SYSTEMS
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ Introduction & Classification Systems</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-1">
+                <div class="question-text"><span class="q-num">Q1</span>Which scientist's Five Kingdom classification scheme is the basis for the further classification discussed in Chapter 3?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Carolus Linnaeus (1753)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Whittaker (1969)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) George Bentham (1862)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Ernst Haeckel (1866)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1,'B','The chapter explicitly states it builds on the Five Kingdom classification proposed by Whittaker (1969), which includes Monera, Protista, Fungi, Animalia and Plantae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text"><span class="q-num">Q2</span>Which organisms that were once included in Plantae have now been EXCLUDED from Kingdom Plantae in modern classification?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Algae, Bryophytes, and Pteridophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Gymnosperms and Angiosperms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Fungi, and cell-walled members of Monera and Protista</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Only Fungi and Monera</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2,'C','The text states Fungi, and members of Monera and Protista having cell walls have now been excluded from Plantae, though earlier classifications placed them there.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text"><span class="q-num">Q3</span>Cyanobacteria are also referred to as blue-green algae. According to modern classification, are they considered 'algae'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Yes, they are classified as algae because they photosynthesize</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) No, cyanobacteria are not 'algae' anymore</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Yes, but only in the context of Kingdom Plantae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) They are algae only when found in aquatic habitats</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3,'B','The chapter explicitly states: the cyanobacteria that are also referred to as blue-green algae are not algae any more.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text"><span class="q-num">Q4</span>The earliest systems of classification were called 'artificial'. What was a primary criticism of these systems?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) They relied on biochemical characters and thus were too complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) They separated closely related species because they were based on only a few gross morphological characteristics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) They were entirely based on sexual characteristics only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) They considered internal anatomical features, causing confusion</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4,'B','Artificial systems used only gross superficial morphological characters and were based on a few characteristics. Such systems separated closely related species.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text"><span class="q-num">Q5</span>The androecium-based system of classification was given by which scientist?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Whittaker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Bentham and Hooker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Linnaeus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Ernst Haeckel</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5,'C','The chapter states artificial systems were based mainly on vegetative characters or on the androecium structure — the system given by Linnaeus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text"><span class="q-num">Q6</span>A natural classification for flowering plants considering internal features like anatomy, embryology and phytochemistry was given by which scientists?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Darwin and Wallace</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) George Bentham and Joseph Dalton Hooker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Carolus Linnaeus and Whittaker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Haeckel and Woese</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6,'B','Such a classification for flowering plants was given by George Bentham and Joseph Dalton Hooker — it considered external and internal features including ultrastructure, anatomy, embryology and phytochemistry.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text"><span class="q-num">Q7</span>Numerical Taxonomy assigns numbers and codes to all observable characters and processes the data. Which technology enables this?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Electron microscopy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Computers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Mass spectrometry</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) DNA sequencing instruments</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7,'B','Numerical Taxonomy which is now easily carried out using computers is based on all observable characteristics. Each character is given equal importance and hundreds of characters can be considered.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text"><span class="q-num">Q8</span>Cytotaxonomy uses which type of information to resolve classification confusions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Chemical constituents of plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Cytological information like chromosome number, structure, and behaviour</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Fossil evidence and geological records</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Gross morphological characters only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8,'B','Cytotaxonomy is based on cytological information like chromosome number, structure, behaviour — distinct from chemotaxonomy, which uses chemical constituents.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 2 : ALGAE – GENERAL
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.1 Algae – General Characteristics</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text"><span class="q-num">Q9</span>Which of the following BEST describes the basic characteristics of algae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Heterotrophic, multicellular, terrestrial</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Chlorophyll-bearing, simple, thalloid, autotrophic and largely aquatic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Chlorophyll-bearing, complex, vascular, and terrestrial</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Autotrophic, multicellular and exclusively marine</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9,'B','Algae are defined as chlorophyll-bearing, simple, thalloid, autotrophic and largely aquatic (both fresh water and marine) organisms.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text"><span class="q-num">Q10</span>Algae can also be found in habitats OTHER than water. Which of the following are non-aquatic habitats mentioned for algae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Moist stones, soils, and wood</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Arid deserts and snowfields only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Only inside the bodies of animals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Exclusively on the bark of trees</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10,'A','Besides aquatic habitats, algae occur in moist stones, soils and wood. They also occur in association with fungi (lichen) and animals (e.g., on sloth bear).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text"><span class="q-num">Q11</span>Volvox is an example of which form of algal body organisation?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Filamentous form</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Unicellular form</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Colonial form</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Massive plant body form (like kelps)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11,'C','The form and size of algae is highly variable, ranging from colonial forms like Volvox and the filamentous forms like Ulothrix and Spirogyra.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text"><span class="q-num">Q12</span>The most common type of spore used in asexual reproduction in algae is the zoospore. What is a key feature of zoospores?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) They are non-flagellated and non-motile</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) They are flagellated (motile) and on germination give rise to new plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) They are produced by sexual fusion of two cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) They do not undergo germination</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12,'B','Zoospores are flagellated (motile) and on germination give rise to new plants. They are the most common form of asexual spores in algae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text"><span class="q-num">Q13</span>In sexual reproduction in Spirogyra, gametes are non-flagellated but similar in size. What term describes this type of fusion?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Anisogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Oogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Isogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Zoogamous</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13,'C','Gametes that are non-flagellated (non-motile) but similar in size (as in Spirogyra) represent isogamy. Isogamous = fusion of similar-sized gametes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text"><span class="q-num">Q14</span>Fusion of two gametes dissimilar in size, as in species of Eudorina, is termed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Isogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Anisogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Oogamous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Heterogamous</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14,'B','Fusion of two gametes dissimilar in size, as in species of Eudorina, is specifically termed anisogamous.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text"><span class="q-num">Q15</span>Which two organisms are cited as examples of OOGAMOUS reproduction in algae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Ulothrix and Spirogyra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Eudorina and Chlamydomonas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Volvox and Fucus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Porphyra and Gelidium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15,'C','Oogamy — fusion between one large non-motile female gamete and a smaller motile male gamete — is seen in Volvox and Fucus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text"><span class="q-num">Q16</span>What fraction of total carbon dioxide fixation on Earth is carried out by algae through photosynthesis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) One-third</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) At least half</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) One-quarter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Three-quarters</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16,'B','At least a half of the total carbon dioxide fixation on earth is carried out by algae through photosynthesis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text"><span class="q-num">Q17</span>Chlorella is a unicellular alga rich in proteins used as a food supplement. Who notably uses it?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Deep-sea divers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Space travellers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Athletes during marathons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Mountaineers at high altitudes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17,'B','Chlorella, a unicellular alga rich in proteins, is used as a food supplement even by space travellers.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text"><span class="q-num">Q18</span>Agar is a commercial product used to grow microbes and in preparations of ice-creams and jellies. It is obtained from which algae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Laminaria and Sargassum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Gelidium and Gracilaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Porphyra and Polysiphonia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Chlamydomonas and Volvox</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18,'B','Agar, one of the commercial products obtained from Gelidium and Gracilaria, is used to grow microbes and in preparations of ice-creams and jellies.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 3 : CHLOROPHYCEAE
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.1.1 Chlorophyceae (Green Algae)</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text"><span class="q-num">Q19</span>Members of Chlorophyceae are usually grass green due to the dominance of which pigments?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Chlorophyll a and c</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Chlorophyll a and b</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Chlorophyll a, d, and phycoerythrin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Fucoxanthin and chlorophyll c</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19,'B','Green algae (Chlorophyceae) are usually grass green due to the dominance of pigments chlorophyll a and b, which are localised in definite chloroplasts.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text"><span class="q-num">Q20</span>Pyrenoids are storage bodies in green algae located inside the chloroplasts. What do they contain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Lipids and cellulose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Protein besides starch</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) RNA and floridean starch</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Fucoxanthin and mannitol</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20,'B','Pyrenoids contain protein besides starch. They are located in the chloroplasts and act as storage bodies in green algae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text"><span class="q-num">Q21</span>The cell wall of green algae is described as rigid with two layers. What are these layers made of?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Inner layer of chitin and outer layer of cellulose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Inner layer of cellulose and outer layer of pectose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Inner layer of algin and outer layer of cellulose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Both layers made of cellulose and algin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21,'B','Green algae usually have a rigid cell wall made of an inner layer of cellulose and an outer layer of pectose.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text"><span class="q-num">Q22</span>Asexual reproduction in Chlorophyceae is by which specific type of spores?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Non-motile aplanospores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Biflagellate zoospores produced in zoosporangia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Uniflagellate spores released from megasporangia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Pear-shaped (pyriform) spores</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22,'B','Asexual reproduction in Chlorophyceae is by flagellated zoospores produced in zoosporangia.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 4 : PHAEOPHYCEAE
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.1.2 Phaeophyceae (Brown Algae)</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text"><span class="q-num">Q23</span>Brown algae vary in colour from olive green to brown depending on the amount of which specific xanthophyll pigment?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) r-Phycoerythrin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Fucoxanthin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Chlorophyll b</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Carotene</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23,'B','They vary in colour from olive green to various shades of brown depending upon the amount of the xanthophyll pigment, fucoxanthin, present in them.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text"><span class="q-num">Q24</span>In Phaeophyceae, food is stored as complex carbohydrates. Which two forms can this stored food take?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Starch and glycogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Floridean starch and glycogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Laminarin and mannitol</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Cellulose and algin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24,'C','Food is stored as complex carbohydrates, which may be in the form of laminarin or mannitol in Phaeophyceae (brown algae).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text"><span class="q-num">Q25</span>In the body plan of brown algae, identify the correct match of structure to function: the plant body is attached to substratum by _____, has a stalk called _____, and leaf-like photosynthetic organ called _____.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Rhizoids – Frond – Stipe</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Holdfast – Stipe – Frond</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Stipe – Holdfast – Frond</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Frond – Holdfast – Stipe</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25,'B','The plant body is usually attached to the substratum by a holdfast, and has a stalk, the stipe and leaf-like photosynthetic organ — the frond.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text"><span class="q-num">Q26</span>Asexual reproduction in most brown algae is by biflagellate zoospores. How are these flagella described?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Equal and apically attached</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Pear-shaped and apically attached</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Pear-shaped (pyriform) with two unequal laterally attached flagella</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Two equal flagella inserted at the posterior end</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26,'C','Asexual reproduction in most brown algae is by biflagellate zoospores that are pear-shaped and have two unequal laterally attached flagella.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text"><span class="q-num">Q27</span>Kelps are profusely branched brown algae. What is the maximum height they can reach?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) 10 metres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) 50 metres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) 100 metres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) 200 metres</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27,'C','Phaeophyceae range from simple branched filamentous forms (Ectocarpus) to profusely branched forms as represented by kelps, which may reach a height of 100 metres.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 5 : RHODOPHYCEAE
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.1.3 Rhodophyceae (Red Algae)</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text"><span class="q-num">Q28</span>Red algae get their colour from the predominance of which specific pigment?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Fucoxanthin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Chlorophyll b</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) r-Phycoerythrin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Carotenoids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28,'C','The members of Rhodophyceae are commonly called red algae because of the predominance of the red pigment, r-phycoerythrin, in their body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text"><span class="q-num">Q29</span>The stored food in red algae is floridean starch. Its structure is very similar to which two compounds?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Laminarin and mannitol</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Cellulose and pectin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Amylopectin and glycogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Starch and algin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29,'C','The food is stored as floridean starch which is very similar to amylopectin and glycogen in structure.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text"><span class="q-num">Q30</span>Red algae can be found at great depths in the ocean. What is the flagellar condition of their spores and gametes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Both spores and gametes are flagellated</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Spores are flagellated, gametes are not</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Both spores and gametes are non-motile (absent flagella)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Spores are biflagellate, gametes are triflagellate</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30,'C','Red algae reproduce asexually by non-motile spores and sexually by non-motile gametes. Flagella are absent (see Table 3.1).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text"><span class="q-num">Q31</span>Which of the following is a common member of Rhodophyceae, also used as a source of agar?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Laminaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B"> Gelidium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Ectocarpus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Spirogyra</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31,'B','Common members of Rhodophyceae are Polysiphonia, Porphyra, Gracilaria and Gelidium — the latter two are sources of agar.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 6 : BRYOPHYTES
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.2 Bryophytes</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text"><span class="q-num">Q32</span>Bryophytes are called the 'amphibians of the plant kingdom'. Why?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) They live entirely in water and cannot survive on land</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B"> They can live in soil but are dependent on water for sexual reproduction</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) They are exclusively terrestrial plants with motile spores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) They can absorb both water and atmospheric moisture</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32,'B','Bryophytes are called amphibians of the plant kingdom because these plants can live in soil but are dependent on water for sexual reproduction.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text"><span class="q-num">Q33</span>What is the ploidy of the main plant body of a bryophyte, and what is it called?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Diploid; called sporophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B"> Haploid; called gametophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Haploid; called sporophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Diploid; called prothallus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33,'B','The main plant body of the bryophyte is haploid. It produces gametes, hence is called a gametophyte.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text"><span class="q-num">Q34</span>The female sex organ in bryophytes is the archegonium. What is its shape, and how many eggs does it produce?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Cylindrical; produces multiple eggs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Flask-shaped; produces a single egg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Globular; produces two eggs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Tubular; produces one or more eggs</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34,'B','The female sex organ called archegonium is flask-shaped and produces a single egg.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text"><span class="q-num">Q35</span>In bryophytes, the sporophyte is NOT free-living. What does it depend on, and what does it produce?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Depends on the soil; produces diploid seeds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Attached to the photosynthetic gametophyte and derives nourishment from it; produces haploid spores by meiosis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Attached to the gametophyte; produces diploid zoospores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Free-living but photosynthetically inactive; produces haploid spores</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35,'B','The sporophyte is not free-living but attached to the photosynthetic gametophyte and derives nourishment from it. Some cells of the sporophyte undergo meiosis to produce haploid spores.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text"><span class="q-num">Q36</span>Species of Sphagnum (peat moss) are used as packing material for trans-shipment of living material. Why?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) They produce antibiotics that protect living material</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B"> Because of their capacity to hold water</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Because they are lightweight and compressible</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Because they produce heat that keeps organisms warm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36,'B','Species of Sphagnum, a moss, provide peat used as packing material for trans-shipment of living material because of their capacity to hold water.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text"><span class="q-num">Q37</span>Mosses and lichens are the first organisms to colonise rocks. What is the ecological significance of this?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) They fix atmospheric nitrogen, enriching the soil</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) They decompose rocks making the substrate suitable for the growth of higher plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) They produce oxygen, allowing other organisms to survive</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) They trap moisture that supports animal life on bare rocks</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37,'B','They decompose rocks making the substrate suitable for the growth of higher plants. Since mosses form dense mats on the soil, they also reduce the impact of falling rain and prevent soil erosion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 7 : LIVERWORTS & MOSSES
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.2.1 Liverworts & 3.2.2 Mosses</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text"><span class="q-num">Q38</span>Gemmae are specialised asexual reproductive structures in liverworts. Which description is correct?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Brown, unicellular, sexual buds in gemma cups</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B"> Green, multicellular, asexual buds developing in gemma cups on the thalli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Red, multicellular buds released from archegonia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Flagellated unicellular buds that swim to new locations</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38,'B','Gemmae are green, multicellular, asexual buds, which develop in small receptacles called gemma cups located on the thalli. They detach from the parent and germinate into new individuals.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text"><span class="q-num">Q39</span>In liverworts, the sporophyte is differentiated into three parts. What are they?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Stipe, frond, and holdfast</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B"> Root, stem, and leaf</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Foot, seta, and capsule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Rhizome, node, and internode</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39,'C','The sporophyte is differentiated into a foot, seta and capsule. After meiosis, spores are produced within the capsule.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text"><span class="q-num">Q40</span>In mosses, the gametophyte consists of two stages. What is the FIRST stage called and how does it develop?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Leafy stage; develops from protonema as a lateral bud</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Protonema stage; develops directly from a spore; creeping, green, branched, frequently filamentous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Prothallus stage; develops from the zygote</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Sporophyte stage; develops from the germination of gametes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40,'B','The first stage is the protonema stage, which develops directly from a spore. It is a creeping, green, branched and frequently filamentous stage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text"><span class="q-num">Q41</span>Common examples of mosses include Funaria, Polytrichum, and Sphagnum. The sporophyte in mosses compared to liverworts is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Less elaborate than in liverworts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B"> More elaborate than in liverworts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Identical in complexity to liverworts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Absent; mosses reproduce only vegetatively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41,'B','The sporophyte in mosses is more elaborate than that in liverworts. The mosses also have an elaborate mechanism of spore dispersal.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 8 : PTERIDOPHYTES
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.3 Pteridophytes</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text"><span class="q-num">Q42</span>Pteridophytes are evolutionarily significant as the FIRST terrestrial plants to possess which structures?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Seeds and fruits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Flowers and pollen grains</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Vascular tissues — xylem and phloem</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) True roots, stems, and leaves with stomata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42,'C','Evolutionarily, pteridophytes are the first terrestrial plants to possess vascular tissues — xylem and phloem.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text"><span class="q-num">Q43</span>In pteridophytes, the main plant body is a sporophyte. What is the dominant phase in BRYOPHYTES by contrast?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Sporophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B"> Gametophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Prothallus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Protonema</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43,'B','In bryophytes, the dominant phase in the life cycle is the gametophytic plant body. In pteridophytes, the main plant body is the sporophyte.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text"><span class="q-num">Q44</span>In pteridophytes, leaf-like appendages that subtend sporangia are called sporophylls. When sporophylls form distinct compact structures, what are these called?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Prothalli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Strobili or cones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Fronds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Megasporangia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44,'B','In some cases sporophylls may form distinct compact structures called strobili or cones, as in Selaginella and Equisetum.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text"><span class="q-num">Q45</span>The free-living, small, photosynthetic thalloid gametophyte of pteridophytes is called the prothallus. What specific environmental conditions does it require?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Hot, arid, and sunny conditions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B"> Cool, damp, shady places</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Saline water environments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Nutrient-rich exposed soil in full sunlight</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45,'B','These gametophytes require cool, damp, shady places to grow. Because of this specific requirement and the need for water for fertilisation, the spread of living pteridophytes is limited.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text"><span class="q-num">Q46</span>Pteridophytes that produce two kinds of spores — macro (large) and micro (small) — are called heterosporous. Which genera exemplify this?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Dryopteris and Pteris</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B"> Selaginella and Salvinia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Psilotum and Adiantum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Equisetum and Funaria</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46,'B','Genera like Selaginella and Salvinia which produce two kinds of spores, macro (large) and micro (small) spores, are known as heterosporous.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text"><span class="q-num">Q47</span>The development of zygotes into young embryos within the female gametophytes in heterosporous pteridophytes is significant because it is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) The first example of oogamy in evolution</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B"> A precursor to the seed habit — considered an important step in evolution</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) A precursor to the development of vascular tissue</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Evidence of the transition from heterotrophy to autotrophy</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47,'B','The development of the zygotes into young embryos takes place within the female gametophytes. This event is a precursor to the seed habit, considered an important step in evolution.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text"><span class="q-num">Q48</span>Pteridophytes are further classified into four classes. Which of the following correctly matches a class to its example?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Lycopsida → Equisetum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B"> Sphenopsida → Equisetum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Pteropsida → Psilotum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Psilopsida → Selaginella</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48,'B','The four classes are: Psilopsida (Psilotum); Lycopsida (Selaginella, Lycopodium), Sphenopsida (Equisetum) and Pteropsida (Dryopteris, Pteris, Adiantum).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 9 : GYMNOSPERMS
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.4 Gymnosperms</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text"><span class="q-num">Q49</span>The word 'Gymnosperm' is derived from Greek. What does it literally mean?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Covered seeds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B"> Naked seeds (gymnos = naked, sperma = seeds)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Cone-bearing plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Flower-producing plants</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49,'B','The gymnosperms (gymnos: naked, sperma: seeds) are plants in which the ovules are not enclosed by any ovary wall and remain exposed, both before and after fertilisation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text"><span class="q-num">Q50</span>Which gymnosperm is cited as one of the TALLEST tree species in the world?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Pinus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B"> Cycas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Sequoia (giant redwood)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Ginkgo</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50,'C','One of the gymnosperms, the giant redwood tree Sequoia is one of the tallest tree species.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text"><span class="q-num">Q51</span>In Cycas, small specialised roots are associated with nitrogen-fixing cyanobacteria. What are these roots called?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Mycorrhizal roots</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B"> Coralloid roots</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Pneumatophores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Adventitious roots</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51,'B','In Cycas, small specialised roots called coralloid roots are associated with N₂-fixing cyanobacteria. Pinus has mycorrhiza instead.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text"><span class="q-num">Q52</span>Conifer leaves are needle-like and have thick cuticles and sunken stomata. What is the adaptive significance of these features?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) To increase surface area for maximum photosynthesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B"> To reduce water loss in extreme temperature and humidity conditions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) To attract pollinators efficiently</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) To protect against herbivore grazing</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52,'B','In conifers, needle-like leaves reduce the surface area. Their thick cuticle and sunken stomata also help to reduce water loss — adaptations to withstand extremes of temperature, humidity and wind.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text"><span class="q-num">Q53</span>In gymnosperms, the reduced male gametophyte confined to a limited number of cells is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Prothallus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B"> Archegonium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Pollen grain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Microspore mother cell</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53,'C','The microspores develop into a male gametophytic generation which is highly reduced and confined to only a limited number of cells. This reduced gametophyte is called a pollen grain.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text"><span class="q-num">Q54</span>In Cycas, male cones and megasporophylls are borne on different trees (they are dioecious). In Pinus, male and female cones are:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) On separate trees (dioecious)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B"> On the same tree (monoecious)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Absent; Pinus reproduces only vegetatively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Found only on the roots of the plant</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54,'B','The male or female cones or strobili may be borne on the same tree (Pinus). However, in Cycas male cones and megasporophylls are borne on different trees.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text"><span class="q-num">Q55</span>In gymnosperms, the megaspore mother cell divides meiotically to form how many megaspores?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Two</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B"> Four</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Eight</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) One</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55,'B','The megaspore mother cell divides meiotically to form four megaspores. One of the megaspores develops into a multicellular female gametophyte.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text"><span class="q-num">Q56</span>A key difference between gymnosperms and both bryophytes and pteridophytes regarding gametophytes is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) In gymnosperms, both gametophytes are large and free-living</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B"> In gymnosperms, male and female gametophytes do NOT have an independent free-living existence; they remain within the sporangia on the sporophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) In gymnosperms, only the male gametophyte is free-living</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) In gymnosperms, gametophytes are the dominant generation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56,'B','Unlike bryophytes and pteridophytes, in gymnosperms the male and the female gametophytes do not have an independent free-living existence. They remain within the sporangia retained on the sporophytes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 10 : ANGIOSPERMS
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ 3.5 Angiosperms</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text"><span class="q-num">Q57</span>In angiosperms (flowering plants), pollen grains and ovules are developed in specialised structures. What are these structures?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Cones (strobili)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B"> Flowers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Sporophylls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Megasporangia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57,'B','In angiosperms or flowering plants, the pollen grains and ovules are developed in specialised structures called flowers.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text"><span class="q-num">Q58</span>Angiosperms range in size from the smallest flowering plant to the tallest trees. Which organisms represent these extremes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Wolffia (smallest) and Sequoia (tallest)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B"> Wolffia (smallest) and Eucalyptus (over 100 metres)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Chlamydomonas (smallest) and Eucalyptus (tallest)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Chlorella (smallest) and Sequoia (tallest)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58,'B','They range in size from the smallest Wolffia to tall trees of Eucalyptus (over 100 metres).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text"><span class="q-num">Q59</span>Angiosperms are divided into two classes. What are they?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Gymnosperms and pteridophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B"> Dicotyledons and monocotyledons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Bryophytes and tracheophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Liverworts and mosses</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59,'B','Angiosperms are divided into two classes: the dicotyledons and the monocotyledons.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text"><span class="q-num">Q60</span>How do angiosperms differ from gymnosperms with respect to seeds?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Angiosperm seeds are naked; gymnosperm seeds are enclosed in fruits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B"> Angiosperm seeds are enclosed in fruits; gymnosperm seeds are naked (not covered)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Both have seeds enclosed in fruits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Neither produces true seeds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60,'B','Unlike gymnosperms where the ovules are naked, in angiosperms the seeds are enclosed in fruits.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────
+         SECTION 11 : HIGH-ORDER APPLICATION & COMPARISON
+    ───────────────────────────────────────────── -->
+    <div class="section-container">
+        <h3 class="section-title">§ High-Order Application & Cross-Comparison</h3>
+        <div class="section-body">
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text"><span class="q-num">Q61</span>Which of the following correctly matches an alga to the hydrocolloid it produces?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Brown algae → carrageen; Red algae → algin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B"> Brown algae → algin; Red algae → carrageen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Green algae → algin; Brown algae → carrageen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Red algae → algin; Green algae → carrageen</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61,'B','Certain marine brown and red algae produce large amounts of hydrocolloids: algin (brown algae) and carrageen (red algae) which are used commercially.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text"><span class="q-num">Q62</span>According to Table 3.1, the flagellar characteristic of Chlorophyceae is 2–8, equal, apical. What is the flagellar characteristic of Phaeophyceae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Absent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B"> 2, unequal, lateral</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) 4, equal, apical</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) 2, equal, apical</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62,'B','According to Table 3.1, Phaeophyceae have 2, unequal, laterally inserted flagella. Rhodophyceae have no flagella (absent).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text"><span class="q-num">Q63</span>In the life cycle of mosses, the sex organs antheridia and archegonia are produced at which location on the plant?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) On the protonema stage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B"> At the apex of the leafy shoots</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Inside the capsule of the sporophyte</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) On rhizoids at the base of the plant</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63,'B','In sexual reproduction, the sex organs antheridia and archegonia are produced at the apex of the leafy shoots in mosses.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text"><span class="q-num">Q64</span>Which plant group is characterised by having the SPOROPHYTE as the dominant generation, TRUE vascular tissues, but NO seeds?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Bryophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B"> Pteridophytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Gymnosperms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Angiosperms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64,'B','Pteridophytes have a dominant sporophyte with true root, stem, and leaves bearing well-differentiated vascular tissues (xylem and phloem), but they do not produce seeds.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text"><span class="q-num">Q65</span>Phylogenetic classification systems are based on evolutionary relationships. What does this system assume about organisms within the same taxon?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) They all occupy the same ecological niche</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B"> They have a common ancestor</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) They share exactly the same morphology</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) They have identical chromosome numbers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65,'B','Phylogenetic classification systems are based on evolutionary relationships between the various organisms. This assumes that organisms belonging to the same taxa have a common ancestor.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text"><span class="q-num">Q66</span>Which statement about the leaves in pteridophyta is CORRECT according to the chapter?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) All pteridophytes have large macrophylls only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B"> Leaves are small (microphylls) as in Selaginella, or large (macrophylls) as in ferns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) All pteridophytes have needle-like leaves like conifers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) Pteridophytes lack leaves entirely</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66,'B','The leaves in pteridophyta are small (microphylls) as in Selaginella or large (macrophylls) as in ferns.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text"><span class="q-num">Q67</span>The Marchantia plant body (a liverwort) is described as dorsiventral and closely appressed to the substrate. What are the leafy members of liverworts characterised by?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Spirally arranged leaves on the stem, like mosses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B"> Tiny leaf-like appendages in two rows on the stem-like structures</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Needle-like leaves to reduce water loss</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Compound pinnate leaves that persist for years</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67,'B','The leafy members have tiny leaf-like appendages in two rows on the stem-like structures in liverworts.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text"><span class="q-num">Q68</span>In gymnosperms, the nucellus is protected by envelopes, and the entire composite structure is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Microsporangium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B"> Ovule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Pollen grain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Archegonium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68,'B','The nucellus is protected by envelopes and the composite structure is called an ovule. Ovules are borne on megasporophylls which may cluster to form female cones.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /.container -->
+
+<!-- ── FLOATING SCORE DASHBOARD ── -->
+<div class="score-dashboard" id="floating-score">
+    <h4>NEET Live Tracker</h4>
+    <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 68</span></div>
+    <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color:#27ae60;">0</span></div>
+    <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color:#cb4335;">0</span></div>
+    <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+</div>
+
+<footer>
+    &copy; Copyright 2026. All Rights Reserved. interACTIVE EDUCATION System Portfolio, Dr. Shobhit Saxena.<br>
+    Content adapted line-by-line from NCERT Biology Class XI, Chapter 3 – Plant Kingdom (2024–25 Edition).
+</footer>
+
+<script>
+    const TOTAL = 68;
+    const state = {
+        attempted: 0,
+        correct: 0,
+        incorrect: 0
+    };
+
+    function checkAnswer(qNum, correctLetter, explanation) {
+        const block = document.getElementById('qblock-' + qNum);
+        const radios = block.querySelectorAll('input[type="radio"]');
+        const feedback = document.getElementById('feedback-' + qNum);
+        const btn = block.querySelector('.submit-btn');
+
+        // Find selected option
+        let selectedValue = null;
+        radios.forEach(r => { if (r.checked) selectedValue = r.value; });
+
+        if (!selectedValue) {
+            feedback.textContent = '⚠ Please select an option before submitting.';
+            feedback.className = 'feedback-message show';
+            feedback.style.background = '#fff8e1';
+            feedback.style.borderLeft = '4px solid #f0a500';
+            feedback.style.color = '#7a5200';
+            return;
+        }
+
+        // Lock everything
+        radios.forEach(r => r.disabled = true);
+        btn.disabled = true;
+
+        const isCorrect = (selectedValue === correctLetter);
+
+        // Highlight options
+        const optionItems = block.querySelectorAll('.option-item');
+        optionItems.forEach(item => {
+            const radio = item.querySelector('input[type="radio"]');
+            if (radio.value === correctLetter) {
+                item.classList.add('correct-choice');
+            }
+            if (radio.value === selectedValue && !isCorrect) {
+                item.classList.add('wrong-choice');
+            }
+        });
+
+        // Show feedback
+        if (isCorrect) {
+            feedback.innerHTML = '<strong>✔ Correct!</strong> ' + explanation;
+            feedback.className = 'feedback-message show feedback-correct';
+        } else {
+            feedback.innerHTML = '<strong>✘ Incorrect.</strong> The correct answer is <strong>' + correctLetter + '</strong>. ' + explanation;
+            feedback.className = 'feedback-message show feedback-wrong';
+        }
+
+        // Update state
+        state.attempted++;
+        if (isCorrect) state.correct++;
+        else state.incorrect++;
+
+        // Update tracker
+        document.getElementById('stat-attempted').textContent = state.attempted + ' / ' + TOTAL;
+        document.getElementById('stat-correct').textContent = state.correct;
+        document.getElementById('stat-incorrect').textContent = state.incorrect;
+        const netScore = (state.correct * 4) - (state.incorrect * 1);
+        document.getElementById('stat-score').textContent = (netScore >= 0 ? '+' : '') + netScore + ' M';
+    }
+</script>
+</body>
+</html>

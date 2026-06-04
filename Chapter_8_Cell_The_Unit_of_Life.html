@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Chapter 8</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ecf0f1;
+        }
+
+        header h3 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.2rem;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .score-banner {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 2rem;
+            z-index: 1000;
+            border: 2px solid var(--accent);
+        }
+
+        .score-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        #score {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .question-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-meta {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            background-color: var(--bg);
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background-color: #e1b12c;
+            color: #fff;
+            border-color: #e1b12c;
+        }
+
+        .option-btn[disabled] {
+            cursor: not-allowed;
+        }
+
+        /* Assessment States */
+        .option-btn.correct {
+            background-color: var(--success) !important;
+            color: white !important;
+            border-color: var(--success) !important;
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--danger) !important;
+            color: white !important;
+            border-color: var(--danger) !important;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct-bg {
+            background-color: #e8f8f5;
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .feedback.incorrect-bg {
+            background-color: #fce4d6;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .line-reference {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #555;
+            font-style: italic;
+            border-top: 1px dashed #ccc;
+            padding-top: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Interactive Education</h1>
+        <h2>By Dr. Shobhit Saxena</h2>
+        <h3>Chapter 8: Cell - The Unit of Life</h3>
+    </header>
+
+    <div class="container">
+        <div class="score-banner">
+            <div class="score-box">Running Score: <span id="score">0</span></div>
+            <div class="score-box">Answered: <span id="answered">0</span> / 75</div>
+            <div class="score-box">Scheme: Correct (+4) | Incorrect (-1)</div>
+        </div>
+
+        <div id="quiz-container">
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Dr. Shobhit Saxena. All Rights Reserved.</p>
+        <p>Comprehensive Text Review Database & Interactive Learning Systems.</p>
+    </footer>
+
+    <script>
+        // Line-by-Line Comprehensive Review Database turned into structured questions
+        const quizDatabase = [
+            {
+                id: 1,
+                section: "Unit Introduction",
+                question: "According to the unit overview, what biological theory emphasized the unity underlying the incredible diversity of living forms?",
+                options: [
+                    "The Evolutionary Theory",
+                    "The Cell Theory",
+                    "The Reductionist Framework",
+                    "The Physico-chemical Theory"
+                ],
+                correct: 1,
+                line: "It is the cell theory that emphasised the unity underlying this diversity of forms, i.e., the cellular organisation of all life forms."
+            },
+            {
+                id: 2,
+                section: "Unit Introduction",
+                question: "What requirement creates a sense of mystery around living phenomena like physiological and behavioural processes?",
+                options: [
+                    "The requirement of a constant supply of mineral ions",
+                    "The requirement of integrity of cellular organisation",
+                    "The presence of nucleic acid blueprints inside free solutions",
+                    "The external environmental stimuli interaction matrix"
+                ],
+                correct: 1,
+                line: "Cell theory also created a sense of mystery around living phenomena... This mystery was the requirement of integrity of cellular organisation for living phenomena to be demonstrated or observed."
+            },
+            {
+                id: 3,
+                section: "Unit Introduction",
+                question: "What is 'Reductionist Biology' as described in the introductory text?",
+                options: [
+                    "Studying only downscaled macromolecular variants of standard plant organs",
+                    "A physico-chemical approach to study and understand living organisms by applying concepts and techniques of physics and chemistry",
+                    "The process of simplifying ecosystem components down to basic physical elements",
+                    "The study of cellular decay sequences inside non-living matrices"
+                ],
+                correct: 1,
+                line: "This physico-chemical approach to study and understand living organisms is called 'Reductionist Biology'. The concepts and techniques of physics and chemistry are applied to understand biology."
+            },
+            {
+                id: 4,
+                section: "Scientist Profile",
+                question: "G.N. Ramachandran was the founder of which famous school or system?",
+                options: [
+                    "The Cambridge School of Triple Helical Models",
+                    "The Cochin Institute of Mathematical Physics",
+                    "The Madras school of conformational analysis of biopolymers",
+                    "The Indian Academy of Collagen Structural Analysis"
+                ],
+                correct: 2,
+                line: "G.N. RAMACHANDRAN, an outstanding figure in the field of protein structure, was the founder of the 'Madras school of conformational analysis of biopolymers.'"
+            },
+            {
+                id: 5,
+                section: "Scientist Profile",
+                question: "Which two outstanding contributions did G.N. Ramachandran make to structural biology?",
+                options: [
+                    "Discovery of DNA double helix and mapping of globular proteins",
+                    "Discovery of the triple helical structure of collagen in 1954 and analysis of allowed conformations through the 'Ramachandran plot'",
+                    "Invention of basic electron staining protocols and alpha-helix identification",
+                    "Isolation of pure biopolymers and discovery of Cochin collagen properties"
+                ],
+                correct: 1,
+                line: "His discovery of the triple helical structure of collagen published in Nature in 1954 and his analysis of the allowed conformations of proteins through the use of the 'Ramachandran plot' rank among the most outstanding contributions..."
+            },
+            {
+                id: 6,
+                section: "Scientist Profile",
+                question: "Who deeply influenced G.N. Ramachandran during his stay at Cambridge University through publications on alpha-helix and beta-sheet structures?",
+                options: [
+                    "Robert Brown",
+                    "Camillo Golgi",
+                    "Linus Pauling",
+                    "Matthias Schleiden"
+                ],
+                correct: 2,
+                line: "While at Cambridge, Ramachandran met Linus Pauling and was deeply influenced by his publications on models of the a-helix and ß-sheet structures..."
+            },
+            {
+                id: 7,
+                section: "8.1 What is a Cell?",
+                question: "What fundamental feature determines whether an entity can be identified as a living organism?",
+                options: [
+                    "The presence of a highly localized fluid vascular system",
+                    "The presence of the basic unit of life - the cell",
+                    "The capacity to absorb organic material from abiotic environments",
+                    "The presence of multi-layered tissue boundaries"
+                ],
+                correct: 1,
+                line: "The answer to this is the presence of the basic unit of life - the cell in all living organisms."
+            },
+            {
+                id: 8,
+                section: "8.1 What is a Cell?",
+                question: "Unicellular organisms are explicitly stated to be capable of which two functions?",
+                options: [
+                    "Tissue differentiation and multi-level division of labor",
+                    "Independent existence and performing the essential functions of life",
+                    "De novo synthesis from abiotic components and cell wall aggregation",
+                    "Binary fission variants and multi-layered envelope shielding"
+                ],
+                correct: 1,
+                line: "Unicellular organisms are capable of (i) independent existence and (ii) performing the essential functions of life."
+            },
+            {
+                id: 9,
+                section: "8.1 What is a Cell?",
+                question: "Complete the text line: 'Anything less than a ______ structure of a cell does not ensure independent living.'",
+                options: [
+                    "membrane-bound",
+                    "complete",
+                    "nucleated",
+                    "metabolic"
+                ],
+                correct: 1,
+                line: "Anything less than a complete structure of a cell does not ensure independent living. Hence, cell is the fundamental structural and functional unit..."
+            },
+            {
+                id: 10,
+                section: "8.1 What is a Cell?",
+                question: "Who first saw and described a live cell, and who subsequently discovered the nucleus?",
+                options: [
+                    "Matthias Schleiden saw a live cell; Theodore Schwann discovered the nucleus",
+                    "Anton Von Leeuwenhoek saw a live cell; Robert Brown discovered the nucleus",
+                    "Rudolf Virchow saw a live cell; Anton Von Leeuwenhoek discovered the nucleus",
+                    "Robert Brown saw a live cell; Flemming discovered the nucleus"
+                ],
+                correct: 1,
+                line: "Anton Von Leeuwenhoek first saw and described a live cell. Robert Brown later discovered the nucleus."
+            },
+            {
+                id: 11,
+                section: "8.2 Cell Theory",
+                question: "What was Matthias Schleiden's nationality and professional designation when he examined plants in 1838?",
+                options: [
+                    "British Zoologist",
+                    "German Botanist",
+                    "German Zoologist",
+                    "British Botanist"
+                ],
+                correct: 1,
+                line: "In 1838, Matthias Schleiden, a German botanist, examined a large number of plants..."
+            },
+            {
+                id: 12,
+                section: "8.2 Cell Theory",
+                question: "Theodore Schwann (1839) observed that animal cells possess a thin outer layer known today as the:",
+                options: [
+                    "Cell Wall",
+                    "Plasma membrane",
+                    "Glycocalyx sheath",
+                    "Slime envelope"
+                ],
+                correct: 1,
+                line: "Theodore Schwann (1839), a British Zoologist, studied different types of animal cells and reported that cells had a thin outer layer which is today known as the 'plasma membrane'."
+            },
+            {
+                id: 13,
+                section: "8.2 Cell Theory",
+                question: "What did Theodore Schwann conclude regarding plant tissues that became a unique distinguishing landmark?",
+                options: [
+                    "Plant cells lack an active nucleus",
+                    "The presence of cell wall is a unique character of the plant cells",
+                    "Plant cells do not possess a standard plasma membrane",
+                    "Plant tissues are entirely composed of non-cellular cellulose strands"
+                ],
+                correct: 1,
+                line: "He also concluded, based on his studies on plant tissues, that the presence of cell wall is a unique character of the plant cells."
+            },
+            {
+                id: 14,
+                section: "8.2 Cell Theory",
+                question: "What major question or phenomenon was left unexplained by the initial cell theory formulated by Schleiden and Schwann?",
+                options: [
+                    "How cells carried out intracellular respiration",
+                    "As to how new cells were formed",
+                    "The chemical nature of the plasma membrane",
+                    "The presence of double membrane structures in plants"
+                ],
+                correct: 1,
+                line: "Schleiden and Schwann together formulated the cell theory. This theory however, did not explain as to how new cells were formed."
+            },
+            {
+                id: 15,
+                section: "8.2 Cell Theory",
+                question: "Which scientist first explained that cells divided and new cells are formed from pre-existing cells ('Omnis cellula-e cellula') in 1855?",
+                options: [
+                    "Camillo Golgi",
+                    "George Palade",
+                    "Rudolf Virchow",
+                    "G.N. Ramachandran"
+                ],
+                correct: 2,
+                line: "Rudolf Virchow (1855) first explained that cells divided and new cells are formed from pre-existing cells (Omnis cellula-e cellula)."
+            },
+            {
+                id: 16,
+                section: "8.3 An Overview of Cell",
+                question: "When comparing an onion peel cell and a human cheek cell under a microscope, what is the key outer baseline difference?",
+                options: [
+                    "The onion peel cell lacks any outer boundaries entirely",
+                    "The onion cell has a distinct cell wall as its outer boundary, while human cheek cells have only an outer plasma membrane",
+                    "The human cheek cell possesses a dense outer mineralized envelope",
+                    "The onion cell lacks a cell membrane within its boundary walls"
+                ],
+                correct: 1,
+                line: "The onion cell which is a typical plant cell, has a distinct cell wall as its outer boundary and just within it is the cell membrane. The cells of the human cheek have an outer membrane as the delimiting structure..."
+            },
+            {
+                id: 17,
+                section: "8.3 An Overview of Cell",
+                question: "What is the defining structural difference between a eukaryotic cell and a prokaryotic cell according to Section 8.3?",
+                options: [
+                    "Eukaryotic cells contain DNA; prokaryotic cells contain only RNA",
+                    "Eukaryotic cells have membrane-bound nuclei; prokaryotic cells lack a membrane-bound nucleus",
+                    "Prokaryotic cells have no cytoplasm, only empty fluid space",
+                    "Prokaryotic cells contain larger ribosomes than eukaryotic cells"
+                ],
+                correct: 1,
+                line: "Cells that have membrane bound nuclei are called eukaryotic whereas cells that lack a membrane bound nucleus are prokaryotic."
+            },
+            {
+                id: 18,
+                section: "8.3 An Overview of Cell",
+                question: "What semi-fluid matrix occupies the volume of both prokaryotic and eukaryotic cells, serving as the main arena of cellular activities?",
+                options: [
+                    "Nucleoplasm",
+                    "Stroma",
+                    "Cytoplasm",
+                    "Perinuclear space"
+                ],
+                correct: 2,
+                line: "In both prokaryotic and eukaryotic cells, a semi-fluid matrix called cytoplasm occupies the volume of the cell. The cytoplasm is the main arena of cellular activities..."
+            },
+            {
+                id: 19,
+                section: "8.3 An Overview of Cell",
+                question: "Which of the following is a completely non-membrane bound organelle found across both prokaryotes and eukaryotes?",
+                options: [
+                    "Lysosome",
+                    "Mitochondrion",
+                    "Ribosome",
+                    "Endoplasmic Reticulum"
+                ],
+                correct: 2,
+                line: "Ribosomes are non-membrane bound organelles found in all cells - both eukaryotic as well as prokaryotic."
+            },
+            {
+                id: 20,
+                section: "8.3 An Overview of Cell",
+                question: "Within a eukaryotic cell, where can ribosomes be found besides the cytoplasm and rough ER?",
+                options: [
+                    "Within the lysosomal matrix and Golgi cisternae",
+                    "Within chloroplasts (in plants) and mitochondria",
+                    "Inside the vacuolar sap space",
+                    "Bound to the nuclear pore complex proteins"
+                ],
+                correct: 1,
+                line: "Within the cell, ribosomes are found not only in the cytoplasm but also within the two organelles chloroplasts (in plants) and mitochondria and on rough ER."
+            },
+            {
+                id: 21,
+                section: "8.3 An Overview of Cell",
+                question: "What non-membrane bound organelle is present uniquely in animal cells to assist in cell division?",
+                options: [
+                    "Mesosome",
+                    "Centrosome",
+                    "Chromatophore",
+                    "Nucleolus"
+                ],
+                correct: 1,
+                line: "Animal cells contain another non-membrane bound organelle called centrosome which helps in cell division."
+            },
+            {
+                id: 22,
+                section: "8.3 An Overview of Cell",
+                question: "What is the specific length of Mycoplasmas, noted as the smallest cells?",
+                options: [
+                    "3 to 5 µm",
+                    "0.1 µm",
+                    "0.3 µm",
+                    "7.0 µm"
+                ],
+                correct: 2,
+                line: "For example, Mycoplasmas, the smallest cells, are only 0.3 µm in length while bacteria could be 3 to 5 µm."
+            },
+            {
+                id: 23,
+                section: "8.3 An Overview of Cell",
+                question: "What is the largest isolated single cell known?",
+                options: [
+                    "A human nerve cell",
+                    "The egg of an ostrich",
+                    "A typical eukaryotic amoeboid cell",
+                    "A large marine cyanobacterial cluster"
+                ],
+                correct: 1,
+                line: "The largest isolated single cell is the egg of an ostrich."
+            },
+            {
+                id: 24,
+                section: "8.3 An Overview of Cell",
+                question: "What is the typical diameter of a human red blood cell, and what is its shape according to Figure 8.1?",
+                options: [
+                    "0.3 µm, long and narrow",
+                    "7.0 µm, round and biconcave",
+                    "3 to 5 µm, amoeboid",
+                    "10-20 µm, branched and long"
+                ],
+                correct: 1,
+                line: "Among multicellular organisms, human red blood cells are about 7.0 µm in diameter. (Figure 8.1: Red blood cells (round and biconcave))"
+            },
+            {
+                id: 25,
+                section: "8.3 An Overview of Cell",
+                question: "Match the following cell types with their described text/diagram shapes correctly: (1) Nerve cell, (2) Columnar epithelial, (3) Tracheid.",
+                options: [
+                    "(1) Branched & long, (2) Long & narrow, (3) Elongated",
+                    "(1) Round & oval, (2) Amoeboid, (3) Thread-like",
+                    "(1) Irregular, (2) Cuboid, (3) Disc-like",
+                    "(1) Long & narrow, (2) Elongated, (3) Branched & long"
+                ],
+                correct: 0,
+                line: "Figure 8.1 references: Columnar epithelial cells (long and narrow), Nerve cell (Branched and long), A tracheid (elongated)."
+            },
+            {
+                id: 26,
+                section: "8.4 Prokaryotic Cells",
+                question: "Which of the following groups represent the prokaryotic cells in nature?",
+                options: [
+                    "Protists, Fungi, Algae, and Viruses",
+                    "Bacteria, blue-green algae, mycoplasma and PPLO",
+                    "Mycoplasmas, Fungi, Tracheids, and Slime moulds",
+                    "Bacteria, Cyanobacteria, and small Eukaryotic microbodies"
+                ],
+                correct: 1,
+                line: "The prokaryotic cells are represented by bacteria, blue-green algae, mycoplasma and PPLO (Pleuro Pneumonia Like Organisms)."
+            },
+            {
+                id: 27,
+                section: "8.4 Prokaryotic Cells",
+                question: "What are the four basic morphological shapes exhibited by bacteria?",
+                options: [
+                    "Polygonal, Columnar, Cuboid, and Irregular",
+                    "Bacillus (rod-like), Coccus (spherical), Vibrio (comma-shaped), and Spirillum (spiral)",
+                    "Circular, Branched, Oval, and Filamentous",
+                    "Flagellated, Ciliated, Capsulated, and Naked"
+                ],
+                correct: 1,
+                line: "The four basic shapes of bacteria are bacillus (rod like), coccus (spherical), vibrio (comma shaped) and spirillum (spiral)."
+            },
+            {
+                id: 28,
+                section: "8.4 Prokaryotic Cells",
+                question: "Which unique prokaryote lacks a cell wall surrounding its cell membrane?",
+                options: [
+                    "PPLO",
+                    "Bacillus subtilis",
+                    "Mycoplasma",
+                    "Blue-green algae"
+                ],
+                correct: 2,
+                line: "All prokaryotes have a cell wall surrounding the cell membrane except in mycoplasma."
+            },
+            {
+                id: 29,
+                section: "8.4 Prokaryotic Cells",
+                question: "What is the structural condition of the genetic material inside a prokaryotic cell?",
+                options: [
+                    "Enclosed in a dense double-membrane perinuclear space",
+                    "Basically naked, not enveloped by a nuclear membrane",
+                    "Bound tightly to cytoplasmic protein scaffolds without DNA loops",
+                    "Contained inside specialized non-membrane vesicles"
+                ],
+                correct: 1,
+                line: "The genetic material is basically naked, not enveloped by a nuclear membrane."
+            },
+            {
+                id: 30,
+                section: "8.4 Prokaryotic Cells",
+                question: "What are 'plasmids' in bacterial cells, and what unique phenotypic feature do they often confer?",
+                options: [
+                    "Protein granules that provide color and photosynthetic capacity",
+                    "Small circular DNA outside the genomic DNA; confer resistance to antibiotics",
+                    "Infoldings of the inner layer that allow rapid cellular division",
+                    "Nuclear matrix remnants that confer heat-shock stability"
+                ],
+                correct: 1,
+                line: "In addition to the genomic DNA... many bacteria have small circular DNA outside the genomic DNA. These smaller DNA are called plasmids. The plasmid DNA confers certain unique phenotypic characters to such bacteria. One such character is resistance to antibiotics."
+            },
+            {
+                id: 31,
+                section: "8.4 Prokaryotic Cells",
+                question: "What characteristic, differentiated infolding of the cell membrane is unique to prokaryotes?",
+                options: [
+                    "Plasmodesmata",
+                    "Mesosome",
+                    "Chromatophore",
+                    "Inclusion body"
+                ],
+                correct: 1,
+                line: "A specialised differentiated form of cell membrane called mesosome is the characteristic of prokaryotes. They are essentially infoldings of cell membrane."
+            },
+            {
+                id: 32,
+                section: "8.4.1 Cell Envelope",
+                question: "What are the three tightly bound layers of a typical prokaryotic/bacterial cell envelope from outermost to innermost?",
+                options: [
+                    "Plasma membrane -> Cell wall -> Glycocalyx",
+                    "Glycocalyx -> Cell wall -> Plasma membrane",
+                    "Cell wall -> Glycocalyx -> Plasma membrane",
+                    "Capsule -> Slime layer -> Peptidoglycan wall"
+                ],
+                correct: 1,
+                line: "The cell envelope consists of a tightly bound three layered structure i.e., the outermost glycocalyx followed by the cell wall and then the plasma membrane."
+            },
+            {
+                id: 33,
+                section: "8.4.1 Cell Envelope",
+                question: "On what basis are bacteria classified into Gram-positive and Gram-negative categories?",
+                options: [
+                    "The number of flagella extensions and their specific array layout",
+                    "Differences in cell envelopes and the manner in which they respond to the staining procedure developed by Gram",
+                    "Their structural ability to undergo binary fission in acidic environments",
+                    "The relative percentage of proteins versus carbohydrates inside their cell wall"
+                ],
+                correct: 1,
+                line: "Bacteria can be classified into two groups on the basis of the differences in the cell envelopes and the manner in which they respond to the staining procedure developed by Gram..."
+            },
+            {
+                id: 34,
+                section: "8.4.1 Cell Envelope",
+                question: "Differentiate between a 'slime layer' and a 'capsule' in terms of prokaryotic glycocalyx presentation.",
+                options: [
+                    "Slime layer is made of lipid; capsule is purely proteinaceous",
+                    "Slime layer is a loose sheath; capsule is a thick and tough layer",
+                    "Slime layer is found in Gram-negative variants; capsule is inside Gram-positive walls",
+                    "Slime layer helps in motility; capsule stops water loss completely"
+                ],
+                correct: 1,
+                line: "It could be a loose sheath called the slime layer in some, while in others it may be thick and tough, called the capsule."
+            },
+            {
+                id: 35,
+                section: "8.4.1 Cell Envelope",
+                question: "What is the explicit mechanical purpose of the prokaryotic cell wall?",
+                options: [
+                    "To act as a selective channel for polar lipid macromolecules",
+                    "To determine cell shape and provide strong structural support to prevent bursting or collapsing",
+                    "To synthesize steroidal hormones and store mineral deposits",
+                    "To mediate cell-to-cell adhesion during nutrient stress intervals"
+                ],
+                correct: 1,
+                line: "The cell wall determines the shape of the cell and provides a strong structural support to prevent the bacterium from bursting or collapsing."
+            },
+            {
+                id: 36,
+                section: "8.4.1 Cell Envelope",
+                question: "In what extensions or shapes do mesosomes present themselves inside the prokaryotic cell?",
+                options: [
+                    "Filaments, hooks, and axial fibrils",
+                    "Vesicles, tubules, and lamellae",
+                    "Granules, vacuoles, and inclusions",
+                    "Bristles, spikes, and extended oar-like paths"
+                ],
+                correct: 1,
+                line: "A special membranous structure is the mesosome which is formed by the extensions of plasma membrane into the cell. These extensions are in the form of vesicles, tubules and lamellae."
+            },
+            {
+                id: 37,
+                section: "8.4.1 Cell Envelope",
+                question: "Which of the following functions does the mesosome NOT perform according to the text?",
+                options: [
+                    "Cell wall formation and DNA replication/distribution",
+                    "Respiration and secretion processes",
+                    "Increasing plasma membrane surface area and enzymatic content",
+                    "Active translation of mRNA into protein chains"
+                ],
+                correct: 3,
+                line: "They help in cell wall formation, DNA replication and distribution to daughter cells. They also help in respiration, secretion processes, to increase the surface area of the plasma membrane and enzymatic content."
+            },
+            {
+                id: 38,
+                section: "8.4.1 Cell Envelope",
+                question: "What are 'chromatophores' and where are they found?",
+                options: [
+                    "Nuclear matrix fragments found in eukaryotic microbodies",
+                    "Membranous extensions containing pigments found in some prokaryotes like cyanobacteria",
+                    "Non-membrane bound storage spaces found in animal cell centrioles",
+                    "Triple-helical protein rods located within specialized plant cell walls"
+                ],
+                correct: 1,
+                line: "In some prokaryotes like cyanobacteria, there are other membranous extensions into the cytoplasm called chromatophores which contain pigments."
+            },
+            {
+                id: 39,
+                section: "8.4.1 Cell Envelope",
+                question: "What are the three parts that comprise a bacterial flagellum, and which part is the longest?",
+                options: [
+                    "Basal body, hook, and axoneme; axoneme is the longest",
+                    "Filament, hook, and basal body; filament is the longest",
+                    "Hub, radial spoke, and triplet; triplet is the longest",
+                    "Slime sheath, core, and linker; core is the longest"
+                ],
+                correct: 1,
+                line: "Bacterial flagellum is composed of three parts - filament, hook and basal body. The filament is the longest portion and extends from the cell surface to the outside."
+            },
+            {
+                id: 40,
+                section: "8.4.1 Cell Envelope",
+                question: "Which prokaryotic surface structures are explicitly noted as NOT playing a role in cell motility?",
+                options: [
+                    "Filament and Hook",
+                    "Pili and Fimbriae",
+                    "Axoneme and Flagella",
+                    "Chromatophores and Slime layers"
+                ],
+                correct: 1,
+                line: "Besides flagella, Pili and Fimbriae are also surface structures of the bacteria but do not play a role in motility."
+            },
+            {
+                id: 41,
+                section: "8.4.1 Cell Envelope",
+                question: "Describe the structural appearance of pili and fimbriae respectively.",
+                options: [
+                    "Pili are large flagellated hooks; fimbriae are long smooth tubules",
+                    "Pili are elongated tubular structures made of a special protein; fimbriae are small bristle-like fibres sprouting out of the cell",
+                    "Pili are double-membrane vesicles; fimbriae are loose slime-layer sheaths",
+                    "Pili are tiny circular plasmid fragments; fimbriae are parallel structural lamellae"
+                ],
+                correct: 1,
+                line: "The pili are elongated tubular structures made of a special protein. The fimbriae are small bristle like fibres sprouting out of the cell."
+            },
+            {
+                id: 42,
+                section: "8.4.2 Ribosomes & Inclusion Bodies",
+                question: "What are the specific dimension and sub-unit values of a prokaryotic ribosome?",
+                options: [
+                    "20 nm by 40 nm; 60S and 40S subunits forming an 80S unit",
+                    "15 nm by 20 nm; 50S and 30S subunits forming a 70S unit",
+                    "5 nm by 10 nm; 40S and 30S subunits forming a 70S unit",
+                    "15 nm by 30 nm; 50S and 40S subunits forming an 90S unit"
+                ],
+                correct: 1,
+                line: "They are about 15 nm by 20 nm in size and are made of two subunits 50S and 30S units which when present together form 70S prokaryotic ribosomes."
+            },
+            {
+                id: 43,
+                section: "8.4.2 Ribosomes & Inclusion Bodies",
+                question: "What is a 'polyribosome' or 'polysome'?",
+                options: [
+                    "A cluster of plasmid loops translating nuclear matrix fractions",
+                    "Several ribosomes attached to a single mRNA forming a chain",
+                    "A collection of 80S ribosomes bound tightly inside the mitochondrial cristae",
+                    "A structural proteinaceous lattice network located in inclusion bodies"
+                ],
+                correct: 1,
+                line: "Several ribosomes may attach to a single mRNA and form a chain called polyribosomes or polysome. The ribosomes of a polysome translate the mRNA into proteins."
+            },
+            {
+                id: 44,
+                section: "8.4.2 Ribosomes & Inclusion Bodies",
+                question: "What are the properties of inclusion bodies in prokaryotes, and what are three explicit examples provided in the text?",
+                options: [
+                    "Membrane-bound metabolic sacs; e.g., peroxisomes, microbodies, and sap cavities",
+                    "Not bound by any membrane system and lie free in cytoplasm; e.g., phosphate granules, cyanophycean granules, and glycogen granules",
+                    "Pigmented lipid droplets; e.g., carotene vacuoles, xanthophyll spheres, and starch grids",
+                    "Crystalline protein sheets; e.g., tubulin triplets, hub links, and basal clusters"
+                ],
+                correct: 1,
+                line: "Inclusion bodies: Reserve material in prokaryotic cells are stored in the cytoplasm in the form of inclusion bodies. These are not bound by any membrane system and lie free in the cytoplasm, e.g., phosphate granules, cyanophycean granules and glycogen granules."
+            },
+            {
+                id: 45,
+                section: "8.4.2 Ribosomes & Inclusion Bodies",
+                question: "In which types of organisms are gas vacuoles explicitly found?",
+                options: [
+                    "All Gram-negative pathocentric rod bacteria",
+                    "Blue green and purple and green photosynthetic bacteria",
+                    "Mycoplasmas and Pleuro Pneumonia Like Organisms exclusively",
+                    "Higher plant leaves' mesophyll layers"
+                ],
+                correct: 1,
+                line: "Gas vacuoles are found in blue green and purple and green photosynthetic bacteria."
+            },
+            {
+                id: 46,
+                section: "8.5 Eukaryotic Cells",
+                question: "What structural feature causes extensive compartmentalisation of cytoplasm in eukaryotic cells?",
+                options: [
+                    "The presence of highly localized single circular genomic DNA strands",
+                    "The presence of membrane-bound organelles",
+                    "The extensive network of extracellular cellulose matrices",
+                    "The presence of localized inclusions and gas cavities"
+                ],
+                correct: 1,
+                line: "In eukaryotic cells there is an extensive compartmentalisation of cytoplasm through the presence of membrane bound organelles."
+            },
+            {
+                id: 47,
+                section: "8.5 Eukaryotic Cells",
+                question: "Which of the following summaries correctly states the organelle differences between plant and animal cells?",
+                options: [
+                    "Animal cells possess plastids and large central vacuoles which are completely absent in plant cells",
+                    "Plant cells possess cell walls, plastids and a large central vacuole (absent in animal cells), while animal cells have centrioles (absent in almost all plant cells)",
+                    "Plant cells contain centrioles and microbodies, whereas animal cells lack any form of cytoplasmic compartmentalisation",
+                    "Animal cells have distinct middle lamellae and primary cellulose walls, whereas plant cells have only naked plasma membranes"
+                ],
+                correct: 1,
+                line: "Plant and animal cells are different as the former possess cell walls, plastids and a large central vacuole which are absent in animal cells. On the other hand, animal cells have centrioles which are absent in almost all plant cells..."
+            },
+            {
+                id: 48,
+                section: "8.5.1 Cell Membrane",
+                question: "When did the detailed study of cell membrane structure begin, and what instrument made it possible?",
+                options: [
+                    "1838 following the discovery of plant tissues by Matthias Schleiden using basic lenses",
+                    "1950s after the advent of the electron microscope",
+                    "1898 during Camillo Golgi's reticular staining experiments",
+                    "1972 directly following the publication of the Ramachandran Plot"
+                ],
+                correct: 1,
+                line: "The detailed structure of the membrane was studied only after the advent of the electron microscope in the 1950s."
+            },
+            {
+                id: 49,
+                section: "8.5.1 Cell Membrane",
+                question: "What is the baseline biochemical layout of the plasma membrane based on early chemical investigations?",
+                options: [
+                    "Mainly composed of a single layer of tough glycoproteins mixed with mineral calcium carbonate",
+                    "Mainly composed of lipids and proteins, with major lipids being phospholipids arranged in a bilayer",
+                    "Entirely carbohydrate strands with embedded peripheral mesosomes",
+                    "A rigid nonpolar saturated hydrocarbon wall lacking any internal protein structures"
+                ],
+                correct: 1,
+                line: "These studies showed that the cell membrane is mainly composed of lipids and proteins. The major lipids are phospholipids that are arranged in a bilayer."
+            },
+            {
+                id: 50,
+                section: "8.5.1 Cell Membrane",
+                question: "How are phospholipids structurally oriented within the bilayer membrane?",
+                options: [
+                    "Hydrophobic tails point towards the outer sides; polar heads point towards the inner part",
+                    "Polar heads face towards the outer sides; hydrophobic tails face towards the inner part",
+                    "Both heads and tails are randomly intermixed without any structural pattern",
+                    "Heads are totally buried inside cholesterol clusters, leaving tails naked to the cytoplasm"
+                ],
+                correct: 1,
+                line: "Also, the lipids are arranged within the membrane with the polar head towards the outer sides and the hydrophobic tails towards the inner part."
+            },
+            {
+                id: 51,
+                section: "8.5.1 Cell Membrane",
+                question: "What does the specific orientation of the nonpolar tail of saturated hydrocarbons protect it from?",
+                options: [
+                    "The aqueous environment",
+                    "The acidic lysosomal hydrolases",
+                    "The structural pressures of the middle lamella",
+                    "The mechanical damage from bacterial toxins"
+                ],
+                correct: 0,
+                line: "This ensures that the nonpolar tail of saturated hydrocarbons is protected from the aqueous environment (Figure 8.4)."
+            },
+            {
+                id: 52,
+                section: "8.5.1 Cell Membrane",
+                question: "What is the exact scientific percentage ratio of protein and lipid inside the human erythrocyte (RBC) membrane?",
+                options: [
+                    "40 per cent protein and 52 per cent lipids",
+                    "52 per cent protein and 40 per cent lipids",
+                    "70 per cent protein and 30 per cent lipids",
+                    "50 per cent protein and 50 per cent lipids"
+                ],
+                correct: 1,
+                line: "In human beings, the membrane of the erythrocyte has approximately 52 per cent protein and 40 per cent lipids."
+            },
+            {
+                id: 53,
+                section: "8.5.1 Cell Membrane",
+                question: "Based on the ease of extraction, how are membrane proteins classified, and where do they reside?",
+                options: [
+                    "Primary and Secondary; primary are outer, secondary are inner",
+                    "Integral and Peripheral; peripheral lie on the surface, integral are partially or totally buried",
+                    "Luminal and Extra-luminal; luminal are in the ER, extra-luminal face the stroma",
+                    "Motile and Static; motile crawl along the lipid, static are anchored to the hub"
+                ],
+                correct: 1,
+                line: "Depending on the ease of extraction, membrane proteins can be classified as integral and peripheral. Peripheral proteins lie on the surface of membrane while the integral proteins are partially or totally buried..."
+            },
+            {
+                id: 54,
+                section: "8.5.1 Cell Membrane",
+                question: "Who proposed the 'fluid mosaic model' of the cell membrane in 1972, and what does 'fluidity' measure within this framework?",
+                options: [
+                    "Schleiden and Schwann; measures the rate of cellular hydration",
+                    "Singer and Nicolson; measures the ability of proteins to move laterally within the overall lipid bilayer",
+                    "Camillo Golgi; measures the accumulation of packaged glycoproteins",
+                    "Rudolf Virchow; measures the speed of cell division along concentration gradients"
+                ],
+                correct: 1,
+                line: "An improved model... was proposed by Singer and Nicolson (1972) widely accepted as fluid mosaic model... the quasi-fluid nature of lipid enables lateral movement of proteins within the overall bilayer. This ability to move within the membrane is measured as its fluidity."
+            },
+            {
+                id: 55,
+                section: "8.5.1 Cell Membrane",
+                question: "Differentiate between passive transport, osmosis, and active transport across the cell membrane.",
+                options: [
+                    "Passive requires ATP; Osmosis is solute transport; Active is neutral movement along gradients",
+                    "Passive transport moves molecules without energy; Osmosis is water movement by diffusion; Active transport is an energy-dependent process against concentration gradients using ATP",
+                    "Passive is only for polar ions; Osmosis involves carrier proteins; Active requires a cartwheel arrangement",
+                    "There is no difference; all three represent standard simple diffusion pathways"
+                ],
+                correct: 1,
+                line: "Passive transport: movement without energy. Osmosis: movement of water by diffusion. Active transport: energy dependent process against concentration gradient where ATP is utilised (e.g., Na+/K+ Pump)."
+            },
+            {
+                id: 56,
+                section: "8.5.2 Cell Wall",
+                question: "What is the structural composition of the cell wall in Algae versus other plants?",
+                options: [
+                    "Algae have peptidoglycan; other plants have clear calcium pectate glues",
+                    "Algae: cellulose, galactans, mannans and minerals like calcium carbonate; Other plants: cellulose, hemicellulose, pectins and proteins",
+                    "Algae: chitin and starch; Other plants: pure saturated steroidal hydrocarbons",
+                    "Algae lack cell walls entirely; other plants use a loose slime layer matrix"
+                ],
+                correct: 1,
+                line: "Algae have cell wall, made of cellulose, galactans, mannans and minerals like calcium carbonate, while in other plants it consists of cellulose, hemicellulose, pectins and proteins."
+            },
+            {
+                id: 57,
+                section: "8.5.2 Cell Wall",
+                question: "What happens to the primary wall of a young plant cell as the cell matures?",
+                options: [
+                    "It thickens extensively to become the outer middle lamella layer",
+                    "Its capability of growth gradually diminishes as the cell matures and the secondary wall is formed on the inner side",
+                    "It dissolves completely via specialized hydrolytic enzymes",
+                    "It detaches from the cell and transforms into a protective glycocalyx capsule"
+                ],
+                correct: 1,
+                line: "The cell wall of a young plant cell, the primary wall is capable of growth, which gradually diminishes as the cell matures and the secondary wall is formed on the inner (towards membrane) side..."
+            },
+            {
+                id: 58,
+                section: "8.5.2 Cell Wall",
+                question: "What is the middle lamella primarily composed of, and what is its biological function?",
+                options: [
+                    "Cellulose filaments; it acts as a selective filter for large proteins",
+                    "Calcium pectate; it holds or glues the different neighbouring cells together",
+                    "Hydrophobic lipids; it insulates the stroma from external water currents",
+                    "Basic proteins called histones; it controls structural gene packaging pathways"
+                ],
+                correct: 1,
+                line: "The middle lamella is a layer mainly of calcium pectate which holds or glues the different neighbouring cells together."
+            },
+            {
+                id: 59,
+                section: "8.5.2 Cell Wall",
+                question: "What structures traverse the cell wall and middle lamellae to connect the cytoplasm of neighbouring plant cells?",
+                options: [
+                    "Mesosomes",
+                    "Plasmodesmata",
+                    "Radial spokes",
+                    "Axonemal doublets"
+                ],
+                correct: 1,
+                line: "The cell wall and middle lamellae may be traversed by plasmodesmata which connect the cytoplasm of neighbouring cells."
+            },
+            {
+                id: 60,
+                section: "8.5.3 Endomembrane System",
+                question: "Why are certain organelles grouped together as the 'endomembrane system', and which four organelles are included?",
+                options: [
+                    "Because they all contain 70S ribosomes; includes nucleus, centriole, plastid, and cytoplasm",
+                    "Because their functions are coordinated; includes endoplasmic reticulum (ER), golgi complex, lysosomes and vacuoles",
+                    "Because they are all double-membrane bound; includes mitochondria, chloroplast, peroxisome, and nucleus",
+                    "Because they arose from ancient prokaryotic inclusion pathways; includes microbodies, gas vacuoles, flagella, and pili"
+                ],
+                correct: 1,
+                line: "Many of these are considered together as an endomembrane system because their functions are coordinated. The endomembrane system include endoplasmic reticulum (ER), golgi complex, lysosomes and vacuoles."
+            },
+            {
+                id: 61,
+                section: "8.5.3 Endomembrane System",
+                question: "Which three organelles are explicitly excluded from the endomembrane system due to a lack of functional coordination?",
+                options: [
+                    "Ribosomes, centrosomes, and nucleoli",
+                    "Mitochondria, chloroplast and peroxisomes",
+                    "Glycocalyx, cell wall, and plasma membrane",
+                    "Chromatophores, plasmids, and inclusion bodies"
+                ],
+                correct: 1,
+                line: "Since the functions of the mitochondria, chloroplast and peroxisomes are not coordinated with the above components, these are not considered as part of the endomembrane system."
+            },
+            {
+                id: 62,
+                section: "8.5.3.1 Endoplasmic Reticulum",
+                question: "Into which two distinct compartments does the endoplasmic reticulum divide the intracellular space?",
+                options: [
+                    "The primary wall and secondary wall matrices",
+                    "Luminal (inside ER) and extra luminal (cytoplasm) compartments",
+                    "The matrix and inter-membrane space",
+                    "The stroma and thylakoid lumen tracks"
+                ],
+                correct: 1,
+                line: "Hence, ER divides the intracellular space into two distinct compartments, i.e., luminal (inside ER) and extra luminal (cytoplasm) compartments."
+            },
+            {
+                id: 63,
+                section: "8.5.3.1 Endoplasmic Reticulum",
+                question: "Differentiate between the structural presentation and baseline functions of RER and SER.",
+                options: [
+                    "RER lacks ribosomes and processes fats; SER has ribosomes and synthesizes basic DNA layers",
+                    "RER bears ribosomes and is involved in protein synthesis/secretion; SER lacks ribosomes and is the major site for lipid synthesis",
+                    "RER is confined to animal cells; SER is only present in photosynthetic plant stroma",
+                    "RER forms circular vesicles; SER builds stacked flat coin-piles called grana"
+                ],
+                correct: 1,
+                line: "The endoplasmic reticulum bearing ribosomes on their surface is called rough endoplasmic reticulum (RER)... actively involved in protein synthesis and secretion. In the absence of ribosomes they appear smooth... smooth endoplasmic reticulum (SER)... major site for synthesis of lipid."
+            },
+            {
+                id: 64,
+                section: "8.5.3.2 Golgi apparatus",
+                question: "Who discovered the Golgi apparatus, in what year, and what is the typical diameter of its cisternae?",
+                options: [
+                    "Robert Brown in 1831; 10 to 50 nm",
+                    "Camillo Golgi in 1898; 0.5µm to 1.0µm",
+                    "George Palade in 1953; 15 nm to 20 nm",
+                    "Singer and Nicolson in 1972; 1.0 to 4.1µm"
+                ],
+                correct: 1,
+                line: "Camillo Golgi (1898) first observed densely stained reticular structures near the nucleus... They consist of many flat, disc-shaped sacs or cisternae of 0.5µm to 1.0µm diameter."
+            },
+            {
+                id: 65,
+                section: "8.5.3.2 Golgi apparatus",
+                question: "Describe the structural orientation faces of the Golgi cisternae and explain why it remains in close association with the ER.",
+                options: [
+                    "Parallel straight tubes; stays close to ER to provide mechanical support to the hub",
+                    "Concentrically arranged near the nucleus with a distinct convex cis (forming) face and concave trans (maturing) face; materials from ER fuse with the cis face and move towards the trans face",
+                    "Terminal circular rings; stays close to ER to exchange antibiotic resistant plasmids",
+                    "Irregular branching folds; stays close to ER to absorb acidic hydrolase components"
+                ],
+                correct: 1,
+                line: "The Golgi cisternae are concentrically arranged near the nucleus with distinct convex cis or the forming face and concave trans or the maturing face... Materials to be packaged in the form of vesicles from the ER fuse with the cis face of the golgi apparatus and move towards the maturing face. This explains, why the golgi apparatus remains in close association..."
+            },
+            {
+                id: 66,
+                section: "8.5.3.2 Golgi apparatus",
+                question: "The Golgi apparatus serves as the primary site for the biochemical formation of which two molecules?",
+                options: [
+                    "Phospholipids and Saturated Hydrocarbons",
+                    "Glycoproteins and glycolipids",
+                    "Ribosomal RNA and DNA loops",
+                    "Calcium Pectate and Structural Proteins"
+                ],
+                correct: 1,
+                line: "Golgi apparatus is the important site of formation of glycoproteins and glycolipids."
+            },
+            {
+                id: 67,
+                section: "8.5.3.3 Lysosomes",
+                question: "By what process are lysosomes formed, and what class of enzymes are they exceptionally rich in?",
+                options: [
+                    "Fission pathways; rich in photosynthetic chlorophyll pigments",
+                    "The process of packaging in the golgi apparatus; rich in hydrolytic enzymes (hydrolases - lipases, proteases, carbohydrases) active at acidic pH",
+                    "De novo synthesis inside inclusions; rich in calcium pectate structural binders",
+                    "Lateral lipid movement streams; rich in oxidative phosphorylation enzymes"
+                ],
+                correct: 1,
+                line: "These are membrane bound vesicular structures formed by the process of packaging in the golgi apparatus. The isolated lysosomal vesicles have been found to be very rich in almost all types of hydrolytic enzymes (hydrolases – lipases, proteases, carbohydrases) optimally active at the acidic pH."
+            },
+            {
+                id: 68,
+                section: "8.5.3.4 Vacuoles",
+                question: "What single membrane binds the vacuole, and what percentage volume can this organelle occupy inside plant cells?",
+                options: [
+                    "Pericentiolar sheath; up to 52 per cent",
+                    "Tonoplast; up to 90 per cent",
+                    "Axoneme boundary; up to 40 per cent",
+                    "Nuclear envelope; up to 70 per cent"
+                ],
+                correct: 1,
+                line: "The vacuole is bound by a single membrane called tonoplast. In plant cells the vacuoles can occupy up to 90 per cent of the volume of the cell."
+            },
+            {
+                id: 69,
+                section: "8.5.3.4 Vacuoles",
+                question: "Why is the concentration of ions and materials significantly higher inside the plant vacuole than in the surrounding cytoplasm?",
+                options: [
+                    "Because plant cells lack an active selective plasma membrane",
+                    "Because the tonoplast facilitates transport of these materials against concentration gradients into the vacuole",
+                    "Because the vacuole generates ions de novo from starch granules",
+                    "Because the cytoplasm constantly eliminates ions into the middle lamella"
+                ],
+                correct: 1,
+                line: "In plants, the tonoplast facilitates the transport of a number of ions and other materials against concentration gradients into the vacuole, hence their concentration is significantly higher..."
+            },
+            {
+                id: 70,
+                section: "8.5.4 Mitochondria",
+                question: "What are the structural dimensions of a typical sausage-shaped or cylindrical mitochondrion?",
+                options: [
+                    "Diameter: 10-20µm; Length: 50µm",
+                    "Diameter: 0.2-1.0µm (average 0.5µm); Length: 1.0-4.1µm",
+                    "Diameter: 15 nm; Length: 20 nm",
+                    "Diameter: 0.5µm; Length: 0.5-1.0µm"
+                ],
+                correct: 1,
+                line: "Typically it is sausage-shaped or cylindrical having a diameter of 0.2-1.0µm (average 0.5µm) and length 1.0-4.1µm."
+            },
+            {
+                id: 71,
+                section: "8.5.4 Mitochondria",
+                question: "Describe the structural infoldings of the inner mitochondrial membrane and their function, along with what the matrix contains.",
+                options: [
+                    "Thylakoids that trap light energy; contains starch and oils",
+                    "Cristae which increase surface area; matrix contains single circular DNA molecule, a few RNA molecules, ribosomes (70S) and protein synthesis components",
+                    "Cisternae stacked parallel; contains glycoproteins and glycolipids",
+                    "Axonemal arrays of 9+2 doublets; contains tubulin hub connections"
+                ],
+                correct: 1,
+                line: "The inner membrane forms a number of infoldings called the cristae... increase the surface area... The matrix also possesses single circular DNA molecule, a few RNA molecules, ribosomes (70S) and the components required for the synthesis of proteins."
+            },
+            {
+                id: 72,
+                section: "8.5.5 Plastids",
+                question: "Classify plastids into three types based on pigments, and detail what each type stores or provides.",
+                options: [
+                    "Primary, Secondary, Tertiary; store cellulose, pectins, and protein lattices respectively",
+                    "Chloroplasts (chlorophyll/carotenoids for trapping light), Chromoplasts (fat-soluble carotenoids like carotene/xanthophyll for yellow/orange/red color), and Leucoplasts (colourless plastids for nutrient storage like Amyloplasts for starch, Elaioplasts for oils/fats, Aleuroplasts for proteins)",
+                    "Thylakoids, Grana, and Stroma; store light reactions, dark reactions, and matrix enzymes respectively",
+                    "Integral, Peripheral, and Luminal; store structural lipids, surface proteins, and active RNA chains"
+                ],
+                correct: 1,
+                line: "Chloroplasts, chromoplasts and leucoplasts... Chloroplasts trap light energy... Chromoplasts contain fat soluble carotenoid pigments like carotene, xanthophylls... Leucoplasts are colourless: Amyloplasts store carbohydrates (starch), elaioplasts store oils and fats whereas the aleuroplasts store proteins."
+            },
+            {
+                id: 73,
+                section: "8.5.5 Plastids",
+                question: "In chloroplasts, differentiate structurally between stroma, thylakoids, grana, and stroma lamellae.",
+                options: [
+                    "Stroma is the outer wall; Thylakoids are long cilia; Grana are cartwheels; Lamellae are axial spokes",
+                    "Stroma is the limited inner space; Thylakoids are organised flattened membranous sacs; Grana are thylakoids arranged in stacks like coin piles; Stroma lamellae are flat membranous tubules connecting the thylakoids of different grana",
+                    "Stroma is a dense protein hub; Thylakoids are triplet fibrils; Grana are single membrane vesicles; Lamellae are loose slime sheaths",
+                    "There are no structural differences; all four represent identical fluid matrices within plant mesophyll cells"
+                ],
+                correct: 1,
+                line: "Space limited by the inner membrane... is called the stroma. Organized flattened membranous sacs... called thylakoids. Thylakoids are arranged in stacks like the piles of coins called grana... stroma lamellae connecting the thylakoids of the different grana."
+            },
+            {
+                id: 74,
+                section: "8.5.6 Ribosomes",
+                question: "Who first observed ribosomes under the electron microscope, in what year, and what are the specific Svedberg subunit values for eukaryotic vs prokaryotic ribosomes?",
+                options: [
+                    "Robert Brown in 1831; 46 pairs of chromosomes",
+                    "George Palade in 1953; Eukaryotic is 80S (60S + 40S subunits), Prokaryotic is 70S (50S + 30S subunits)",
+                    "Camillo Golgi in 1898; 0.5 to 1.0µm cisternae units",
+                    "Singer and Nicolson in 1972; 52 per cent protein vs 40 per cent lipid layout"
+                ],
+                correct: 1,
+                line: "Ribosomes are the granular structures first observed under the electron microscope as dense particles by George Palade (1953)... Eukaryotic ribosomes are 80S (subunits 60S and 40S) while prokaryotic ribosomes are 70S (subunits 50S and 30S)."
+            },
+            {
+                id: 75,
+                section: "8.5.10 Nucleus",
+                question: "Describe the structural components of the interphase nucleus, including the dimensions of the perinuclear space, and state the classification of chromosomes based on centromere position.",
+                options: [
+                    "Contains only naked plasmid loops; has no perinuclear space; chromosomes are only metacentric or telocentric",
+                    "Consists of chromatin, nuclear matrix, and nucleoli; nuclear envelope has two parallel membranes with a 10 to 50 nm perinuclear space; Chromosomes are classified into Metacentric (middle centromere), Sub-metacentric (one shorter, one longer arm), Acrocentric (centromere close to end, extremely short arm), and Telocentric (terminal centromere)",
+                    "Consists of basic tubulin triplets and a proteinaceous cartwheel hub; has a 100 nm boundary; chromosomes are classified by flagellar arrays",
+                    "Contains a dense network of microfilaments and microbodies; has a 15 nm space; chromosomes are classified into single circular genomic units"
+                ],
+                correct: 1,
+                line: "Interphase nucleus has chromatin, nuclear matrix and nucleoli... nuclear envelope consists of two parallel membranes with a space between (10 to 50 nm) called the perinuclear space... Chromosomes classified into: metacentric, sub-metacentric, acrocentric, and telocentric based on centromere position."
+            }
+        ];
+
+        let totalScore = 0;
+        let totalAnswered = 0;
+        const answeredQuestions = new Set();
+
+        function loadQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizDatabase.forEach((q) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${q.id}`;
+
+                card.innerHTML = `
+                    <div class="question-meta">Section: ${q.section} | Question ${q.id}</div>
+                    <div class="question-text">${q.id}. ${q.question}</div>
+                    <div class="options-container" id="options-box-${q.id}">
+                        ${q.options.map((opt, index) => `
+                            <button class="option-btn" onclick="assessAnswer(${q.id}, ${index})">
+                                ${String.fromCharCode(65 + index)}. ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${q.id}"></div>
+                    <div class="line-reference" id="ref-${q.id}" style="display:none;">
+                        <strong>Text Database Verified Reference:</strong> "${q.line}"
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function assessAnswer(questionId, selectedIndex) {
+            if (answeredQuestions.has(questionId)) return; // Prevent multiple submittals
+
+            answeredQuestions.add(questionId);
+            totalAnswered++;
+            document.getElementById('answered').innerText = totalAnswered;
+
+            const question = quizDatabase.find(q => q.id === questionId);
+            const optionsBox = document.getElementById(`options-box-${questionId}`);
+            const buttons = optionsBox.getElementsByTagName('button');
+            const feedbackBox = document.getElementById(`feedback-${questionId}`);
+            const refBox = document.getElementById(`ref-${questionId}`);
+
+            // Disable all options for this question immediately
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].setAttribute('disabled', 'true');
+            }
+
+            if (selectedIndex === question.correct) {
+                // Correct Answer Assessment
+                buttons[selectedIndex].classList.add('correct');
+                totalScore += 4;
+                feedbackBox.innerText = "Assessment: Correct! (+4 Marks)";
+                feedbackBox.className = "feedback correct-bg";
+            } else {
+                // Incorrect Answer Assessment
+                buttons[selectedIndex].classList.add('incorrect');
+                buttons[question.correct].classList.add('correct'); // Highlight the correct alternative
+                totalScore -= 1;
+                feedbackBox.innerText = `Assessment: Incorrect! (-1 Mark) Correct option was ${String.fromCharCode(65 + question.correct)}`;
+                feedbackBox.className = "feedback incorrect-bg";
+            }
+
+            // Update running score tally display
+            document.getElementById('score').innerText = totalScore;
+            feedbackBox.style.display = "block";
+            refBox.style.display = "block";
+        }
+
+        // Initialize quiz dashboard on page window load
+        window.onload = loadQuiz;
+    </script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz - Biomolecules</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --error: #c0392b;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        header h2 {
+            margin: 10px 0 0 0;
+            font-weight: 400;
+            opacity: 0.9;
+            font-size: 1.5rem;
+        }
+        .scoreboard-sticky {
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border: 2px solid var(--accent);
+        }
+        .score-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        #total-score { color: var(--accent); font-size: 1.5rem; }
+        .q-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background: #f1f2f6;
+            border: 1px solid #dcdde1;
+            padding: 12px 20px;
+            text-align: left;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .option-btn:hover:not([disabled]) {
+            background: #e1e2e6;
+            transform: translateX(2px);
+        }
+        .option-btn[disabled] {
+            cursor: not-allowed;
+        }
+        .correct {
+            background-color: var(--success) !important;
+            color: white !important;
+            border-color: var(--success) !important;
+        }
+        .incorrect {
+            background-color: var(--error) !important;
+            color: white !important;
+            border-color: var(--error) !important;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 500;
+        }
+        .feedback.correct-bg {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.incorrect-bg {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        svg {
+            display: block;
+            margin: 15px auto;
+            max-width: 100%;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 6px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>INTERACTIVE EDUCATION By DR. SHOBHIT SAXENA</h1>
+        <h2>CHAPTER 9: BIOMOLECULES</h2>
+    </header>
+
+    <div class="scoreboard-sticky">
+        <div class="score-box">Score: <span id="total-score">0</span></div>
+        <div class="score-box">Attempted: <span id="attempted">0</span>/40</div>
+        <div class="score-box" style="color: var(--success)">Correct: <span id="correct-count">0</span></div>
+        <div class="score-box" style="color: var(--error)">Incorrect: <span id="incorrect-count">0</span></div>
+    </div>
+
+    <form id="quiz-form">
+        <div id="questions-container"></div>
+    </form>
+
+    <footer>
+        &copy; 2026 DR. SHOBHIT SAXENA. All rights reserved. Exhaustive NCERT Line-by-Line Review Database.
+    </footer>
+</div>
+
+<script>
+const quizData = [
+    // --- THEORETICAL QUESTIONS (1-14) ---
+    {
+        id: 1,
+        type: "theoretical",
+        question: "When a living tissue is ground in trichloroacetic acid using a mortar and pestle, what do the filtrate and retentate represent respectively?",
+        options: [
+            "Acid-insoluble fraction and acid-soluble pool",
+            "Acid-soluble pool and acid-insoluble fraction",
+            "Macromolecular fraction and cytoplasmic pool",
+            "Both fractions represent macromolecules"
+        ],
+        correct: 1,
+        explanation: "NCERT page 1 states that the filtrate is technically called the acid-soluble pool, and the second fraction (retentate) is the acid-insoluble fraction."
+    },
+    {
+        id: 2,
+        type: "theoretical",
+        question: "A closer examination of elemental analysis reveals that the relative abundance of which elements with respect to other elements is higher in any living organism than in the earth's crust?",
+        options: [
+            "Nitrogen and Oxygen",
+            "Silicon and Calcium",
+            "Carbon and Hydrogen",
+            "Sodium and Magnesium"
+        ],
+        correct: 2,
+        explanation: "NCERT page 1 states: 'the relative abundance of carbon and hydrogen with respect to other elements is higher in any living organism than in earth's crust'."
+    },
+    {
+        id: 3,
+        type: "theoretical",
+        question: "In a destructive chemical analysis, the living tissue is fully burnt to oxidize carbon compounds to gaseous forms. What is the remaining material called, and what does it contain?",
+        options: [
+            "Slurry; organic molecules",
+            "Retentate; biomacromolecules",
+            "Ash; inorganic elements like calcium and magnesium",
+            "Filtrate; basic functional groups"
+        ],
+        correct: 3,
+        explanation: "NCERT page 2 states that what is remaining after fully burning the tissue is called 'ash', which contains inorganic elements (like calcium, magnesium, etc.)."
+    },
+    {
+        id: 4,
+        type: "theoretical",
+        question: "Amino acids are biologically classified as substituted methanes. What are the four substituent groups occupying the four valency positions of the α-carbon?",
+        options: [
+            "Hydrogen, Carboxyl, Amino, and a variable R group",
+            "Hydrogen, Hydroxyl, Ketone, and an Aldehyde group",
+            "Methyl, Ethyl, Amino, and an Acidic group",
+            "Hydrogen, Phosphate, Nitrogenous base, and Sugar"
+        ],
+        correct: 0,
+        explanation: "NCERT page 2 states that the four substituent groups occupying the four valency positions are hydrogen, carboxyl group, amino group, and a variable group designated as R group."
+    },
+    {
+        id: 5,
+        type: "theoretical",
+        question: "Based on the nature of the R group, identify the correct names of the proteinaceous amino acids where R is a Hydrogen atom, a Methyl group, and a Hydroxy-methyl group respectively:",
+        options: [
+            "Alanine, Glycine, Serine",
+            "Glycine, Alanine, Serine",
+            "Serine, Alanine, Glycine",
+            "Glycine, Valine, Lysine"
+        ],
+        correct: 1,
+        explanation: "NCERT page 3 states: 'The R group in these proteinaceous amino acids could be a hydrogen (glycine), a methyl group (alanine), hydroxy methyl (serine)'."
+    },
+    {
+        id: 6,
+        type: "theoretical",
+        question: "Which of the following describes the zwitterionic form of an amino acid?",
+        options: [
+            "The form where both amino and carboxyl groups are fully uncharged",
+            "The form where both amino and carboxyl groups carry an identical negative charge",
+            "The form where the amino group is protonated (-NH3+) and the carboxyl group is deprotonated (-COO-)",
+            "The form which only exists at a highly acidic pH below 1.0"
+        ],
+        correct: 2,
+        explanation: "NCERT page 3, Figure 9.1 / text shows that form (B) is the zwitterionic form, containing both a positive and negative charge on the same molecule due to ionizable nature."
+    },
+    {
+        id: 7,
+        type: "theoretical",
+        question: "Palmitic acid and Arachidonic acid contain how many total carbons including the carboxyl carbon respectively?",
+        options: [
+            "15 and 19 carbons",
+            "16 and 20 carbons",
+            "14 and 18 carbons",
+            "16 and 18 carbons"
+        ],
+        correct: 1,
+        explanation: "NCERT page 3 states: 'palmitic acid has 16 carbons including carboxyl carbon. Arachidonic acid has 20 carbon atoms including the carboxyl carbon'."
+    },
+    {
+        id: 8,
+        type: "theoretical",
+        question: "Why do lipids, whose molecular weights do not exceed 800 Daltons, separate along with the acid-insoluble macromolecular fraction?",
+        options: [
+            "They are high molecular weight polymers of glycerol and fatty acids",
+            "They form water-soluble monomers that remain stuck on the cheesecloth",
+            "Membranes break into fragments and form water-insoluble vesicles that separate with the retentate",
+            "They are strictly covalent polymers like proteins and polysaccharides"
+        ],
+        correct: 2,
+        explanation: "NCERT page 6 explains that during grinding, cell membranes are broken into pieces and form vesicles which are not water-soluble, separating into the acid-insoluble pool."
+    },
+    {
+        id: 9,
+        type: "theoretical",
+        question: "Which of the following secondary metabolites are correctly matched with their categories as per NCERT?",
+        options: [
+            "Alkaloids - Carotenoids; Pigments - Morphine",
+            "Toxins - Abrin, Ricin; Lectins - Concanavalin A",
+            "Drugs - Ricin; Toxins - Vinblastin",
+            "Essential Oils - Curcumin; Drugs - Lemon grass oil"
+        ],
+        correct: 1,
+        explanation: "According to Table 9.3 on NCERT page 5, Toxins are Abrin and Ricin, and Lectins include Concanavalin A."
+    },
+    {
+        id: 10,
+        type: "theoretical",
+        question: "Which statement is true regarding the homopolymeric/heteropolymeric nature of biological macromolecules?",
+        options: [
+            "Proteins are homopolymers because they contain only peptide bonds",
+            "Proteins are heteropolymers containing 20 different types of amino acids",
+            "Cellulose is a heteropolymer made of glucose and fructose",
+            "Chitin is a complex heteropolymer of modified nitrogenous bases"
+        ],
+        correct: 1,
+        explanation: "NCERT page 6 and 7 states that since there are 20 types of amino acids, a protein is a heteropolymer and not a homopolymer. Cellulose is a homopolymer."
+    },
+    {
+        id: 11,
+        type: "theoretical",
+        question: "Identify the reducing and non-reducing ends in a standard cartoon representation of a glycogen chain:",
+        options: [
+            "The right end is reducing, the left end is non-reducing",
+            "The left end is reducing, the right end is non-reducing",
+            "Both ends are reducing due to continuous branching",
+            "Glycogen has no reducing ends because it is a homopolymer"
+        ],
+        correct: 0,
+        explanation: "NCERT page 7 states: 'In a polysaccharide chain (say glycogen), the right end is called the reducing end and the left end is called the non-reducing end.'"
+    },
+    {
+        id: 12,
+        type: "theoretical",
+        question: "Why does starch give a blue color with iodine (I2) solution while cellulose does not?",
+        options: [
+            "Starch is a heteropolymer while cellulose is a homopolymer",
+            "Starch forms helical secondary structures that hold I2, whereas cellulose lacks complex helices",
+            "Cellulose reacts with iodine to form a completely colorless covalent complex",
+            "Starch contains amino-sugars that specifically bind to iodine molecules"
+        ],
+        correct: 1,
+        explanation: "NCERT page 7 states: 'Starch forms helical secondary structures... starch can hold I2 molecules in the helical portion. Cellulose does not contain complex helices and hence cannot hold I2.'"
+    },
+    {
+        id: 13,
+        type: "theoretical",
+        question: "Which level of protein structure describes the precise positional sequence of amino acids (which is first, second, etc.)?",
+        options: [
+            "Secondary Structure",
+            "Primary Structure",
+            "Tertiary Structure",
+            "Quaternary Structure"
+        ],
+        correct: 1,
+        explanation: "NCERT page 8 states: 'The sequence of amino acids i.e., the positional information in a protein... is called the primary structure'."
+    },
+    {
+        id: 14,
+        type: "theoretical",
+        question: "Which of the following is an accurate distinction between inorganic catalysts and biological enzyme catalysts?",
+        options: [
+            "Inorganic catalysts work only at low temperatures; enzymes work at high temperatures",
+            "Enzymes get damaged at high temperatures (above 40°C), while inorganic catalysts work efficiently at high temperatures and pressures",
+            "Enzymes are always nucleic acids while inorganic catalysts are always proteins",
+            "Enzymes decrease the velocity of a metabolic reaction compared to inorganic pathways"
+        ],
+        correct: 1,
+        explanation: "NCERT page 10 states: 'Inorganic catalysts work efficiently at high temperatures and high pressures, while enzymes get damaged at high temperatures (say above 40°C)'."
+    },
+
+    // --- NUMERICAL QUESTIONS (15-27) ---
+    {
+        id: 15,
+        type: "numerical",
+        question: "According to NCERT Table 9.4 (Average Composition of Cells), what is the combined total percentage of total cellular mass contributed by Carbohydrates, Lipids, and Ions?",
+        options: [
+            "3%",
+            "5%",
+            "6%",
+            "10%"
+        ],
+        correct: 2,
+        explanation: "From Table 9.4 (page 6): Carbohydrates = 3%, Lipids = 2%, Ions = 1%. Combined total = 3 + 2 + 1 = 6%."
+    },
+    {
+        id: 16,
+        type: "numerical",
+        question: "In the absence of any enzyme, the formation of carbonic acid (H2CO3) from CO2 and H2O is very slow, generating about 200 molecules per hour. In contrast, using cytoplasmic carbonic anhydrase, about 600,000 molecules are formed every second. By what approximate factor does the enzyme accelerate this reaction?",
+        options: [
+            "10 thousand times",
+            "1 million times",
+            "10 million times",
+            "100 million times"
+        ],
+        correct: 2,
+        explanation: "NCERT page 11 states: 'The enzyme has accelerated the reaction rate by about 10 million times.'"
+    },
+    {
+        id: 17,
+        type: "numerical",
+        question: "A general rule of thumb for physical and chemical processes states that the rate of reaction doubles or decreases by half for every ___ change in temperature in either direction.",
+        options: [
+            "1°C",
+            "5°C",
+            "10°C",
+            "20°C"
+        ],
+        correct: 2,
+        explanation: "NCERT page 10 states: 'A general rule of thumb is that rate doubles or decreases by half for every 10°C change in either direction.'"
+    },
+    {
+        id: 18,
+        type: "numerical",
+        question: "Calculate the total percentage of cellular mass contributed by macromolecules (Proteins, Carbohydrates, and Nucleic acids combined) as per Table 9.4 of the textbook.",
+        options: [
+            "18-25%",
+            "70-90%",
+            "5-7%",
+            "12%"
+        ],
+        correct: 0,
+        explanation: "From Table 9.4 (page 6): Proteins (10-15%) + Carbohydrates (3%) + Nucleic acids (5-7%). Minimum = 10+3+5 = 18%. Maximum = 15+3+7 = 25%. Thus, 18-25%."
+    },
+    {
+        id: 19,
+        type: "numerical",
+        question: "Biomacromolecules present in the acid-insoluble fraction (excluding lipids) strictly exhibit molecular weights in which of the following ranges?",
+        options: [
+            "18 to 800 Daltons",
+            "Less than 1000 Daltons",
+            "Ten thousand Daltons and above",
+            "Exactly 200 to 500 Daltons"
+        ],
+        correct: 2,
+        explanation: "NCERT page 5 states: 'The acid insoluble fraction, has only four types of organic compounds... These classes of compounds with the exception of lipids, have molecular weights in the range of ten thousand daltons and above.'"
+    },
+    {
+        id: 20,
+        type: "numerical",
+        question: "Adult human haemoglobin (Hb) is an assembly of multiple subunits. How many total subunits form the active quaternary structure of human haemoglobin, and of what types are they?",
+        options: [
+            "2 subunits; 1 α-type and 1 β-type",
+            "4 subunits; 2 α-type and 2 β-type",
+            "4 subunits; 4 identical α-type chains",
+            "3 subunits; 2 α-type and 1 β-type"
+        ],
+        correct: 1,
+        explanation: "NCERT page 9 states: 'Adult human haemoglobin consists of 4 subunits. Two of these are identical to each other. Hence, two subunits of α type and two subunits of β type together constitute the human haemoglobin.'"
+    },
+    {
+        id: 21,
+        type: "numerical",
+        question: "An enzyme is classified with a four-digit nomenclature system. According to the international guidelines mentioned in NCERT, enzymes are divided into how many major classes?",
+        options: [
+            "4 classes",
+            "6 classes",
+            "10 classes",
+            "13 classes"
+        ],
+        correct: 1,
+        explanation: "NCERT page 14 states: 'Enzymes are divided into 6 classes each with 4-13 subclasses and named accordingly by a four-digit number.'"
+    },
+    {
+        id: 22,
+        type: "numerical",
+        question: "According to Table 9.1, what is the weight percentage (% weight) of Carbon in the non-living matter (Earth's crust) versus the living matter (Human body) respectively?",
+        options: [
+            "0.14% and 0.5%",
+            "46.6% and 65.0%",
+            "0.03% and 18.5%",
+            "27.7% and negligible"
+        ],
+        correct: 2,
+        explanation: "According to Table 9.1 (page 2), Carbon constitutes 0.03% of Earth's crust weight and 18.5% of human body weight."
+    },
+    {
+        id: 23,
+        type: "numerical",
+        question: "How many enzymes are involved in the multi-step metabolic pathway that converts one molecule of Glucose into two molecules of Pyruvic acid during standard respiration?",
+        options: [
+            "2 enzymes",
+            "5 enzymes",
+            "10 enzymes",
+            "12 enzymes"
+        ],
+        correct: 2,
+        explanation: "NCERT page 11 states: '...is actually a metabolic pathway in which glucose becomes pyruvic acid through ten different enzyme catalysed metabolic reactions.'"
+    },
+    {
+        id: 24,
+        type: "numerical",
+        question: "If a compound found in the acid-soluble pool has a measured mass of 450 Daltons, it falls under which classification based on the threshold molecular weight mentioned in the text?",
+        options: [
+            "Strictly a Biomacromolecule",
+            "Micromolecule or simply biomolecule",
+            "Polymeric macromolecule",
+            "Inorganic ash component"
+        ],
+        correct: 1,
+        explanation: "NCERT page 5 states that molecules in the acid soluble pool have molecular weights ranging from 18 to around 800 daltons, and those with molecular weights less than 1000 daltons are referred to as micromolecules or simply biomolecules."
+    },
+    {
+        id: 25,
+        type: "numerical",
+        question: "Among the twenty proteinaceous amino acids, how many distinct amino acids are explicitly diagrammed at the top of Figure 9.1 on page 4 of the NCERT text?",
+        options: [
+            "1",
+            "3",
+            "5",
+            "20"
+        ],
+        correct: 1,
+        explanation: "NCERT page 3 and 4 states: 'Three of the twenty are shown in Figure 9.1' (These are Glycine, Alanine, and Serine)."
+    },
+    {
+        id: 26,
+        type: "numerical",
+        question: "Based on Table 9.1, which element shows the maximum absolute weight percentage in both the Earth's crust and the Human body?",
+        options: [
+            "Silicon",
+            "Carbon",
+            "Hydrogen",
+            "Oxygen"
+        ],
+        correct: 3,
+        explanation: "From Table 9.1: Oxygen is 46.6% in Earth's crust and 65.0% in the Human body, making it the highest in both columns."
+    },
+    {
+        id: 27,
+        type: "numerical",
+        question: "Thermal stability is a notable property of enzymes isolated from thermophilic organisms. Up to what temperature range do these specialized enzymes retain their full catalytic power?",
+        options: [
+            "35°C - 40°C",
+            "50°C - 60°C",
+            "80°-90°C",
+            "Above 200°C"
+        ],
+        correct: 2,
+        explanation: "NCERT page 10 states that enzymes isolated from organisms in hot vents/sulphur springs retain catalytic power 'upto 80°-90°C'."
+    },
+
+    // --- GRAPHICAL / STRUCTURAL QUESTIONS (28-40) ---
+    {
+        id: 28,
+        type: "graphical",
+        question: "Look at the generated diagram below representing enzyme activation energy. What do curves X and Y represent respectively?<br><br><svg width='400' height='250' viewBox='0 0 400 250'><path d='M 50 200 Q 150 20 350 220' stroke='red' stroke-width='3' fill='none'/><path d='M 50 200 Q 150 100 350 220' stroke='green' stroke-width='3' fill='none'/><text x='150' y='40' fill='red'>Curve X</text><text x='160' y='120' fill='green'>Curve Y</text><text x='20' y='210'>S</text><text x='360' y='230'>P</text><line x1='40' y1='230' x2='380' y2='230' stroke='black' stroke-width='2'/><line x1='40' y1='30' x2='40' y2='230' stroke='black' stroke-width='2'/></svg>",
+        options: [
+            "X = Activation energy with enzyme, Y = Activation energy without enzyme",
+            "X = Activation energy without enzyme, Y = Activation energy with enzyme",
+            "X = Endothermic progression, Y = Exothermic progression",
+            "X = Transition state of product, Y = Transition state of substrate"
+        ],
+        correct: 1,
+        explanation: "Based on Figure 9.4 (page 12), the higher energy barrier curve (X) represents activation energy without enzyme, and the lower energy barrier curve (Y) represents activation energy with enzyme."
+    },
+    {
+        id: 29,
+        type: "graphical",
+        question: "In the context of the activation energy graph (Figure 9.4), if the final potential energy status of the Product (P) lies at a lower baseline level than the Substrate (S), the chemical reaction is characterized as:",
+        options: [
+            "Endothermic reaction",
+            "Exothermic reaction",
+            "Equilibrium reaction with zero transition energy",
+            "Thermally unstable denaturation pathway"
+        ],
+        correct: 1,
+        explanation: "NCERT page 12 states: 'If P is at a lower level than S, the reaction is an exothermic reaction.'"
+    },
+    {
+        id: 30,
+        type: "graphical",
+        question: "The following plot represents enzyme velocity versus parameter Z. Identify what parameter Z is, and the value achieved at the top dotted horizontal limit.<br><br><svg width='350' height='200' viewBox='0 0 350 200'><path d='M 40 180 Q 120 60 320 60' stroke='blue' stroke-width='3' fill='none'/><line x1='40' y1='60' x2='320' y2='60' stroke='gray' stroke-dasharray='4'/><text x='180' y='195'>Parameter Z</text><text x='260' y='50'>Horizontal Limit</text><line x1='40' y1='20' x2='40' y2='180' stroke='black'/><line x1='40' y1='180' x2='330' y2='180' stroke='black'/></svg>",
+        options: [
+            "Parameter Z = pH; Horizontal Limit = Optimum pH",
+            "Parameter Z = Temperature; Horizontal Limit = Km",
+            "Parameter Z = Substrate Concentration [S]; Horizontal Limit = Vmax",
+            "Parameter Z = Inhibitor Concentration; Horizontal Limit = Vmax/2"
+        ],
+        correct: 2,
+        explanation: "As shown in Figure 9.5(c) on page 13, the graph plots Velocity vs Substrate Concentration [S], where the reaction rate asymptotically reaches a maximum velocity denoted as Vmax."
+    },
+    {
+        id: 31,
+        type: "graphical",
+        question: "Identify the functional profile shape shown below, which reflects the relationship between enzyme activity and both Temperature and pH shifts:<br><br><svg width='300' height='150' viewBox='0 0 300 150'><path d='M 30 130 Q 150 20 270 130' stroke='purple' stroke-width='3' fill='none'/><line x1='20' y1='130' x2='280' y2='130' stroke='black'/></svg>",
+        options: [
+            "Hyperbolic curve reaching a continuous stable plateau",
+            "Bell-shaped symmetrical curve highlighting an optimum value",
+            "Linear proportional increase with infinite velocity scale",
+            "Sigmoidal feedback curve of allosteric multi-subunit proteins"
+        ],
+        correct: 1,
+        explanation: "Figure 9.5 (a and b) on page 13 demonstrates that both pH and Temperature graphs exhibit a distinct bell shape with a clear peak representing the optimum value."
+    },
+    {
+        id: 32,
+        type: "graphical",
+        question: "Examine the three amino acid chemical structures from the textbook. What chemical moiety acts as the distinguishing variable R-group inside the box for **Alanine**?<br><br><svg width='200' height='120' viewBox='0 0 200 120'><rect x='75' y='65' width='50' height='30' fill='none' stroke='orange' stroke-width='2'/><text x='20' y='30'>COOH - CH - NH₂</text><text x='92' y='85'>CH₃</text><line x1='100' y1='40' x2='100' y2='65' stroke='black'/></svg>",
+        options: [
+            "-H (Hydrogen atom)",
+            "-CH3 (Methyl group)",
+            "-CH2OH (Hydroxy-methyl group)",
+            "-COOH (Carboxyl group)"
+        ],
+        correct: 1,
+        explanation: "Figure 9.1 (page 4) shows that for Alanine, the central alpha-carbon is attached to a methyl group (-CH3) as its specific R-variant."
+    },
+    {
+        id: 33,
+        type: "graphical",
+        question: "The chemical structure shown below belongs to an essential constituent of the cell membrane. Identify it according to Figure 9.1:<br><br><svg width='300' height='100' viewBox='0 0 300 100'><rect x='20' y='10' width='260' height='70' rx='10' fill='#f5f6fa' stroke='blue'/><text x='30' y='40'>Glycerol backbone + 2 Fatty Acids</text><text x='30' y='65'>+ Phosphorylated Organic Choline Chain</text></svg>",
+        options: [
+            "Triglyceride",
+            "Cholesterol",
+            "Phospholipid (Lecithin)",
+            "Palmitic acid monomer"
+        ],
+        correct: 2,
+        explanation: "NCERT page 3 and Figure 9.1 on page 4 define and illustrate Lecithin as a prominent phospholipid containing a phosphorylated organic component found in cell membranes."
+    },
+    {
+        id: 34,
+        type: "graphical",
+        question: "The molecular structure displayed below features a complex fused four-ring hydrocarbon framework. Identify this lipid from Figure 9.1:<br><br><svg width='260' height='130' viewBox='0 0 260 130'><polygon points='30,60 60,40 90,60 90,95 60,115 30,95' fill='none' stroke='black' stroke-width='2'/><polygon points='90,60 120,40 150,60 150,95 120,115 90,95' fill='none' stroke='black' stroke-width='2'/><polygon points='150,60 180,40 210,60 210,95 180,115 150,95' fill='none' stroke='black' stroke-width='2'/><polygon points='210,60 235,45 255,75 235,105 210,95' fill='none' stroke='black' stroke-width='2'/></svg>",
+        options: [
+            "Arachidonic acid",
+            "Triglyceride",
+            "Glycerol triacetate",
+            "Cholesterol"
+        ],
+        correct: 3,
+        explanation: "Figure 9.1 (page 4) shows the distinct multi-ring structural configuration representing Cholesterol under the 'Fats and oils (lipids)' group."
+    },
+    {
+        id: 35,
+        type: "graphical",
+        question: "Below is a structural schematic representation of a heterocyclic nitrogenous purine base found in nucleic acids. Which base is this?<br><br><svg width='180' height='120' viewBox='0 0 180 120'><polygon points='20,60 45,25 80,40 80,80 45,95' fill='none' stroke='black' stroke-width='2'/><polygon points='80,40 115,25 140,55 115,85 80,80' fill='none' stroke='black' stroke-width='2'/><text x='40' y='15'>NH₂</text></svg>",
+        options: [
+            "Uracil (Pyrimidine)",
+            "Adenine (Purine)",
+            "Thymine (Hexose)",
+            "Ribose Sugar"
+        ],
+        correct: 1,
+        explanation: "Figure 9.1 on page 4 illustrates Adenine as a double-ringed purine derivative with an attached amino (-NH2) group."
+    },
+    {
+        id: 36,
+        type: "graphical",
+        question: "When a nitrogenous base like Adenine is covalently bonded to a pentose ribose sugar molecule *without* a phosphate group, what class of molecule is formed (e.g. Adenosine in Fig 9.1)?",
+        options: [
+            "Nucleotide",
+            "Nucleoside",
+            "Polynucleotide",
+            "Adenylic acid"
+        ],
+        correct: 1,
+        explanation: "NCERT page 3 states: 'When found attached to a sugar, they are called nucleosides.' Figure 9.1 labels Adenine + Sugar as the nucleoside Adenosine."
+    },
+    {
+        id: 37,
+        type: "graphical",
+        question: "Examine the graphical representation below of a protein structural level. What specific arrangement does this cartoon portray?<br><br><svg width='300' height='100' viewBox='0 0 300 100'><path d='M 20,50 C 40,20 50,80 70,50 C 90,20 100,80 120,50 C 140,20 150,80 170,50 C 190,20 200,80 220,50' stroke='brown' stroke-width='4' fill='none'/><text x='230' y='55'>Right-handed Helix</text></svg>",
+        options: [
+            "Primary structural chain detailing peptide coordinates",
+            "Secondary structure showing a right-handed alpha-helix",
+            "Tertiary structure displaying a hollow woolen ball folding pattern",
+            "Quaternary assembly of identical beta subunits"
+        ],
+        correct: 1,
+        explanation: "NCERT page 9 and Figure 9.3(b) describe the helical coil pattern as part of the protein's secondary structure, noting that only right-handed helices are observed in proteins."
+    },
+    {
+        id: 38,
+        type: "graphical",
+        question: "In Figure 9.3, the protein level described as folding the long polypeptide chain upon itself like a 'hollow woolen ball' is shown in panel (c). This represents which structure?",
+        options: [
+            "Primary Structure",
+            "Secondary Structure",
+            "Tertiary Structure providing a 3D view",
+            "Quaternary architecture of haemoglobin"
+        ],
+        correct: 2,
+        explanation: "NCERT page 9 states: 'the long protein chain is also folded upon itself like a hollow woolen ball, giving rise to the tertiary structure (Fig. 9.3 c). This gives us a 3-dimensional view'."
+    },
+    {
+        id: 39,
+        type: "graphical",
+        question: "The structural layout below displays a specific nucleotide containing Adenine, Ribose, and a single esterified Phosphate group. Identify this specific molecule according to Figure 9.1:<br><br><svg width='280' height='100' viewBox='0 0 280 100'><rect x='10' y='10' width='260' height='75' rx='8' fill='#fff5f5' stroke='red'/><text x='20' y='35'>Phosphate — Ribose Sugar — Adenine</text><text x='90' y='65' font-weight='bold'>[Nucleotide Structure]</text></svg>",
+        options: [
+            "Adenosine nucleoside",
+            "Uridylic acid monomer",
+            "Adenylic acid nucleotide",
+            "Deoxyribose nucleic acid"
+        ],
+        correct: 2,
+        explanation: "Figure 9.1 on page 4 clearly explicitly marks the structure consisting of Phosphate + Sugar + Adenine as 'Adenylic acid' under the Nucleotide column."
+    },
+    {
+        id: 40,
+        type: "graphical",
+        question: "Identify the type of structural transformation curve shown below where competitive inhibition is evaluated. If a competitive inhibitor like malonate blocks succinic dehydrogenase, what happens to the apparent Km value on the X-axis?",
+        options: [
+            "The apparent Km value decreases significantly",
+            "The apparent Km value increases, requiring higher [S] to reach Vmax/2",
+            "The Km value remains completely unaffected at zero",
+            "Vmax is doubled instantly by the competitive inhibitor"
+        ],
+        correct: 1,
+        explanation: "In competitive inhibition (implied by Figure 9.5 and text on page 14), because the inhibitor competes with the substrate for the active site, it requires a higher concentration of substrate to reach half-maximum velocity, thereby increasing the apparent Km."
+    }
+];
+
+// Keep track of scores and state
+let totalScore = 0;
+let attemptedCount = 0;
+let correctCount = 0;
+let incorrectCount = 0;
+const answeredQuestions = new Set();
+
+function renderQuiz() {
+    const container = document.getElementById('questions-container');
+    
+    quizData.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${q.id}`;
+        
+        let questionHtml = `
+            <div class="q-text">Q${idx + 1}. ${q.question}</div>
+            <div class="options-container" id="options-${q.id}">
+        `;
+        
+        q.options.forEach((opt, optIdx) => {
+            questionHtml += `
+                <button type="button" class="option-btn" onclick="checkAnswer(${q.id}, ${optIdx}, this)">
+                    ${String.fromCharCode(65 + optIdx)}. ${opt}
+                </button>
+            `;
+        });
+        
+        questionHtml += `
+            </div>
+            <div class="feedback" id="feedback-${q.id}"></div>
+        `;
+        
+        card.innerHTML = questionHtml;
+        container.appendChild(card);
+    });
+}
+
+window.checkAnswer = function(questionId, selectedIdx, btnElement) {
+    // If already answered, do nothing
+    if (answeredQuestions.has(questionId)) return;
+    
+    const q = quizData.find(item => item.id === questionId);
+    const optionsContainer = document.getElementById(`options-${questionId}`);
+    const feedbackDiv = document.getElementById(`feedback-${questionId}`);
+    const buttons = optionsContainer.getElementsByClassName('option-btn');
+    
+    // Mark as answered
+    answeredQuestions.add(questionId);
+    attemptedCount++;
+    document.getElementById('attempted').innerText = attemptedCount;
+    
+    // Disable all options for this question
+    for (let btn of buttons) {
+        btn.disabled = true;
+    }
+    
+    // Evaluate answer
+    if (selectedIdx === q.correct) {
+        btnElement.classList.add('correct');
+        totalScore += 4;
+        correctCount++;
+        document.getElementById('correct-count').innerText = correctCount;
+        
+        feedbackDiv.className = "feedback correct-bg";
+        feedbackDiv.innerHTML = `<strong>CORRECT (+4 Marks):</strong> ${q.explanation}`;
+    } else {
+        btnElement.classList.add('incorrect');
+        // Also highlight the correct answer
+        buttons[q.correct].classList.add('correct');
+        totalScore -= 1;
+        incorrectCount++;
+        document.getElementById('incorrect-count').innerText = incorrectCount;
+        
+        feedbackDiv.className = "feedback incorrect-bg";
+        feedbackDiv.innerHTML = `<strong>INCORRECT (-1 Mark):</strong> Correct Option is ${String.fromCharCode(65 + q.correct)}. <br>${q.explanation}`;
+    }
+    
+    feedbackDiv.style.display = "block";
+    document.getElementById('total-score').innerText = totalScore;
+};
+
+// Initialize the quiz on page load
+window.addEventListener('DOMContentLoaded', () => {
+    renderQuiz();
+});
+</script>
+
+</body>
+</html>

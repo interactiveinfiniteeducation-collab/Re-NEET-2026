@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz - Cell Cycle and Cell Division</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 10px 0 0 0;
+            font-weight: 400;
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        header h3 {
+            margin: 5px 0 0 0;
+            font-weight: 300;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .scoreboard-sticky {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .score-box {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .score-box span {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+        }
+
+        .section-title {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f0f4f8;
+            border-color: var(--accent-color);
+        }
+
+        .option-item.selected {
+            border-color: var(--accent-color);
+            background-color: #e3f2fd;
+        }
+
+        .option-prefix {
+            font-weight: bold;
+            margin-right: 10px;
+            background: #eee;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .action-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .action-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback-box.correct {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid var(--success-color);
+        }
+
+        .feedback-box.incorrect {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid var(--danger-color);
+        }
+
+        .option-item.correct-ans {
+            background-color: #d4edda !important;
+            border-color: var(--success-color) !important;
+        }
+
+        .option-item.wrong-ans {
+            background-color: #f8d7da !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 5px;
+            padding: 30px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            header h2 { font-size: 1.2rem; }
+            .scoreboard-sticky { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>INTERACTIVE EDUCATION By DR. SHOBHIT SAXENA</h1>
+        <h2>CHAPTER 10: CELL CYCLE AND CELL DIVISION</h2>
+        <h3>Target: NEET Exam Perfection (NCERT Line-by-Line Review)</h3>
+    </header>
+
+    <div class="scoreboard-sticky">
+        <div class="score-box">Current Score: <span id="total-score">0</span></div>
+        <div class="score-box">Attempted: <span id="attempted-count">0</span> / 45</div>
+        <div class="score-box">Accuracy: <span id="accuracy-percent">0%</span></div>
+    </div>
+
+    <form id="quiz-form" onsubmit="return false;">
+        
+        <div class="section-title">SECTION 10.1: CELL CYCLE & PHASES</div>
+
+        <div class="question-card" id="q1">
+            <div class="question-text">1. According to the text, which of the following is a characteristic of all living organisms and cells?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q1', this, 'A')"><span class="option-prefix">A</span> Continuous DNA synthesis</li>
+                <li class="option-item" onclick="selectOption('q1', this, 'B')"><span class="option-prefix">B</span> Growth and reproduction</li>
+                <li class="option-item" onclick="selectOption('q1', this, 'C')"><span class="option-prefix">C</span> Karyokinesis without cytokinesis</li>
+                <li class="option-item" onclick="selectOption('q1', this, 'D')"><span class="option-prefix">D</span> Diploid cell division only</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q1', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q2">
+            <div class="question-text">2. Cell growth in terms of cytoplasmic increase is described in the text as a:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q2', this, 'A')"><span class="option-prefix">A</span> Discontinuous process occurring only in M phase</li>
+                <li class="option-item" onclick="selectOption('q2', this, 'B')"><span class="option-prefix">B</span> Process restricted only to G0 phase</li>
+                <li class="option-item" onclick="selectOption('q2', this, 'C')"><span class="option-prefix">C</span> Continuous process</li>
+                <li class="option-item" onclick="selectOption('q2', this, 'D')"><span class="option-prefix">D</span> Specific stage event synchronized only with replication</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q2', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q3">
+            <div class="question-text">3. DNA synthesis occurs during which specific stage of the cell cycle?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q3', this, 'A')"><span class="option-prefix">A</span> G1 phase</li>
+                <li class="option-item" onclick="selectOption('q3', this, 'B')"><span class="option-prefix">B</span> G2 phase</li>
+                <li class="option-item" onclick="selectOption('q3', this, 'C')"><span class="option-prefix">C</span> M phase</li>
+                <li class="option-item" onclick="selectOption('q3', this, 'D')"><span class="option-prefix">D</span> S phase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q3', 'D')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q4">
+            <div class="question-text">4. What is the approximate duration of the cell cycle for a human cell in culture?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q4', this, 'A')"><span class="option-prefix">A</span> 90 minutes</li>
+                <li class="option-item" onclick="selectOption('q4', this, 'B')"><span class="option-prefix">B</span> 24 hours</li>
+                <li class="option-item" onclick="selectOption('q4', this, 'C')"><span class="option-prefix">C</span> 1 hour</li>
+                <li class="option-item" onclick="selectOption('q4', this, 'D')"><span class="option-prefix">D</span> 12 hours</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q4', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q5">
+            <div class="question-text">5. Yeast cells can progress through the cell cycle in about:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q5', this, 'A')"><span class="option-prefix">A</span> 24 hours</li>
+                <li class="option-item" onclick="selectOption('q5', this, 'B')"><span class="option-prefix">B</span> 60 minutes</li>
+                <li class="option-item" onclick="selectOption('q5', this, 'C')"><span class="option-prefix">C</span> 90 minutes</li>
+                <li class="option-item" onclick="selectOption('q5', this, 'D')"><span class="option-prefix">D</span> 90 hours</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q5', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q6">
+            <div class="question-text">6. The two basic phases of the cell cycle are:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q6', this, 'A')"><span class="option-prefix">A</span> Karyokinesis and Cytokinesis</li>
+                <li class="option-item" onclick="selectOption('q6', this, 'B')"><span class="option-prefix">B</span> Interphase and M Phase</li>
+                <li class="option-item" onclick="selectOption('q6', this, 'C')"><span class="option-prefix">C</span> Prophase and Anaphase</li>
+                <li class="option-item" onclick="selectOption('q6', this, 'D')"><span class="option-prefix">D</span> G1 phase and G2 phase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q6', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q7">
+            <div class="question-text">7. In a typical 24-hour human cell cycle, cell division proper (M phase) lasts for approximately:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q7', this, 'A')"><span class="option-prefix">A</span> 23 hours</li>
+                <li class="option-item" onclick="selectOption('q7', this, 'B')"><span class="option-prefix">B</span> 95% of the duration</li>
+                <li class="option-item" onclick="selectOption('q7', this, 'C')"><span class="option-prefix">C</span> About an hour</li>
+                <li class="option-item" onclick="selectOption('q7', this, 'D')"><span class="option-prefix">D</span> 90 minutes</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q7', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q8">
+            <div class="question-text">8. Interphase accounts for more than _______ of the total duration of the cell cycle.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q8', this, 'A')"><span class="option-prefix">A</span> 50%</li>
+                <li class="option-item" onclick="selectOption('q8', this, 'B')"><span class="option-prefix">B</span> 75%</li>
+                <li class="option-item" onclick="selectOption('q8', this, 'C')"><span class="option-prefix">C</span> 90%</li>
+                <li class="option-item" onclick="selectOption('q8', this, 'D')"><span class="option-prefix">D</span> 95%</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q8', 'D')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q9">
+            <div class="question-text">9. The M phase usually starts with ________ and ends with ________.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q9', this, 'A')"><span class="option-prefix">A</span> Cytokinesis; Karyokinesis</li>
+                <li class="option-item" onclick="selectOption('q9', this, 'B')"><span class="option-prefix">B</span> Karyokinesis; Cytokinesis</li>
+                <li class="option-item" onclick="selectOption('q9', this, 'C')"><span class="option-prefix">C</span> S phase; G2 phase</li>
+                <li class="option-item" onclick="selectOption('q9', this, 'D')"><span class="option-prefix">D</span> Prophase; Telophase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q9', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q10">
+            <div class="question-text">10. Interphase is alternatively called the:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q10', this, 'A')"><span class="option-prefix">A</span> Dividing phase</li>
+                <li class="option-item" onclick="selectOption('q10', this, 'B')"><span class="option-prefix">B</span> Resting phase</li>
+                <li class="option-item" onclick="selectOption('q10', this, 'C')"><span class="option-prefix">C</span> Equational phase</li>
+                <li class="option-item" onclick="selectOption('q10', this, 'D')"><span class="option-prefix">D</span> Inactive syncytium</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q10', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q11">
+            <div class="question-text">11. Which phase corresponds to the interval between mitosis and initiation of DNA replication?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q11', this, 'A')"><span class="option-prefix">A</span> S phase</li>
+                <li class="option-item" onclick="selectOption('q11', this, 'B')"><span class="option-prefix">B</span> G2 phase</li>
+                <li class="option-item" onclick="selectOption('q11', this, 'C')"><span class="option-prefix">C</span> G1 phase</li>
+                <li class="option-item" onclick="selectOption('q11', this, 'D')"><span class="option-prefix">D</span> G0 phase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q11', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q12">
+            <div class="question-text">12. During the G1 phase, the cell is:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q12', this, 'A')"><span class="option-prefix">A</span> Metabolically inactive and replicates its DNA</li>
+                <li class="option-item" onclick="selectOption('q12', this, 'B')"><span class="option-prefix">B</span> Metabolically active, continuously grows but does not replicate DNA</li>
+                <li class="option-item" onclick="selectOption('q12', this, 'C')"><span class="option-prefix">C</span> Replicating centrioles in the cytoplasm</li>
+                <li class="option-item" onclick="selectOption('q12', this, 'D')"><span class="option-prefix">D</span> Inactive completely</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q12', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q13">
+            <div class="question-text">13. If the initial amount of DNA in a cell is denoted as 2C, what is the amount of DNA after the S phase?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q13', this, 'A')"><span class="option-prefix">A</span> 2C</li>
+                <li class="option-item" onclick="selectOption('q13', this, 'B')"><span class="option-prefix">B</span> 4C</li>
+                <li class="option-item" onclick="selectOption('q13', this, 'C')"><span class="option-prefix">C</span> 1C</li>
+                <li class="option-item" onclick="selectOption('q13', this, 'D')"><span class="option-prefix">D</span> 8C</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q13', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q14">
+            <div class="question-text">14. If a cell has a diploid number of chromosomes (2n) at G1, what will be the chromosome number after the S phase?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q14', this, 'A')"><span class="option-prefix">A</span> 4n</li>
+                <li class="option-item" onclick="selectOption('q14', this, 'B')"><span class="option-prefix">B</span> 2n</li>
+                <li class="option-item" onclick="selectOption('q14', this, 'C')"><span class="option-prefix">C</span> n</li>
+                <li class="option-item" onclick="selectOption('q14', this, 'D')"><span class="option-prefix">D</span> 3n</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q14', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q15">
+            <div class="question-text">15. In animal cells, during the S phase, replication of DNA begins in the nucleus while the ________ duplicates in the cytoplasm.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q15', this, 'A')"><span class="option-prefix">A</span> Mitochondria</li>
+                <li class="option-item" onclick="selectOption('q15', this, 'B')"><span class="option-prefix">B</span> Centriole</li>
+                <li class="option-item" onclick="selectOption('q15', this, 'C')"><span class="option-prefix">C</span> Plastid</li>
+                <li class="option-item" onclick="selectOption('q15', this, 'D')"><span class="option-prefix">D</span> Spindle fibre</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q15', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q16">
+            <div class="question-text">16. During the G2 phase, what major biological macromolecule is synthesized in preparation for mitosis?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q16', this, 'A')"><span class="option-prefix">A</span> DNA</li>
+                <li class="option-item" onclick="selectOption('q16', this, 'B')"><span class="option-prefix">B</span> Lipids</li>
+                <li class="option-item" onclick="selectOption('q16', this, 'C')"><span class="option-prefix">C</span> Proteins</li>
+                <li class="option-item" onclick="selectOption('q16', this, 'D')"><span class="option-prefix">D</span> Polysaccharides</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q16', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q17">
+            <div class="question-text">17. Cells that do not divide further exit G1 phase to enter an inactive stage called:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q17', this, 'A')"><span class="option-prefix">A</span> Synthesis Phase</li>
+                <li class="option-item" onclick="selectOption('q17', this, 'B')"><span class="option-prefix">B</span> Mitotic apparatus</li>
+                <li class="option-item" onclick="selectOption('q17', this, 'C')"><span class="option-prefix">C</span> Quiescent stage (G0)</li>
+                <li class="option-item" onclick="selectOption('q17', this, 'D')"><span class="option-prefix">D</span> Syncytium</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q17', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q18">
+            <div class="question-text">18. Cells in the quiescent stage (G0) are:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q18', this, 'A')"><span class="option-prefix">A</span> Metabolically inactive and non-proliferating</li>
+                <li class="option-item" onclick="selectOption('q18', this, 'B')"><span class="option-prefix">B</span> Metabolically active and proliferating vigorously</li>
+                <li class="option-item" onclick="selectOption('q18', this, 'C')"><span class="option-prefix">C</span> Metabolically active but no longer proliferate unless required</li>
+                <li class="option-item" onclick="selectOption('q18', this, 'D')"><span class="option-prefix">D</span> Dead cells undergoing cell replacement</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q18', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q19">
+            <div class="question-text">19. In adult animals, which type of cell is given as an explicit example that does not appear to exhibit division?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q19', this, 'A')"><span class="option-prefix">A</span> Gut lining cells</li>
+                <li class="option-item" onclick="selectOption('q19', this, 'B')"><span class="option-prefix">B</span> Epidermis cells</li>
+                <li class="option-item" onclick="selectOption('q19', this, 'C')"><span class="option-prefix">C</span> Heart cells</li>
+                <li class="option-item" onclick="selectOption('q19', this, 'D')"><span class="option-prefix">D</span> Blood cells</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q19', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q20">
+            <div class="question-text">20. In animals, mitotic cell division is restricted to ________, with exceptions like male honey bees.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q20', this, 'A')"><span class="option-prefix">A</span> Haploid cells only</li>
+                <li class="option-item" onclick="selectOption('q20', this, 'B')"><span class="option-prefix">B</span> Diploid somatic cells</li>
+                <li class="option-item" onclick="selectOption('q20', this, 'C')"><span class="option-prefix">C</span> Gametes</li>
+                <li class="option-item" onclick="selectOption('q20', this, 'D')"><span class="option-prefix">D</span> Syncytial liquid endosperm</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q20', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="section-title">SECTION 10.2: M PHASE & STAGES OF MITOSIS</div>
+
+        <div class="question-card" id="q21">
+            <div class="question-text">21. Why is mitosis called equational division?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q21', this, 'A')"><span class="option-prefix">A</span> It distributes cytoplasm equally</li>
+                <li class="option-item" onclick="selectOption('q21', this, 'B')"><span class="option-prefix">B</span> The number of chromosomes in parent and progeny cells remains the same</li>
+                <li class="option-item" onclick="selectOption('q21', this, 'C')"><span class="option-prefix">C</span> It reduces chromosome numbers by half</li>
+                <li class="option-item" onclick="selectOption('q21', this, 'D')"><span class="option-prefix">D</span> It requires an equal number of male and female components</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q21', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q22">
+            <div class="question-text">22. Prophase is marked by the initiation of ________ of chromosomal material.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q22', this, 'A')"><span class="option-prefix">A</span> Decondensation</li>
+                <li class="option-item" onclick="selectOption('q22', this, 'B')"><span class="option-prefix">B</span> Condensation</li>
+                <li class="option-item" onclick="selectOption('q22', this, 'C')"><span class="option-prefix">C</span> Replication</li>
+                <li class="option-item" onclick="selectOption('q22', this, 'D')"><span class="option-prefix">D</span> Terminalisation</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q22', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q23">
+            <div class="question-text">23. Each centrosome radiates out microtubules called ________, which together with spindle fibres form the mitotic apparatus.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q23', this, 'A')"><span class="option-prefix">A</span> Kinetochores</li>
+                <li class="option-item" onclick="selectOption('q23', this, 'B')"><span class="option-prefix">B</span> Asters</li>
+                <li class="option-item" onclick="selectOption('q23', this, 'C')"><span class="option-prefix">C</span> Centromeres</li>
+                <li class="option-item" onclick="selectOption('q23', this, 'D')"><span class="option-prefix">D</span> Bivalents</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q23', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q24">
+            <div class="question-text">24. Cells at the end of prophase, when viewed under the microscope, do NOT show which of the following?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q24', this, 'A')"><span class="option-prefix">A</span> Chromosomes</li>
+                <li class="option-item" onclick="selectOption('q24', this, 'B')"><span class="option-prefix">B</span> Golgi complexes, ER, nucleolus and nuclear envelope</li>
+                <li class="option-item" onclick="selectOption('q24', this, 'C')"><span class="option-prefix">C</span> Asters</li>
+                <li class="option-item" onclick="selectOption('q24', this, 'D')"><span class="option-prefix">D</span> Centrosomes</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q24', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q25">
+            <div class="question-text">25. What diagnostic morphological event marks the absolute initiation/start of Metaphase?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q25', this, 'A')"><span class="option-prefix">A</span> Alignment of chromosomes at the equator</li>
+                <li class="option-item" onclick="selectOption('q25', this, 'B')"><span class="option-prefix">B</span> Complete disintegration of the nuclear envelope</li>
+                <li class="option-item" onclick="selectOption('q25', this, 'C')"><span class="option-prefix">C</span> Splitting of centromeres</li>
+                <li class="option-item" onclick="selectOption('q25', this, 'D')"><span class="option-prefix">D</span> Condensation of chromatids</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q25', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q26">
+            <div class="question-text">26. Which stage of mitosis is best suited to easily study the morphology of chromosomes?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q26', this, 'A')"><span class="option-prefix">A</span> Prophase</li>
+                <li class="option-item" onclick="selectOption('q26', this, 'B')"><span class="option-prefix">B</span> Metaphase</li>
+                <li class="option-item" onclick="selectOption('q26', this, 'C')"><span class="option-prefix">C</span> Anaphase</li>
+                <li class="option-item" onclick="selectOption('q26', this, 'D')"><span class="option-prefix">D</span> Telophase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q26', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q27">
+            <div class="question-text">27. Small disc-shaped structures present at the surface of the centromeres are termed:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q27', this, 'A')"><span class="option-prefix">A</span> Asters</li>
+                <li class="option-item" onclick="selectOption('q27', this, 'B')"><span class="option-prefix">B</span> Kinetochores</li>
+                <li class="option-item" onclick="selectOption('q27', this, 'C')"><span class="option-prefix">C</span> Chiasmata</li>
+                <li class="option-item" onclick="selectOption('q27', this, 'D')"><span class="option-prefix">D</span> Chromatin</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q27', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q28">
+            <div class="question-text">28. The plane of alignment of chromosomes at the center of the dividing cell during metaphase is called:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q28', this, 'A')"><span class="option-prefix">A</span> Synaptonemal complex</li>
+                <li class="option-item" onclick="selectOption('q28', this, 'B')"><span class="option-prefix">B</span> Equatorial / Metaphase plate</li>
+                <li class="option-item" onclick="selectOption('q28', this, 'C')"><span class="option-prefix">C</span> Mitotic apparatus</li>
+                <li class="option-item" onclick="selectOption('q28', this, 'D')"><span class="option-prefix">D</span> Recombination nodule</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q28', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q29">
+            <div class="question-text">29. At the onset of anaphase, what structural division happens simultaneously to allow chromatid migration?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q29', this, 'A')"><span class="option-prefix">A</span> Disintegration of nuclear envelope</li>
+                <li class="option-item" onclick="selectOption('q29', this, 'B')"><span class="option-prefix">B</span> Splitting of the centromeres</li>
+                <li class="option-item" onclick="selectOption('q29', this, 'C')"><span class="option-prefix">C</span> Furrowing of plasma membrane</li>
+                <li class="option-item" onclick="selectOption('q29', this, 'D')"><span class="option-prefix">D</span> Pairing of homologous chromosomes</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q29', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q30">
+            <div class="question-text">30. During anaphase movement, which part of the chromosome remains directed towards the pole at the leading edge?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q30', this, 'A')"><span class="option-prefix">A</span> Short arms of chromosome</li>
+                <li class="option-item" onclick="selectOption('q30', this, 'B')"><span class="option-prefix">B</span> Long arms trailing behind</li>
+                <li class="option-item" onclick="selectOption('q30', this, 'C')"><span class="option-prefix">C</span> Centromere</li>
+                <li class="option-item" onclick="selectOption('q30', this, 'D')"><span class="option-prefix">D</span> Kinetochore fibers entirely</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q30', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q31">
+            <div class="question-text">31. What is the final stage of mitotic nuclear division (karyokinesis) where chromosomes decondense?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q31', this, 'A')"><span class="option-prefix">A</span> Prophase</li>
+                <li class="option-item" onclick="selectOption('q31', this, 'B')"><span class="option-prefix">B</span> Metaphase</li>
+                <li class="option-item" onclick="selectOption('q31', this, 'C')"><span class="option-prefix">C</span> Anaphase</li>
+                <li class="option-item" onclick="selectOption('q31', this, 'D')"><span class="option-prefix">D</span> Telophase</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q31', 'D')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q32">
+            <div class="question-text">32. In animal cells, cytokinesis is achieved by:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q32', this, 'A')"><span class="option-prefix">A</span> Formation of a cell plate from the center outwards</li>
+                <li class="option-item" onclick="selectOption('q32', this, 'B')"><span class="option-prefix">B</span> Appearance of a furrow in the plasma membrane deepening inwards</li>
+                <li class="option-item" onclick="selectOption('q32', this, 'C')"><span class="option-prefix">C</span> Deposition of middle lamella instantly</li>
+                <li class="option-item" onclick="selectOption('q32', this, 'D')"><span class="option-prefix">D</span> Continuous growth of lateral walls only</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q32', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q33">
+            <div class="question-text">33. In plant cells, cytokinesis begins with a precursor called ________ which represents the middle lamella.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q33', this, 'A')"><span class="option-prefix">A</span> Cleavage furrow</li>
+                <li class="option-item" onclick="selectOption('q33', this, 'B')"><span class="option-prefix">B</span> Cell-plate</li>
+                <li class="option-item" onclick="selectOption('q33', this, 'C')"><span class="option-prefix">C</span> Synaptonemal complex</li>
+                <li class="option-item" onclick="selectOption('q33', this, 'D')"><span class="option-prefix">D</span> Spindle equator</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q33', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q34">
+            <div class="question-text">34. A multinucleate condition arising due to failure of cytokinesis after karyokinesis is called:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q34', this, 'A')"><span class="option-prefix">A</span> Bivalent</li>
+                <li class="option-item" onclick="selectOption('q34', this, 'B')"><span class="option-prefix">B</span> Syncytium (e.g., liquid endosperm in coconut)</li>
+                <li class="option-item" onclick="selectOption('q34', this, 'C')"><span class="option-prefix">C</span> Tetrad</li>
+                <li class="option-item" onclick="selectOption('q34', this, 'D')"><span class="option-prefix">D</span> Quiescent state</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q34', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="section-title">SECTION 10.3: SIGNIFICANCE OF MITOSIS</div>
+
+        <div class="question-card" id="q35">
+            <div class="question-text">35. Cell division by mitosis is essential to restore which crucial ratio disturbed by cell growth?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q35', this, 'A')"><span class="option-prefix">A</span> DNA to RNA ratio</li>
+                <li class="option-item" onclick="selectOption('q35', this, 'B')"><span class="option-prefix">B</span> Chromosome to Centriole ratio</li>
+                <li class="option-item" onclick="selectOption('q35', this, 'C')"><span class="option-prefix">C</span> Nucleo-cytoplasmic ratio</li>
+                <li class="option-item" onclick="selectOption('q35', this, 'D')"><span class="option-prefix">D</span> Diploid to haploid ratio</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q35', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q36">
+            <div class="question-text">36. Which tissues in plants ensure continuous growth throughout their entire life via mitotic divisions?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q36', this, 'A')"><span class="option-prefix">A</span> Liquid endosperm</li>
+                <li class="option-item" onclick="selectOption('q36', this, 'B')"><span class="option-prefix">B</span> Meristematic tissues - apical and lateral cambium</li>
+                <li class="option-item" onclick="selectOption('q36', this, 'C')"><span class="option-prefix">C</span> Non-sister chromatid clusters</li>
+                <li class="option-item" onclick="selectOption('q36', this, 'D')"><span class="option-prefix">D</span> Quiescent tissues</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q36', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="section-title">SECTION 10.4: MEIOSIS & STAGES</div>
+
+        <div class="question-card" id="q37">
+            <div class="question-text">37. Meiosis reduces the chromosome number by:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q37', this, 'A')"><span class="option-prefix">A</span> Keeping it exactly identical</li>
+                <li class="option-item" onclick="selectOption('q37', this, 'B')"><span class="option-prefix">B</span> Doubling it</li>
+                <li class="option-item" onclick="selectOption('q37', this, 'C')"><span class="option-prefix">C</span> Reducing it by half</li>
+                <li class="option-item" onclick="selectOption('q37', this, 'D')"><span class="option-prefix">D</span> Multiplying it to 4C</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q37', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q38">
+            <div class="question-text">38. How many sequential cycles of nuclear/cell division and DNA replication occur in meiosis?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q38', this, 'A')"><span class="option-prefix">A</span> Two cycles of division, two cycles of replication</li>
+                <li class="option-item" onclick="selectOption('q38', this, 'B')"><span class="option-prefix">B</span> Two sequential cycles of division, but only a single cycle of DNA replication</li>
+                <li class="option-item" onclick="selectOption('q38', this, 'C')"><span class="option-prefix">C</span> One cycle of division, two cycles of replication</li>
+                <li class="option-item" onclick="selectOption('q38', this, 'D')"><span class="option-prefix">D</span> Progressive divisions without any replication</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q38', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q39">
+            <div class="question-text">39. Arrange the 5 sequential phases of Prophase I in the correct chronological order:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q39', this, 'A')"><span class="option-prefix">A</span> Zygotene → Leptotene → Pachytene → Diakinesis → Diplotene</li>
+                <li class="option-item" onclick="selectOption('q39', this, 'B')"><span class="option-prefix">B</span> Leptotene → Zygotene → Pachytene → Diplotene → Diakinesis</li>
+                <li class="option-item" onclick="selectOption('q39', this, 'C')"><span class="option-prefix">C</span> Pachytene → Leptotene → Zygotene → Diakinesis → Diplotene</li>
+                <li class="option-item" onclick="selectOption('q39', this, 'D')"><span class="option-prefix">D</span> Leptotene → Pachytene → Zygotene → Diplotene → Diakinesis</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q39', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q40">
+            <div class="question-text">40. Synapsis (pairing of homologous chromosomes) occurs during which sub-stage?</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q40', this, 'A')"><span class="option-prefix">A</span> Leptotene</li>
+                <li class="option-item" onclick="selectOption('q40', this, 'B')"><span class="option-prefix">B</span> Zygotene</li>
+                <li class="option-item" onclick="selectOption('q40', this, 'C')"><span class="option-prefix">C</span> Pachytene</li>
+                <li class="option-item" onclick="selectOption('q40', this, 'D')"><span class="option-prefix">D</span> Diplotene</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q40', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q41">
+            <div class="question-text">41. Recombination nodules and the process of crossing over are characteristic landmarks of:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q41', this, 'A')"><span class="option-prefix">A</span> Zygotene</li>
+                <li class="option-item" onclick="selectOption('q41', this, 'B')"><span class="option-prefix">B</span> Pachytene</li>
+                <li class="option-item" onclick="selectOption('q41', this, 'C')"><span class="option-prefix">C</span> Diplotene</li>
+                <li class="option-item" onclick="selectOption('q41', this, 'D')"><span class="option-prefix">D</span> Diakinesis</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q41', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q42">
+            <div class="question-text">42. The X-shaped structures that become visible during the dissolution of the synaptonemal complex in diplotene are:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q42', this, 'A')"><span class="option-prefix">A</span> Centromeres</li>
+                <li class="option-item" onclick="selectOption('q42', this, 'B')"><span class="option-prefix">B</span> Kinetochores</li>
+                <li class="option-item" onclick="selectOption('q42', this, 'C')"><span class="option-prefix">C</span> Chiasmata</li>
+                <li class="option-item" onclick="selectOption('q42', this, 'D')"><span class="option-prefix">D</span> Asters</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q42', 'C')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q43">
+            <div class="question-text">43. During Anaphase I of meiosis:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q43', this, 'A')"><span class="option-prefix">A</span> Homologous chromosomes separate, while sister chromatids remain associated at centromeres</li>
+                <li class="option-item" onclick="selectOption('q43', this, 'B')"><span class="option-prefix">B</span> Centromeres split instantly and sister chromatids fly apart</li>
+                <li class="option-item" onclick="selectOption('q43', this, 'C')"><span class="option-prefix">C</span> Chromosomes completely decondense into interkinesis</li>
+                <li class="option-item" onclick="selectOption('q43', this, 'D')"><span class="option-prefix">D</span> Nuclear envelope reforms immediately</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q43', 'A')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="section-title">SECTION 10.5: SIGNIFICANCE OF MEIOSIS</div>
+
+        <div class="question-card" id="q44">
+            <div class="question-text">44. Meiosis is critical because it:</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q44', this, 'A')"><span class="option-prefix">A</span> Keeps the chromosome number double across generations</li>
+                <li class="option-item" onclick="selectOption('q44', this, 'B')"><span class="option-prefix">B</span> Achieves conservation of specific chromosome number across generations by halving gametes</li>
+                <li class="option-item" onclick="selectOption('q44', this, 'C')"><span class="option-prefix">C</span> Decreases any likelihood of genetic variability</li>
+                <li class="option-item" onclick="selectOption('q44', this, 'D')"><span class="option-prefix">D</span> Prevents evolutionary variations completely</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q44', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+        <div class="question-card" id="q45">
+            <div class="question-text">45. The stage between the two meiotic divisions is called ________ and has no replication of DNA.</div>
+            <ul class="options-list">
+                <li class="option-item" onclick="selectOption('q45', this, 'A')"><span class="option-prefix">A</span> Cytokinesis proper</li>
+                <li class="option-item" onclick="selectOption('q45', this, 'B')"><span class="option-prefix">B</span> Interkinesis</li>
+                <li class="option-item" onclick="selectOption('q45', this, 'C')"><span class="option-prefix">C</span> Resting phase G0</li>
+                <li class="option-item" onclick="selectOption('q45', this, 'D')"><span class="option-prefix">D</span> Syncytial gap</li>
+            </ul>
+            <button class="action-btn" onclick="submitAnswer('q45', 'B')">Submit Answer</button>
+            <div class="feedback-box"></div>
+        </div>
+
+    </form>
+
+    <footer>
+        <p>&copy; 2026 Interactive Education Hub by Dr. Shobhit Saxena. All Rights Reserved. Prepared in accordance with NCERT guidelines for NEET preparation.</p>
+    </footer>
+</div>
+
+<script>
+    // State storage variables
+    let userSelections = {};
+    let submittedQuestions = new Set();
+    let totalScore = 0;
+    let correctCount = 0;
+
+    function selectOption(qId, element, optionLetter) {
+        // If question already submitted, freeze options
+        if (submittedQuestions.has(qId)) return;
+
+        // Clear previous selection within the card
+        const card = document.getElementById(qId);
+        const options = card.querySelectorAll('.option-item');
+        options.forEach(opt => opt.classList.remove('selected'));
+
+        // Highlight selected
+        element.classList.add('selected');
+        userSelections[qId] = optionLetter;
+    }
+
+    function submitAnswer(qId, correctOption) {
+        // Validation check
+        if (submittedQuestions.has(qId)) return;
+        
+        if (!userSelections[qId]) {
+            alert("Please select an option before submitting!");
+            return;
+        }
+
+        submittedQuestions.add(qId);
+        const selectedOption = userSelections[qId];
+        const card = document.getElementById(qId);
+        const options = card.querySelectorAll('.option-item');
+        const feedbackBox = card.querySelector('.feedback-box');
+        const submitBtn = card.querySelector('.action-btn');
+
+        // Disable submit button
+        submitBtn.disabled = true;
+
+        // Score logic evaluation (+4, -1)
+        let isCorrect = (selectedOption === correctOption);
+        if (isCorrect) {
+            totalScore += 4;
+            correctCount++;
+            feedbackBox.className = "feedback-box correct";
+            feedbackBox.innerHTML = `Correct! (+4 Marks)<br><strong>Explanation:</strong> Perfectly matches line-by-line textbook facts of NCERT Chapter 10.`;
+        } else {
+            totalScore -= 1;
+            feedbackBox.className = "feedback-box incorrect";
+            feedbackBox.innerHTML = `Incorrect! (-1 Mark)<br><strong>Correct Answer: Option ${correctOption}</strong><br>Review the text mapping data for Section accuracy.`;
+        }
+
+        // Color coding final updates on cards
+        options.forEach(opt => {
+            const prefix = opt.querySelector('.option-prefix').innerText;
+            if (prefix === correctOption) {
+                opt.classList.add('correct-ans');
+            } else if (prefix === selectedOption && !isCorrect) {
+                opt.classList.add('wrong-ans');
+            }
+            opt.classList.remove('selected');
+        });
+
+        // Update score indicators live
+        document.getElementById('total-score').innerText = totalScore;
+        const attempted = submittedQuestions.size;
+        document.getElementById('attempted-count').innerText = attempted;
+        
+        const accuracy = Math.round((correctCount / attempted) * 100);
+        document.getElementById('accuracy-percent').innerText = accuracy + "%";
+    }
+</script>
+
+</body>
+</html>

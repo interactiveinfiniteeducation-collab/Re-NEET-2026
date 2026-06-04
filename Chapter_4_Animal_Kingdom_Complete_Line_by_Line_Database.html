@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interACTIVE EDUCATION – Chapter 4: Animal Kingdom Exhaustive Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --navy: #0d1b2a;
+            --navy-mid: #1b2f45;
+            --teal: #1abc9c;
+            --teal-light: #1de9b6;
+            --orange: #f39c12;
+            --orange-bright: #e67e22;
+            --white: #f8fbff;
+            --card-bg: #ffffff;
+            --border: #dde6ef;
+            --correct-border: #27ae60;
+            --correct-bg: #eafaf1;
+            --wrong-border: #cb4335;
+            --wrong-bg: #fdedec;
+            --section-header-bg: linear-gradient(135deg, #0d1b2a 60%, #1b2f45);
+            --shadow: 0 4px 24px rgba(13,27,42,0.10);
+            --shadow-hover: 0 8px 36px rgba(13,27,42,0.16);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #eaf2f8;
+            color: #1a2e40;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 2.2rem 1.5rem 1.8rem;
+            border-bottom: 4px solid var(--teal);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 80% 20%, rgba(26,188,156,0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 20% 80%, rgba(243,156,18,0.10) 0%, transparent 60%);
+        }
+        header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            letter-spacing: 0.15em;
+            color: var(--teal-light);
+            position: relative;
+        }
+        header h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+            color: rgba(255,255,255,0.7);
+            margin-top: 0.3rem;
+            letter-spacing: 0.08em;
+            position: relative;
+        }
+        .header-badge {
+            margin-top: 1rem;
+            display: inline-block;
+            background: rgba(26,188,156,0.18);
+            border: 1.5px solid var(--teal);
+            color: var(--teal-light);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            padding: 0.45rem 1.4rem;
+            border-radius: 30px;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.2rem;
+            padding-right: calc(1.2rem + 220px);
+        }
+
+        .rules-card {
+            background: var(--navy);
+            color: white;
+            border-radius: 14px;
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--teal);
+            box-shadow: var(--shadow);
+        }
+        .rules-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.88rem;
+            color: var(--teal-light);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .rules-card p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.6;
+        }
+        .scoring-info {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .score-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.07);
+            border-radius: 8px;
+            padding: 0.35rem 0.9rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+        }
+        .score-pill .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-green { background: var(--correct-border); }
+        .dot-red { background: var(--wrong-border); }
+
+        .section-container {
+            background: transparent;
+            margin-bottom: 2.5rem;
+        }
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: var(--section-header-bg);
+            color: var(--teal-light);
+            padding: 0.75rem 1.4rem;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 3px solid var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .section-title::before {
+            content: '§';
+            color: var(--orange);
+            font-size: 1rem;
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-top: none;
+            padding: 1.4rem 1.6rem;
+            transition: box-shadow 0.2s;
+            position: relative;
+        }
+        .question-block:last-child { border-radius: 0 0 10px 10px; }
+        .question-block + .question-block { border-top: 1px solid #eaf0f6; }
+        .question-block:hover { box-shadow: var(--shadow); }
+
+        .q-number {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--teal-light);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 5px;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.05em;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.97rem;
+            line-height: 1.55;
+            color: #12263a;
+            margin-bottom: 1rem;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+        .option-item label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.65rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: background 0.15s, border-color 0.15s;
+            line-height: 1.45;
+        }
+        .option-item label:hover { background: #f0f7ff; border-color: #a8cce8; }
+        .option-item input[type="radio"] {
+            margin-top: 2px;
+            accent-color: var(--teal);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Correct / Wrong state */
+        .option-item.correct label {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: #1a6b3a;
+            font-weight: 600;
+        }
+        .option-item.wrong label {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: #922b21;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: var(--navy);
+            color: var(--teal-light);
+            border: 1.5px solid var(--teal);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.55rem 1.4rem;
+            border-radius: 8px;
+            cursor: pointer;
+            letter-spacing: 0.06em;
+            transition: background 0.15s, color 0.15s, transform 0.1s;
+        }
+        .submit-btn:hover:not(:disabled) {
+            background: var(--teal);
+            color: var(--navy);
+            transform: translateY(-1px);
+        }
+        .submit-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 0.9rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.87rem;
+            line-height: 1.6;
+            display: none;
+        }
+        .feedback-message.show { display: block; }
+        .feedback-message.correct-fb {
+            background: var(--correct-bg);
+            border-left: 4px solid var(--correct-border);
+            color: #186a3b;
+        }
+        .feedback-message.wrong-fb {
+            background: var(--wrong-bg);
+            border-left: 4px solid var(--wrong-border);
+            color: #922b21;
+        }
+        .feedback-message strong {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        /* Floating Score Dashboard */
+        .score-dashboard {
+            position: fixed;
+            top: 120px;
+            right: 18px;
+            width: 200px;
+            background: var(--navy);
+            border: 2px solid var(--teal);
+            border-radius: 14px;
+            padding: 1.1rem 1rem;
+            box-shadow: 0 8px 32px rgba(13,27,42,0.3);
+            z-index: 1000;
+            color: white;
+        }
+        .score-dashboard h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.13em;
+            color: var(--teal-light);
+            text-align: center;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(26,188,156,0.3);
+            padding-bottom: 0.6rem;
+        }
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.55rem;
+            font-size: 0.82rem;
+        }
+        .score-metric span:first-child { color: rgba(255,255,255,0.65); font-size: 0.78rem; }
+        .score-metric span:last-child { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.85rem; }
+        .score-total {
+            border-top: 1px solid rgba(26,188,156,0.3);
+            margin-top: 0.7rem;
+            padding-top: 0.7rem;
+        }
+        .score-total span:last-child {
+            color: var(--orange);
+            font-size: 1rem !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.78rem;
+            color: #7a99b0;
+            border-top: 1px solid #ccdde8;
+            margin-top: 2rem;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 0.03em;
+        }
+
+        @media (max-width: 720px) {
+            .container { padding-right: 1.2rem; }
+            .score-dashboard {
+                position: fixed;
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 14px 14px 0 0;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.4rem 1rem;
+                padding: 0.7rem 1rem;
+                align-items: center;
+            }
+            .score-dashboard h4 { margin: 0; border: none; padding: 0; white-space: nowrap; }
+            .score-metric { margin: 0; min-width: 90px; }
+            .score-total { border: none; margin: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>INTERACTIVE EDUCATION</h1>
+    <h2>By DR. SHOBHIT SAXENA</h2>
+    <div class="header-badge">
+        Chapter 4 – Animal Kingdom : Complete Line-by-Line Database
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="rules-card">
+        <h3>Exhaustive Line-by-Line Review Database</h3>
+        <p>Every conceptual assertion within the NCERT text has been systematically isolated into a testing prompt. Assessment is instantaneous upon submitting an individual question block. Questions follow the exact sequential flow of the chapter.</p>
+        <div class="scoring-info">
+            <div class="score-pill"><span class="dot dot-green"></span> Correct: +4 Marks</div>
+            <div class="score-pill"><span class="dot dot-red"></span> Incorrect: −1 Mark</div>
+            <div class="score-pill" style="color:var(--teal-light);">Total Questions: 65</div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: BASIS OF CLASSIFICATION -->
+    <div class="section-container">
+        <h3 class="section-title">4.1 Basis of Classification</h3>
+
+        <div class="question-block" id="qblock-1">
+            <div class="q-number">Q1</div>
+            <div class="question-text">Approximately how many species of animals have been described so far, making classification indispensable?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Over 5 lakh species</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Over 10 lakh (1 million) species</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Over 50 lakh species</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Over 1 lakh species</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(1,'B','The text states: &quot;over a million species of animals have been described till now&quot; — a million = 10 lakh. This scale justifies the need for a systematic classification framework.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-1"></div>
+        </div>
+
+        <div class="question-block" id="qblock-2">
+            <div class="q-number">Q2</div>
+            <div class="question-text">Which of the following is NOT listed in the text as a fundamental feature used as the basis of animal classification?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Arrangement of cells</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Body symmetry</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Colour of integument</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Nature of coelom</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(2,'C','The text lists: arrangement of cells, body symmetry, nature of coelom, and patterns of digestive, circulatory, or reproductive systems as fundamental features. Body colour is NOT among them.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-2"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: LEVELS OF ORGANISATION -->
+    <div class="section-container">
+        <h3 class="section-title">4.1.1 Levels of Organisation</h3>
+
+        <div class="question-block" id="qblock-3">
+            <div class="q-number">Q3</div>
+            <div class="question-text">In sponges (Porifera), cells are arranged as loose cell aggregates. What level of organisation does this represent?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Tissue level</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Organ level</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Cellular level</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Organ-system level</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(3,'C','The text explicitly states: sponges &quot;exhibit cellular level of organisation.&quot; Some division of labour occurs among the cells, but they are not yet organised into tissues.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-3"></div>
+        </div>
+
+        <div class="question-block" id="qblock-4">
+            <div class="q-number">Q4</div>
+            <div class="question-text">In coelenterates, cells performing the same function are arranged into tissues. This is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Cellular level of organisation</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Tissue level of organisation</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Organ level of organisation</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Organ-system level of organisation</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(4,'B','Coelenterates show tissue level of organisation — where cells of the same function group together into tissues, a more complex arrangement than the loose cell aggregates of sponges.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-4"></div>
+        </div>
+
+        <div class="question-block" id="qblock-5">
+            <div class="q-number">Q5</div>
+            <div class="question-text">Members of Platyhelminthes are the first group to exhibit which level of organisation?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Cellular level</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Tissue level</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Organ level</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Organ-system level</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(5,'C','The text states organ level is exhibited by members of Platyhelminthes and other higher phyla — tissues are grouped to form organs, each specialised for a particular function.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-5"></div>
+        </div>
+
+        <div class="question-block" id="qblock-6">
+            <div class="q-number">Q6</div>
+            <div class="question-text">In which type of digestive system does the gut have only one opening that serves as both mouth and anus?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Complete digestive system</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Closed digestive system</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Incomplete digestive system</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Open digestive system</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(6,'C','An incomplete digestive system has a single opening to the outside serving as both mouth and anus (as in Platyhelminthes). A complete system has two openings — mouth and anus.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-6"></div>
+        </div>
+
+        <div class="question-block" id="qblock-7">
+            <div class="q-number">Q7</div>
+            <div class="question-text">In an open circulatory system, what happens to the blood after it is pumped out of the heart?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q7" value="A"> A) It circulates through arteries, veins and capillaries</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="B"> B) The cells and tissues are directly bathed in the blood</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="C"> C) It passes through the water vascular system</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="D"> D) It is filtered by nephridia</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(7,'B','In an open circulatory system, blood is pumped out of the heart and the cells and tissues are directly bathed in it. In contrast, closed systems confine blood to vessels of varying diameters.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-7"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: SYMMETRY -->
+    <div class="section-container">
+        <h3 class="section-title">4.1.2 Symmetry</h3>
+
+        <div class="question-block" id="qblock-8">
+            <div class="q-number">Q8</div>
+            <div class="question-text">Sponges are described as mostly:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Radially symmetrical</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Bilaterally symmetrical</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Asymmetrical</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Spherically symmetrical</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(8,'C','The text states: sponges are mostly asymmetrical — any plane passing through their centre does not divide them into equal halves. This absence of symmetry is characteristic of Porifera.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-8"></div>
+        </div>
+
+        <div class="question-block" id="qblock-9">
+            <div class="q-number">Q9</div>
+            <div class="question-text">Which phyla exhibit radial symmetry? (Choose the most complete correct set from the text)</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Annelids and Arthropods</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Coelenterates, Ctenophores and Echinoderms</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Platyhelminthes and Aschelminthes</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Mollusca and Hemichordata</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(9,'B','The text lists Coelenterates, Ctenophores and Echinoderms as having radial symmetry — any plane through the central axis divides them into identical halves. Annelids/Arthropods are bilateral.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-9"></div>
+        </div>
+
+        <div class="question-block" id="qblock-10">
+            <div class="q-number">Q10</div>
+            <div class="question-text">Bilateral symmetry implies that the body can be divided into identical left and right halves in:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Any plane passing through the centre</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Only one plane</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Two perpendicular planes</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Multiple planes along the central axis</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(10,'B','The text defines bilateral symmetry as the condition where the body can be divided into identical left and right halves in ONLY ONE plane. Examples: annelids, arthropods.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-10"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: DIPLOBLASTIC / TRIPLOBLASTIC -->
+    <div class="section-container">
+        <h3 class="section-title">4.1.3 Diploblastic and Triploblastic Organisation</h3>
+
+        <div class="question-block" id="qblock-11">
+            <div class="q-number">Q11</div>
+            <div class="question-text">Diploblastic animals have cells arranged in two embryonic layers. Which group is cited as a classic example?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Platyhelminthes</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Coelenterates</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Annelida</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Porifera</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(11,'B','The text explicitly states: &quot;Animals in which the cells are arranged in two embryonic layers… are called diploblastic animals, e.g., coelenterates.&quot; The two layers are external ectoderm and internal endoderm.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-11"></div>
+        </div>
+
+        <div class="question-block" id="qblock-12">
+            <div class="q-number">Q12</div>
+            <div class="question-text">The undifferentiated layer present between the ectoderm and endoderm in diploblastic animals is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Mesoderm</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Mesoglea</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Notochord</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Coelom</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(12,'B','In diploblastic animals (e.g., coelenterates), an undifferentiated layer called MESOGLEA lies between the ectoderm and endoderm. It is distinct from mesoderm, which is a true germ layer in triploblastic animals.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-12"></div>
+        </div>
+
+        <div class="question-block" id="qblock-13">
+            <div class="q-number">Q13</div>
+            <div class="question-text">Triploblastic animals range from which phyla in the animal kingdom?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Porifera to Echinodermata</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Coelenterata to Chordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Platyhelminthes to Chordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Annelida to Chordata</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(13,'C','The text states triploblastic animals range from Platyhelminthes to Chordates (Figure 4.2b). In these animals, the developing embryo has a third germinal layer — mesoderm — between ectoderm and endoderm.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-13"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: COELOM -->
+    <div class="section-container">
+        <h3 class="section-title">4.1.4 Coelom</h3>
+
+        <div class="question-block" id="qblock-14">
+            <div class="q-number">Q14</div>
+            <div class="question-text">A true coelom is a body cavity lined by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Ectoderm</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Endoderm</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Mesoderm</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Mesoglea</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(14,'C','The text defines: &quot;The body cavity, which is lined by mesoderm is called coelom.&quot; Animals with this true coelom are coelomates (e.g., annelids, molluscs, arthropods, echinoderms, hemichordates, chordates).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-14"></div>
+        </div>
+
+        <div class="question-block" id="qblock-15">
+            <div class="q-number">Q15</div>
+            <div class="question-text">In pseudocoelomates, the mesoderm is present as:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q15" value="A"> A) A continuous lining of the body cavity</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Scattered pouches between ectoderm and endoderm</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="C"> C) A complete mesoderm-lined cavity</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Completely absent</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(15,'B','In pseudocoelomates (e.g., Aschelminthes), the body cavity is not lined by mesoderm; instead mesoderm is present as scattered pouches between ectoderm and endoderm. This is a false coelom — pseudocoelom.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-15"></div>
+        </div>
+
+        <div class="question-block" id="qblock-16">
+            <div class="q-number">Q16</div>
+            <div class="question-text">Which phylum is the classic example of acoelomates (animals in which the body cavity is absent)?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Aschelminthes</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Annelida</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Platyhelminthes</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Porifera</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(16,'C','The text states: &quot;The animals in which the body cavity is absent are called acoelomates, e.g., platyhelminthes (Figure 4.3c).&quot; Aschelminthes are pseudocoelomates; Annelida are coelomates.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-16"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: SEGMENTATION & NOTOCHORD -->
+    <div class="section-container">
+        <h3 class="section-title">4.1.5 Segmentation &amp; 4.1.6 Notochord</h3>
+
+        <div class="question-block" id="qblock-17">
+            <div class="q-number">Q17</div>
+            <div class="question-text">The phenomenon of metameric segmentation as seen in earthworms is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Metastasis</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Metamorphosis</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Metamerism</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Metamorphogenesis</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(17,'C','The text defines metamerism as the phenomenon where the body is externally and internally divided into segments with a serial repetition of at least some organs. Earthworm is the classic example.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-17"></div>
+        </div>
+
+        <div class="question-block" id="qblock-18">
+            <div class="q-number">Q18</div>
+            <div class="question-text">The notochord is derived from which embryonic germ layer and is formed on which side of the body?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Ectoderm; ventral side</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Endoderm; lateral side</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Mesoderm; dorsal side</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Mesoglea; dorsal side</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(18,'C','The text defines: &quot;Notochord is a mesodermally derived rod-like structure formed on the dorsal side during embryonic development.&quot; Animals with it are Chordates; without it are Non-chordates (Porifera to Echinoderms).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-18"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: PORIFERA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.1 Phylum – Porifera</h3>
+
+        <div class="question-block" id="qblock-19">
+            <div class="q-number">Q19</div>
+            <div class="question-text">Water enters the sponge body through minute pores called _____ and exits through the _____.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Osculum; ostia</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Ostia; osculum</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Spongocoel; choanocytes</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Ostia; spongocoel</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(19,'B','Water enters through ostia (minute pores in the body wall) → into the spongocoel (central cavity) → exits through the osculum. This water current aids food gathering, gas exchange, and waste removal.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-19"></div>
+        </div>
+
+        <div class="question-block" id="qblock-20">
+            <div class="q-number">Q20</div>
+            <div class="question-text">Choanocytes (collar cells) line the spongocoel and the canals of sponges. What is the type of digestion in sponges?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Extracellular only</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Intracellular only</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Both extracellular and intracellular</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="D"> D) No digestion; direct absorption</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(20,'B','The text states: &quot;Digestion is intracellular&quot; in sponges. This is a key NEET distinguishing fact — sponges are the ONLY major phylum with exclusively intracellular digestion.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-20"></div>
+        </div>
+
+        <div class="question-block" id="qblock-21">
+            <div class="q-number">Q21</div>
+            <div class="question-text">Sponges are hermaphrodites. What does this mean in terms of reproduction?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Sexes are separate (dioecious)</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="B"> B) They reproduce only asexually</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Eggs and sperms are produced by the same individual</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Only eggs are produced; no sperms</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(21,'C','Hermaphrodite (monoecious) = same individual produces both eggs and sperms. Sponges reproduce asexually by fragmentation and sexually by gametes. Fertilisation is internal with indirect development (larval stage).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-21"></div>
+        </div>
+
+        <div class="question-block" id="qblock-22">
+            <div class="q-number">Q22</div>
+            <div class="question-text">Which of the following is a freshwater sponge?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Sycon (Scypha)</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Euspongia (Bath sponge)</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Spongilla</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Adamsia</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(22,'C','From the text examples: Spongilla is the freshwater sponge. Sycon (Scypha) and Euspongia (Bath sponge) are marine/aquatic. Adamsia is a sea anemone (Coelenterata).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-22"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: COELENTERATA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.2 Phylum – Coelenterata (Cnidaria)</h3>
+
+        <div class="question-block" id="qblock-23">
+            <div class="q-number">Q23</div>
+            <div class="question-text">The name 'Cnidaria' is derived from cnidoblasts/cnidocytes which are used for:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Locomotion only</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Anchorage, defense and capture of prey</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Digestion and excretion</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Reproduction only</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(23,'B','Cnidoblasts/cnidocytes contain stinging capsules (nematocysts) and are used for anchorage, defense and capture of prey. They are present on tentacles and the body surface.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-23"></div>
+        </div>
+
+        <div class="question-block" id="qblock-24">
+            <div class="q-number">Q24</div>
+            <div class="question-text">The gastro-vascular cavity of Cnidarians has a single opening called the mouth located on the:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Osculum</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Hypostome</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Proboscis</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Mantle</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(24,'B','The text states Cnidarians have &quot;a central gastro-vascular cavity with a single opening, mouth on hypostome.&quot; The hypostome is the mouth-bearing elevated region/platform in cnidarians like Hydra.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-24"></div>
+        </div>
+
+        <div class="question-block" id="qblock-25">
+            <div class="q-number">Q25</div>
+            <div class="question-text">Cnidarians which exist in both polyp and medusa forms show alternation of generation called Metagenesis. In Obelia, which form produces which sexually/asexually?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Medusae produce polyps asexually; polyps form medusae sexually</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Polyps produce medusae asexually; medusae form polyps sexually</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Both polyps and medusae reproduce only sexually</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Polyps reproduce sexually; medusae asexually</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(25,'B','Key NEET fact: Polyps produce medusae ASEXUALLY, and medusae form polyps SEXUALLY. This alternation of sexual and asexual generations is called Metagenesis. Example: Obelia.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-25"></div>
+        </div>
+
+        <div class="question-block" id="qblock-26">
+            <div class="q-number">Q26</div>
+            <div class="question-text">Which of the following is correctly matched — Cnidarian example and its common name?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Physalia – Brain coral</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Meandrina – Sea fan</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Pennatula – Sea pen</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Gorgonia – Sea anemone</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(26,'C','From text: Pennatula = Sea pen ✓. Physalia = Portuguese man-of-war; Meandrina = Brain coral; Gorgonia = Sea fan; Adamsia = Sea anemone. These are classic NEET matchings.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-26"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: CTENOPHORA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.3 Phylum – Ctenophora</h3>
+
+        <div class="question-block" id="qblock-27">
+            <div class="q-number">Q27</div>
+            <div class="question-text">Ctenophores are commonly known as sea walnuts or comb jellies. Which structure helps them in locomotion?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Parapodia</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Eight external rows of ciliated comb plates</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Water vascular system</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Jointed appendages</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(27,'B','Ctenophores bear EIGHT external rows of ciliated comb plates which help in locomotion. This is their most distinctive feature — hence the name &quot;comb jellies.&quot; Examples: Pleurobrachia, Ctenoplana.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-27"></div>
+        </div>
+
+        <div class="question-block" id="qblock-28">
+            <div class="q-number">Q28</div>
+            <div class="question-text">Bioluminescence (the property of a living organism to emit light) is well-marked in:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Platyhelminthes</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Ctenophores</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Hemichordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Echinodermata</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(28,'B','The text states: &quot;Bioluminescence (the property of a living organism to emit light) is well-marked in ctenophores.&quot; This is a distinctive and high-yield NEET fact. Ctenophores reproduce only sexually with external fertilisation.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-28"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: PLATYHELMINTHES -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.4 Phylum – Platyhelminthes</h3>
+
+        <div class="question-block" id="qblock-29">
+            <div class="q-number">Q29</div>
+            <div class="question-text">Specialised cells called flame cells in Platyhelminthes are responsible for:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Digestion</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Locomotion</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Osmoregulation and excretion</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Reproduction</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(29,'C','Flame cells (also called protonephridia) help in OSMOREGULATION and EXCRETION in Platyhelminthes. High NEET yield. Note: Platyhelminthes are acoelomate, triploblastic, and bilaterally symmetrical.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-29"></div>
+        </div>
+
+        <div class="question-block" id="qblock-30">
+            <div class="q-number">Q30</div>
+            <div class="question-text">Which member of Platyhelminthes is famous for its high regeneration capacity?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Taenia (Tapeworm)</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Fasciola (Liver fluke)</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Planaria</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Schistosoma</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(30,'C','The text specifically states: &quot;Some members like Planaria possess high regeneration capacity.&quot; This is a frequently tested NEET fact — Planaria (a free-living flatworm) can regenerate whole organisms from cut fragments.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-30"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: ASCHELMINTHES -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.5 Phylum – Aschelminthes</h3>
+
+        <div class="question-block" id="qblock-31">
+            <div class="q-number">Q31</div>
+            <div class="question-text">The body of Aschelminthes is circular in cross-section, hence they are called roundworms. What is a key feature of the alimentary canal in this phylum?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q31" value="A"> A) It is absent</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="B"> B) It is incomplete (single opening)</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="C"> C) It is complete with a well-developed muscular pharynx</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="D"> D) It is present but without a pharynx</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(31,'C','Aschelminthes have a COMPLETE alimentary canal with a well-developed MUSCULAR PHARYNX. Body wastes are removed via an excretory tube through the excretory pore. Sexes are separate (dioecious); females often longer than males.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-31"></div>
+        </div>
+
+        <div class="question-block" id="qblock-32">
+            <div class="q-number">Q32</div>
+            <div class="question-text">Which of the following is correctly matched: Aschelminthes example and its common name?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Wuchereria – Hookworm</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Ancylostoma – Filaria worm</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Ascaris – Roundworm</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Ascaris – Tapeworm</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(32,'C','From text: Ascaris = Roundworm; Wuchereria = Filaria worm; Ancylostoma = Hookworm. Tapeworm (Taenia) belongs to Platyhelminthes, not Aschelminthes.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-32"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: ANNELIDA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.6 Phylum – Annelida</h3>
+
+        <div class="question-block" id="qblock-33">
+            <div class="q-number">Q33</div>
+            <div class="question-text">The name Annelida comes from the Latin word 'annulus' meaning:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Soft body</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Little ring</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Spiny skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Jointed appendage</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(33,'B','Annelida is named from Latin annulus meaning &quot;little ring,&quot; referring to the ring-like segments (metameres) that externally and internally divide their body. Earthworm (Pheretima) is a classic example.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-33"></div>
+        </div>
+
+        <div class="question-block" id="qblock-34">
+            <div class="q-number">Q34</div>
+            <div class="question-text">Lateral appendages called parapodia, which help in swimming, are found in which Annelid?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Pheretima (Earthworm)</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Hirudinaria (Leech)</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Nereis (aquatic annelid)</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Lumbricus</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(34,'C','The text specifically states: &quot;Aquatic annelids like Nereis possess lateral appendages, parapodia, which help in swimming.&quot; Also, Nereis is dioecious (unlike earthworms and leeches which are monoecious).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-34"></div>
+        </div>
+
+        <div class="question-block" id="qblock-35">
+            <div class="q-number">Q35</div>
+            <div class="question-text">What is the excretory and osmoregulatory organ in Annelids?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Malpighian tubules</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Flame cells</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Nephridia</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Proboscis gland</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(35,'C','Annelids possess nephridia (singular: nephridium) for osmoregulation and excretion. [Compare: Arthropods — Malpighian tubules; Platyhelminthes — flame cells; Hemichordata — proboscis gland. High NEET discriminator!]')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-35"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: ARTHROPODA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.7 Phylum – Arthropoda</h3>
+
+        <div class="question-block" id="qblock-36">
+            <div class="q-number">Q36</div>
+            <div class="question-text">Which is the LARGEST phylum in Animalia, comprising over two-thirds of all named species on earth?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Mollusca</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Chordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Arthropoda</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Annelida</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(36,'C','The text explicitly states: &quot;This is the largest phylum of Animalia which includes insects. Over two-thirds of all named species on earth are arthropods.&quot; Mollusca is the SECOND largest phylum.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-36"></div>
+        </div>
+
+        <div class="question-block" id="qblock-37">
+            <div class="q-number">Q37</div>
+            <div class="function-text"></div>
+            <div class="question-text">Excretion in Arthropoda takes place through:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Nephridia</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Malpighian tubules</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Flame cells</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Proboscis gland</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(37,'B','The text states: &quot;Excretion takes place through malpighian tubules&quot; in Arthropoda. This is a hallmark excretory structure of arthropods (insects, arachnids, etc.).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-37"></div>
+        </div>
+
+        <div class="question-block" id="qblock-38">
+            <div class="q-number">Q38</div>
+            <div class="question-text">Limulus (King crab) is associated with which special designation among Arthropods?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Economically important insect</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Gregarious pest</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Disease vector</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Living fossil</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(38,'D','The text categories: Economically important = Apis, Bombyx, Laccifer; Vectors = Anopheles, Culex, Aedes; Gregarious pest = Locusta; Living fossil = Limulus (King crab). &quot;Living fossil&quot; = species virtually unchanged for millions of years.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-38"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: MOLLUSCA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.8 Phylum – Mollusca</h3>
+
+        <div class="question-block" id="qblock-39">
+            <div class="q-number">Q39</div>
+            <div class="question-text">The space between the visceral hump and the mantle in Mollusca is called the mantle cavity. What is found inside the mantle cavity?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Radula (feeding organ)</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Feather-like gills serving respiratory and excretory functions</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Calcareous spicules</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Water vascular system</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(39,'B','The text states: &quot;The space between the hump and the mantle is called the mantle cavity in which feather-like gills are present. They have respiratory and excretory functions.&quot; The radula is in the mouth, not the mantle cavity.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-39"></div>
+        </div>
+
+        <div class="question-block" id="qblock-40">
+            <div class="q-number">Q40</div>
+            <div class="question-text">The file-like rasping organ for feeding in Mollusca is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Siphon</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Proboscis</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Radula</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Hypostome</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(40,'C','The RADULA is the file-like rasping organ present in the mouth of molluscs, used for feeding (scraping food). Classic NEET high-yield term. Examples of Mollusca include: Pila, Pinctada, Sepia, Loligo, Octopus.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-40"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: ECHINODERMATA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.9 Phylum – Echinodermata</h3>
+
+        <div class="question-block" id="qblock-41">
+            <div class="q-number">Q41</div>
+            <div class="question-text">A unique feature of Echinoderms is the water vascular system. What are the THREE functions it performs?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Locomotion, digestion, and reproduction</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Locomotion, capture and transport of food, and respiration</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Excretion, osmoregulation, and circulation</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Digestion, excretion, and locomotion</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(41,'B','The text states the water vascular system helps in LOCOMOTION, CAPTURE AND TRANSPORT OF FOOD, and RESPIRATION. Also notable: echinoderms have no excretory system; adults are radially symmetrical but larvae are bilaterally symmetrical.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-41"></div>
+        </div>
+
+        <div class="question-block" id="qblock-42">
+            <div class="q-number">Q42</div>
+            <div class="question-text">In Echinodermata, the mouth is located on the _____ side and the anus on the _____ side.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Dorsal; ventral</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Ventral (lower); dorsal (upper)</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Anterior; posterior</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Both on the ventral side</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(42,'B','The text states: &quot;Digestive system is complete with mouth on the lower (ventral) side and anus on the upper (dorsal) side.&quot; This orientation is a NEET-tested fact for echinoderms like starfish.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-42"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: HEMICHORDATA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.10 Phylum – Hemichordata</h3>
+
+        <div class="question-block" id="qblock-43">
+            <div class="q-number">Q43</div>
+            <div class="question-text">Hemichordates have a rudimentary structure in the collar region called stomochord. This is similar to:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Radula</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Notochord</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Parapodia</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Coelom</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(43,'B','The text states: Hemichordates have a rudimentary structure in the collar region called STOMOCHORD, which is similar to the NOTOCHORD. This is why they were previously placed under Chordata. Examples: Balanoglossus, Saccoglossus.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-43"></div>
+        </div>
+
+        <div class="question-block" id="qblock-44">
+            <div class="q-number">Q44</div>
+            <div class="question-text">In Hemichordata, the body is composed of three parts. Which sequence is correct (anterior to posterior)?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Collar → Proboscis → Trunk</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Trunk → Collar → Proboscis</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Proboscis → Collar → Trunk</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Proboscis → Trunk → Collar</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(44,'C','The text states: The body is cylindrical and composed of an anterior PROBOSCIS, a COLLAR, and a long TRUNK (Figure 4.15). The excretory organ is the proboscis gland. Respiration through gills.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-44"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: CHORDATA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11 Phylum – Chordata</h3>
+
+        <div class="question-block" id="qblock-45">
+            <div class="q-number">Q45</div>
+            <div class="question-text">Three fundamental characters that define phylum Chordata are:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Notochord, ventral solid nerve cord, paired pharyngeal gill slits</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Notochord, dorsal hollow nerve cord, paired pharyngeal gill slits</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Stomochord, dorsal hollow nerve cord, water vascular system</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Notochord, dorsal hollow nerve cord, radula</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(45,'B','The three defining chordate characters: (1) Notochord, (2) Dorsal HOLLOW nerve cord, (3) Paired pharyngeal gill slits. In contrast, non-chordates have ventral, SOLID, double nerve cord. This is a top NEET discriminator.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-45"></div>
+        </div>
+
+        <div class="question-block" id="qblock-46">
+            <div class="q-number">Q46</div>
+            <div class="question-text">In subphylum Urochordata, where is the notochord restricted to?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Head to tail throughout life</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Only in the larval tail</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Only in the adult stage</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Absent in all stages</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(46,'B','In Urochordata, the notochord is present ONLY in the larval tail. In Cephalochordata (e.g., Branchiostoma/Amphioxus), it extends from head to tail and persists throughout life. Both groups are protochordates and exclusively marine.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-46"></div>
+        </div>
+
+        <div class="question-block" id="qblock-47">
+            <div class="q-number">Q47</div>
+            <div class="question-text">In Vertebrata, the notochord present during embryonic period is replaced in adults by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Bony exoskeleton</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Cartilaginous or bony vertebral column</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Chitin exoskeleton</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Calcareous ossicles</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(47,'B','The text states: the notochord in Vertebrata &quot;is replaced by a cartilaginous or bony vertebral column in the adult.&quot; Key logic: ALL vertebrates are chordates, but NOT all chordates are vertebrates (e.g., Amphioxus is a chordate but not a vertebrate).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-47"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: CYCLOSTOMATA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.1 Class – Cyclostomata</h3>
+
+        <div class="question-block" id="qblock-48">
+            <div class="q-number">Q48</div>
+            <div class="function-text"></div>
+            <div class="question-text">All living members of class Cyclostomata are ectoparasites on some fishes. They are characterised by which type of mouth?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Terminal mouth with jaws</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Ventral mouth with powerful jaws</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Sucking and circular mouth without jaws</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Beak-like mouth</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(48,'C','Cyclostomes have a SUCKING AND CIRCULAR MOUTH WITHOUT JAWS (jawless — Agnatha). Their body lacks scales and paired fins. Cranium and vertebral column are cartilaginous. Examples: Petromyzon (Lamprey) and Myxine (Hagfish).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-48"></div>
+        </div>
+
+        <div class="question-block" id="qblock-49">
+            <div class="q-number">Q49</div>
+            <div class="question-text">Regarding Cyclostomes: they are marine but migrate to fresh water for spawning. After spawning, what happens?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q49" value="A"> A) They permanently stay in fresh water</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Within a few days they die; larvae return to ocean after metamorphosis</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="C"> C) They migrate back to sea immediately after spawning</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Larvae develop in fresh water and directly become adults</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(49,'B','Text states: &quot;After spawning, within a few days, they die. Their larvae, after metamorphosis, return to the ocean.&quot; This lifecycle pattern is a classic NEET/AIIMS factual question.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-49"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: CHONDRICHTHYES -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.2 Class – Chondrichthyes</h3>
+
+        <div class="question-block" id="qblock-50">
+            <div class="q-number">Q50</div>
+            <div class="question-text">In Chondrichthyes, due to the absence of air bladder, they must:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Gulp air at the surface</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Swim constantly to avoid sinking</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Rest at the bottom of the ocean</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Use their fins as buoyancy organs</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(50,'B','The text states: &quot;Due to the absence of air bladder, they have to swim constantly to avoid sinking.&quot; Cartilaginous fish (sharks, rays) have no air bladder unlike bony fish. The notochord is also persistent throughout life in this class.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-50"></div>
+        </div>
+
+        <div class="question-block" id="qblock-51">
+            <div class="q-number">Q51</div>
+            <div class="function-text"></div>
+            <div class="question-text">In male Chondrichthyes, pelvic fins bear claspers. What type of fertilisation occurs?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q51" value="A"> A) External fertilisation; oviparous</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Internal fertilisation; many are viviparous</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="C"> C) External fertilisation; many are viviparous</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Internal fertilisation; all oviparous</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(51,'B','Chondrichthyes: internal fertilisation (facilitated by claspers in males) and many are VIVIPAROUS (give birth to live young). Examples: Scoliodon (Dog fish), Pristis (Saw fish), Carcharodon (Great white shark), Trygon (Sting ray).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-51"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: OSTEICHTHYES -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.3 Class – Osteichthyes</h3>
+
+        <div class="question-block" id="qblock-52">
+            <div class="q-number">Q52</div>
+            <div class="question-text">In Osteichthyes (bony fish), buoyancy is regulated by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Claspers</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Water vascular system</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Air bladder</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Placoid scales</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(52,'C','In Osteichthyes, the AIR BLADDER is present and regulates buoyancy — a key advantage over cartilaginous fish. Skin is covered with cycloid/ctenoid scales (not placoid). Gills covered by operculum on each side (4 pairs of gills).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-52"></div>
+        </div>
+
+        <div class="question-block" id="qblock-53">
+            <div class="q-number">Q53</div>
+            <div class="question-text">Which of the following is an aquarium fish listed in the textbook under Class Osteichthyes?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Labeo (Rohu)</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Exocoetus (Flying fish)</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Betta (Fighting fish)</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Hippocampus (Sea horse)</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(53,'C','The text categorises: Marine = Exocoetus, Hippocampus; Freshwater = Labeo, Catla, Clarias; Aquarium = Betta (Fighting fish) and Pterophyllum (Angel fish). A multi-category question popular in NEET.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-53"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: AMPHIBIA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.4 Class – Amphibia</h3>
+
+        <div class="question-block" id="qblock-54">
+            <div class="q-number">Q54</div>
+            <div class="function-text"></div>
+            <div class="question-text">In Amphibia, the alimentary canal, urinary and reproductive tracts open into a common chamber called _____, which opens to the exterior.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Spongocoel</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Mantle cavity</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Cloaca</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Coelom</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(54,'C','The CLOACA is a common chamber into which alimentary canal, urinary and reproductive tracts open in Amphibia. The heart in Amphibia is 3-chambered (2 auricles + 1 ventricle). They are poikilotherms (cold-blooded).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-54"></div>
+        </div>
+
+        <div class="question-block" id="qblock-55">
+            <div class="q-number">Q55</div>
+            <div class="question-text">Respiration in Amphibia occurs through which of the following THREE modes?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Gills, lungs, and tracheal system</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="B"> B) Gills, lungs, and through skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Book lungs, skin, and spiracles</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="D"> D) Lungs, air sacs, and skin</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(55,'B','The text clearly states: &quot;Respiration is by gills, lungs and through skin.&quot; in Amphibia. This triple mode of respiration is a defining and frequently tested character. Ichthyophis is the limbless amphibian listed.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-55"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: REPTILIA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.5 Class – Reptilia</h3>
+
+        <div class="question-block" id="qblock-56">
+            <div class="q-number">Q56</div>
+            <div class="question-text">The heart of crocodiles differs from other reptiles in being:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Two-chambered</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Three-chambered</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Four-chambered</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Single-chambered</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(56,'C','The text states: &quot;Heart is usually three-chambered, but four-chambered in crocodiles.&quot; This is a high-frequency NEET fact. Reptiles are poikilotherms (cold-blooded), and fertilisation is internal.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-56"></div>
+        </div>
+
+        <div class="question-block" id="qblock-57">
+            <div class="q-number">Q57</div>
+            <div class="question-text">The class name 'Reptilia' is derived from Latin words meaning:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Dual life</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="B"> B) To creep or crawl</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Spiny skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Little ring</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(57,'B','The text states: &quot;The class name refers to their creeping or crawling mode of locomotion (Latin, repere or reptum, to creep or crawl).&quot; Similarly: Amphibia = Gr. Amphi (dual) + bios (life); Annelida = Latin annulus (little ring).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-57"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: AVES -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.6 Class – Aves</h3>
+
+        <div class="question-block" id="qblock-58">
+            <div class="q-number">Q58</div>
+            <div class="question-text">Long bones in Aves are hollow with air cavities. The technical term for such bones is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Cartilaginous</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Pneumatic</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Trabecular</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Ossified but dense</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(58,'B','The text: &quot;the long bones are hollow with air cavities (pneumatic).&quot; Pneumatic bones reduce weight — an adaptation for flight. The endoskeleton is fully ossified (bony). Air sacs connected to lungs supplement respiration.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-58"></div>
+        </div>
+
+        <div class="question-block" id="qblock-59">
+            <div class="q-number">Q59</div>
+            <div class="question-text">Aves are homoiothermous. This means they:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Cannot regulate body temperature (cold-blooded)</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Are able to maintain a constant body temperature (warm-blooded)</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Change body temperature with environment</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Regulate temperature using air sacs alone</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(59,'B','Homoiothermous (warm-blooded) = ability to maintain a constant body temperature regardless of environmental temperature. Aves and Mammalia are homoiothermous. Fishes, Amphibians and Reptiles are poikilothermous (cold-blooded).')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-59"></div>
+        </div>
+
+        <div class="question-block" id="qblock-60">
+            <div class="q-number">Q60</div>
+            <div class="question-text">The digestive tract of birds has additional chambers not seen in other vertebrates. These are:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Mantle cavity and spongocoel</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Crop and gizzard</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Cloaca and spongocoel</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Rumen and reticulum</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(60,'B','The text: &quot;The digestive tract of birds has additional chambers, the crop and gizzard.&quot; The crop stores food temporarily; the gizzard (muscular stomach) grinds it. This is unique to Aves among the chordate classes.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-60"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: MAMMALIA -->
+    <div class="section-container">
+        <h3 class="section-title">4.2.11.7 Class – Mammalia</h3>
+
+        <div class="question-block" id="qblock-61">
+            <div class="q-number">Q61</div>
+            <div class="question-text">The most UNIQUE mammalian characteristic cited in the text is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Presence of hair on the skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Presence of milk producing glands (mammary glands)</label></li>
+                <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Four-chambered heart</label></li>
+                <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Homoiothermous nature</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(61,'B','The text states: &quot;The most unique mammalian characteristic is the presence of milk producing glands (mammary glands) by which the young ones are nourished.&quot; Hair on skin is also unique to Mammalia but is secondary to mammary glands.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-61"></div>
+        </div>
+
+        <div class="question-block" id="qblock-62">
+            <div class="q-number">Q62</div>
+            <div class="function-text"></div>
+            <div class="question-text">Ornithorhynchus (Platypus) is a mammal that is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Viviparous</label></li>
+                <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Oviparous (egg-laying mammal)</label></li>
+                <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Pseudoviviparous</label></li>
+                <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Reproduces only by parthenogenesis</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(62,'B','The text lists: Oviparous mammal — Ornithorhynchus (Platypus). Most other mammals listed (Macropus/Kangaroo, Pteropus/Flying fox, Camelus, Elephas, Balaenoptera/Blue whale, etc.) are viviparous. Platypus is a hallmark NEET exception.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-62"></div>
+        </div>
+
+        <div class="question-block" id="qblock-63">
+            <div class="q-number">Q63</div>
+            <div class="question-text">External ears (pinnae) are present in which class?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Reptilia</label></li>
+                <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Aves</label></li>
+                <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Amphibia</label></li>
+                <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Mammalia</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(63,'D','The text states for Mammalia: &quot;External ears or pinnae are present.&quot; Reptiles have tympanum (no external ear); Aves use air sacs + lungs; Amphibia also use tympanum. Pinnae are exclusive to Mammals.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-63"></div>
+        </div>
+    </div>
+
+    <!-- SECTION: COMPARISON TABLE -->
+    <div class="section-container">
+        <h3 class="section-title">Table 4.1 – Chordates vs Non-Chordates &amp; Table 4.2 Summary</h3>
+
+        <div class="question-block" id="qblock-64">
+            <div class="q-number">Q64</div>
+            <div class="question-text">According to Table 4.1, in chordates the heart is ventral. In non-chordates (if present), the heart is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Ventral</label></li>
+                <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Lateral</label></li>
+                <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Absent in all non-chordates</label></li>
+                <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Dorsal</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(64,'D','Table 4.1 comparison: Chordates — heart is VENTRAL; Non-chordates — heart is DORSAL (if present). Also: CNS in chordates = dorsal, hollow, single; in non-chordates = ventral, solid, double.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-64"></div>
+        </div>
+
+        <div class="question-block" id="qblock-65">
+            <div class="q-number">Q65</div>
+            <div class="question-text">According to Table 4.2, which phylum has segmentation PRESENT along with a coelomate body cavity, but NO respiratory system?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Arthropoda</label></li>
+                <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Annelida</label></li>
+                <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Mollusca</label></li>
+                <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Echinodermata</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(65,'B','From Table 4.2 — Annelida: Segmentation = Present; Coelom = Coelomate; Circulatory = Present; Respiratory = ABSENT. Arthropoda has both segmentation and respiratory system present. Key discriminator from Table 4.2.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-65"></div>
+        </div>
+    </div>
+
+</div><!-- /.container -->
+
+<!-- FLOATING SCORE DASHBOARD -->
+<div class="score-dashboard" id="floating-score">
+    <h4>▶ NEET LIVE TRACKER</h4>
+    <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 65</span></div>
+    <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color:#27ae60;">0</span></div>
+    <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color:#cb4335;">0</span></div>
+    <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+</div>
+
+<footer>
+    &copy; Copyright 2026. All Rights Reserved. | interACTIVE EDUCATION System Portfolio<br>
+    Dr. Shobhit Saxena | Content adapted line-by-line from NCERT Biology Class XI, Chapter 4
+</footer>
+
+<script>
+    const state = {
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        answered: {}
+    };
+
+    function checkAnswer(qNum, correctLetter, explanation) {
+        if (state.answered[qNum]) return;
+
+        const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+        if (!selected) {
+            alert('Please select an option before submitting.');
+            return;
+        }
+
+        state.answered[qNum] = true;
+        state.attempted++;
+
+        const isCorrect = selected.value === correctLetter;
+        if (isCorrect) state.correct++;
+        else state.incorrect++;
+
+        // Lock the block
+        const block = document.getElementById(`qblock-${qNum}`);
+        const allRadios = block.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(r => r.disabled = true);
+        block.querySelector('.submit-btn').disabled = true;
+
+        // Style options
+        const optionItems = block.querySelectorAll('.option-item');
+        optionItems.forEach(item => {
+            const radio = item.querySelector('input');
+            if (radio.value === correctLetter) {
+                item.classList.add('correct');
+            } else if (radio.value === selected.value && !isCorrect) {
+                item.classList.add('wrong');
+            }
+        });
+
+        // Show feedback
+        const fb = document.getElementById(`feedback-${qNum}`);
+        if (isCorrect) {
+            fb.innerHTML = `<strong>✔ CORRECT! +4 Marks</strong><br>${explanation}`;
+            fb.className = 'feedback-message correct-fb show';
+        } else {
+            fb.innerHTML = `<strong>✘ INCORRECT. –1 Mark | Correct Answer: ${correctLetter}</strong><br>${explanation}`;
+            fb.className = 'feedback-message wrong-fb show';
+        }
+
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        const netScore = (state.correct * 4) - (state.incorrect * 1);
+        document.getElementById('stat-attempted').textContent = `${state.attempted} / 65`;
+        document.getElementById('stat-correct').textContent = state.correct;
+        document.getElementById('stat-incorrect').textContent = state.incorrect;
+        document.getElementById('stat-score').textContent = `${netScore} M`;
+        document.getElementById('stat-score').style.color = netScore >= 0 ? '#27ae60' : '#cb4335';
+    }
+</script>
+</body>
+</html>

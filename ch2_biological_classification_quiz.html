@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interACTIVE EDUCATION – Chapter 2: Biological Classification | Exhaustive Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1b2a;
+            --navy-mid: #1a2f45;
+            --navy-light: #243b55;
+            --teal: #0e9aa0;
+            --teal-light: #14b8bf;
+            --teal-faint: rgba(14,154,160,0.08);
+            --orange: #f4831f;
+            --orange-light: #ffaa55;
+            --white: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0d1b2a;
+            --text-mid: #3a5068;
+            --text-light: #6b8299;
+            --correct-green: #27ae60;
+            --correct-bg: #eafaf1;
+            --correct-border: #a9dfbf;
+            --incorrect-red: #cb4335;
+            --incorrect-bg: #fdedec;
+            --incorrect-border: #f1948a;
+            --shadow: 0 4px 24px rgba(13,27,42,0.10);
+            --shadow-sm: 0 2px 8px rgba(13,27,42,0.07);
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #eef2f7;
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(14,154,160,0.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(244,131,31,0.05) 0%, transparent 50%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e4a6e 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2.8rem 1.5rem 2.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 30px,
+                rgba(255,255,255,0.015) 30px,
+                rgba(255,255,255,0.015) 31px
+            );
+        }
+        header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--teal-light);
+            text-transform: uppercase;
+        }
+        header h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            font-weight: 400;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 0.06em;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+        }
+        .header-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            background: rgba(244,131,31,0.18);
+            border: 1px solid rgba(244,131,31,0.35);
+            color: var(--orange-light);
+            padding: 0.45rem 1.4rem;
+            border-radius: 30px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── CONTAINER ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.2rem;
+        }
+
+        /* ── RULES CARD ── */
+        .rules-card {
+            background: var(--navy);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--teal);
+        }
+        .rules-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--teal-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+        .rules-card p { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+        .scoring-pills {
+            display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap;
+        }
+        .pill {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.35rem 0.9rem; border-radius: 20px;
+            font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 700;
+        }
+        .pill-correct { background: rgba(39,174,96,0.2); color: #6fcf97; border: 1px solid rgba(39,174,96,0.3); }
+        .pill-incorrect { background: rgba(203,67,53,0.2); color: #eb8c8c; border: 1px solid rgba(203,67,53,0.3); }
+        .pill-unattempted { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.12); }
+
+        /* ── SECTION CONTAINERS ── */
+        .section-container {
+            margin-bottom: 2.5rem;
+        }
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fff;
+            background: linear-gradient(90deg, var(--navy-light), var(--navy-mid));
+            border-left: 4px solid var(--orange);
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            margin-bottom: 0;
+        }
+        .section-inner {
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding-top: 1.2rem;
+        }
+
+        /* ── QUESTION BLOCK ── */
+        .question-block {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem 1.6rem 1.3rem;
+            border: 1.5px solid rgba(13,27,42,0.07);
+            transition: box-shadow 0.2s;
+        }
+        .question-block:hover { box-shadow: var(--shadow); }
+        .question-block.locked { opacity: 0.95; }
+
+        .question-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--teal);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .question-text {
+            font-size: 0.975rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.65;
+            margin-bottom: 1.1rem;
+        }
+
+        /* ── OPTIONS ── */
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.1rem;
+        }
+        .option-item label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid #e2e8f0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            transition: border-color 0.18s, background 0.18s;
+            line-height: 1.5;
+        }
+        .option-item label:hover { border-color: var(--teal); background: var(--teal-faint); }
+        .option-item input[type="radio"] { margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+
+        /* Correct/incorrect states */
+        .option-item.correct-answer label {
+            border-color: var(--correct-green);
+            background: var(--correct-bg);
+            color: #1a6b3c;
+            font-weight: 600;
+        }
+        .option-item.wrong-answer label {
+            border-color: var(--incorrect-red);
+            background: var(--incorrect-bg);
+            color: #7b1b12;
+            font-weight: 600;
+        }
+
+        /* ── SUBMIT BUTTON ── */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--teal), #0b8a90);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        .submit-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+        .submit-btn:disabled { background: #c5ced6; cursor: not-allowed; transform: none; opacity: 1; }
+
+        /* ── FEEDBACK ── */
+        .feedback-message {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+        .feedback-message.correct-fb {
+            display: block;
+            background: var(--correct-bg);
+            border-left: 4px solid var(--correct-green);
+            color: #1a6b3c;
+        }
+        .feedback-message.incorrect-fb {
+            display: block;
+            background: var(--incorrect-bg);
+            border-left: 4px solid var(--incorrect-red);
+            color: #7b1b12;
+        }
+        .feedback-message strong { font-weight: 700; }
+
+        /* ── FLOATING SCORE DASHBOARD ── */
+        .score-dashboard {
+            position: fixed;
+            top: 50%;
+            right: 1.2rem;
+            transform: translateY(-50%);
+            background: var(--navy);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 1.2rem 1.3rem;
+            width: 175px;
+            box-shadow: 0 8px 32px rgba(13,27,42,0.3);
+            border: 1px solid rgba(14,154,160,0.25);
+            z-index: 1000;
+        }
+        .score-dashboard h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--teal-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(14,154,160,0.2);
+            padding-bottom: 0.7rem;
+        }
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.65rem;
+            font-size: 0.82rem;
+        }
+        .score-metric span:first-child { color: rgba(255,255,255,0.6); }
+        .score-metric span:last-child { font-family: 'Space Mono', monospace; font-weight: 700; }
+        .score-total {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+        .score-total span:first-child { color: rgba(255,255,255,0.85); font-weight: 600; }
+        #stat-score { color: var(--orange-light); font-size: 1rem; }
+
+        /* ── MOBILE DASHBOARD ── */
+        @media (max-width: 1080px) {
+            .score-dashboard {
+                position: fixed;
+                top: auto; right: auto; left: 0; bottom: 0;
+                transform: none;
+                width: 100%;
+                border-radius: 0;
+                padding: 0.7rem 1.5rem;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                gap: 0.3rem;
+                border-top: 2px solid var(--teal);
+            }
+            .score-dashboard h4 { display: none; }
+            .score-metric { margin-bottom: 0; flex-direction: column; align-items: center; gap: 0.1rem; font-size: 0.75rem; }
+            .score-total { margin-top: 0; padding-top: 0; border-top: none; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1rem 0.8rem; }
+            .question-block { padding: 1.1rem 1rem; }
+            .rules-card { padding: 1rem 1.1rem; }
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 5rem;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            letter-spacing: 0.02em;
+        }
+
+        /* ── RESULT BANNER ── */
+        .result-banner {
+            display: none;
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 2px solid var(--teal);
+        }
+        .result-banner h3 { font-family: 'Space Mono', monospace; color: var(--teal-light); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .result-banner p { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>interACTIVE EDUCATION</h1>
+    <h2>By Dr. Shobhit Saxena</h2>
+    <div class="header-badge">Chapter 2 · Biological Classification — Exhaustive Line-by-Line Database</div>
+</header>
+
+<div class="container">
+
+    <div class="rules-card">
+        <h3>📋 Exhaustive Line-by-Line Review Database</h3>
+        <p>Every factual assertion within NCERT Class 11 Biology, Chapter 2 has been isolated into a high-yield NEET testing prompt. Questions follow the exact sequence of the textbook — from introductory classification history through Monera, Protista, Fungi, Plantae, Animalia, and Viruses/Viroids/Lichens. Submit each question individually for instant, detailed feedback.</p>
+        <div class="scoring-pills">
+            <span class="pill pill-correct">✓ Correct: +4 Marks</span>
+            <span class="pill pill-incorrect">✗ Incorrect: −1 Mark</span>
+            <span class="pill pill-unattempted">○ Unattempted: 0 Marks</span>
+        </div>
+    </div>
+
+    <div id="result-banner" class="result-banner">
+        <h3>🎯 Quiz Complete!</h3>
+        <p id="result-text"></p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 1: INTRODUCTION & HISTORY OF CLASSIFICATION
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Introduction & History of Classification</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-1">
+                <div class="question-num">Q1 of 65</div>
+                <div class="question-text">Who was the earliest scientist to attempt a more scientific basis for the classification of living organisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Linnaeus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Whittaker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Aristotle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Darwin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1,'C','Aristotle was the earliest to attempt a more scientific basis for classification, using simple morphological characters to classify plants into trees, shrubs and herbs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-num">Q2 of 65</div>
+                <div class="question-text">Aristotle classified plants into which of the following three categories based on morphology?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Herbs, Mosses, Ferns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Trees, Shrubs and Herbs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Algae, Mosses and Ferns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Gymnosperms, Angiosperms and Pteridophytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2,'B','Aristotle used simple morphological characters to classify plants into trees, shrubs and herbs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-num">Q3 of 65</div>
+                <div class="question-text">Aristotle divided animals into two groups. What was the basis of this division?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Presence or absence of a backbone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Terrestrial or aquatic habitat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Presence or absence of red blood</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Unicellular or multicellular body</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3,'C','Aristotle divided animals into two groups: those which had red blood and those that did not.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-num">Q4 of 65</div>
+                <div class="question-text">In Linnaeus' time, a Two Kingdom system of classification was developed. What were the two kingdoms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Monera and Protista</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Prokaryota and Eukaryota</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Plantae and Animalia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Fungi and Plantae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4,'C','In Linnaeus\' time, a Two Kingdom system of classification with Plantae and Animalia kingdoms was developed, including all plants and animals respectively.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-num">Q5 of 65</div>
+                <div class="question-text">Which of the following was NOT a limitation of the Two Kingdom classification of Linnaeus?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) It did not distinguish between eukaryotes and prokaryotes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) It did not distinguish between photosynthetic and non-photosynthetic organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) It failed to classify viruses into appropriate kingdoms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) It did not distinguish between unicellular and multicellular organisms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5,'C','The Two Kingdom classification failed to distinguish between eukaryotes/prokaryotes, unicellular/multicellular, and photosynthetic/non-photosynthetic organisms. The inability to classify viruses is not cited as a limitation of the two-kingdom system in the text — viruses are non-cellular and outside all kingdom classifications.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-num">Q6 of 65</div>
+                <div class="question-text">R.H. Whittaker proposed the Five Kingdom Classification in which year?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) 1935</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) 1959</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) 1969</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) 1977</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6,'C','R.H. Whittaker (1969) proposed a Five Kingdom Classification with the kingdoms: Monera, Protista, Fungi, Plantae and Animalia.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-num">Q7 of 65</div>
+                <div class="question-text">Which of the following is NOT one of the main criteria used by Whittaker for his Five Kingdom Classification?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Cell structure and body organisation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Mode of nutrition and reproduction</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Phylogenetic relationships</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Geographical distribution</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7,'D','Whittaker\'s main criteria were cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships. Geographical distribution was NOT a criterion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-num">Q8 of 65</div>
+                <div class="question-text">The Three Domain system divides Kingdom Monera into how many domains?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Two domains, leaving other kingdoms in a third domain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Three domains, with one for archaea only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) One domain, while fungi form the second</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Four domains corresponding to four bacterial phyla</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8,'A','The three-domain system divides Kingdom Monera into two domains, leaving the remaining eukaryotic kingdoms in the third domain — thereby yielding a six kingdom classification.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-num">Q9 of 65</div>
+                <div class="question-text">Under older (pre-Whittaker) classification systems, the unifying character that grouped bacteria, blue-green algae, fungi, mosses, ferns, gymnosperms and angiosperms together as 'Plants' was:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Presence of chlorophyll in all cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Ability to perform photosynthesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Presence of a cell wall in their cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Autotrophic mode of nutrition</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9,'C','Earlier classification grouped all these organisms as plants because all of them had a cell wall in their cells — even though fungi have chitin walls and green plants have cellulosic walls, placing them in the same kingdom was a flaw.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-num">Q10 of 65</div>
+                <div class="question-text">In the Five Kingdom classification, Chlamydomonas and Chlorella (earlier placed under Plants/Algae) are now placed together with Paramoecium and Amoeba under which kingdom?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Monera</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Fungi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Animalia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Protista</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10,'D','Kingdom Protista brought together Chlamydomonas and Chlorella (earlier placed in Algae within Plants) with Paramoecium and Amoeba (earlier placed in the animal kingdom).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 2: KINGDOM MONERA
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 2.1 Kingdom Monera</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-num">Q11 of 65</div>
+                <div class="question-text">Who are the sole members of Kingdom Monera?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Viruses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Bacteria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Fungi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Blue-green algae only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11,'B','Bacteria are the sole members of Kingdom Monera. They are the most abundant micro-organisms and occur almost everywhere.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-num">Q12 of 65</div>
+                <div class="question-text">Bacteria are grouped under four categories based on their shape. Which of the following correctly matches bacterial shape with its name?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Spherical – Bacillus; Rod-shaped – Coccus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Comma-shaped – Spirillum; Spiral – Vibrio</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Spherical – Coccus; Rod-shaped – Bacillus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Comma-shaped – Bacillus; Spiral – Coccus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12,'C','Bacterial shapes: Spherical = Coccus (pl. cocci), Rod-shaped = Bacillus (pl. bacilli), Comma-shaped = Vibrio (pl. vibrio), Spiral = Spirillum (pl. spirilla).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-num">Q13 of 65</div>
+                <div class="question-text">Which group of organisms shows the most extensive metabolic diversity?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Fungi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Protists</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Bacteria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Angiosperms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13,'C','Compared to many other organisms, bacteria as a group show the most extensive metabolic diversity. Though structurally simple, they are very complex in behaviour.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-num">Q14 of 65</div>
+                <div class="question-text">Archaebacteria that live in extreme salty areas are specifically called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Methanogens</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Thermoacidophiles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Halophiles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Cyanobacteria</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14,'C','Archaebacteria live in harsh habitats: extreme salty areas = halophiles, hot springs = thermoacidophiles, marshy areas = methanogens.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-num">Q15 of 65</div>
+                <div class="question-text">Methanogens are present in the gut of ruminant animals and are responsible for the production of methane (biogas) from the dung of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Horses and Donkeys</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Cows and Buffaloes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Goats and Sheep only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Pigs and Cattle</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15,'B','Methanogens are present in the gut of several ruminant animals such as cows and buffaloes and are responsible for biogas production from their dung.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-num">Q16 of 65</div>
+                <div class="question-text">What feature of Archaebacteria is responsible for their survival in extreme conditions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Presence of chlorophyll a</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Absence of a nucleus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) A different cell wall structure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Presence of flagella</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16,'C','Archaebacteria differ from other bacteria in having a different cell wall structure, and this feature is responsible for their survival in extreme conditions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-num">Q17 of 65</div>
+                <div class="question-text">Eubacteria (true bacteria) are characterised by the presence of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) A flexible pellicle and two flagella</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) A rigid cell wall, and a flagellum if motile</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Cilia for locomotion and a gullet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) A silica-embedded cell wall and no locomotion</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17,'B','Eubacteria are characterised by the presence of a rigid cell wall, and if motile, a flagellum.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-num">Q18 of 65</div>
+                <div class="question-text">Cyanobacteria (blue-green algae) are photosynthetic autotrophs because they possess:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Chlorophyll b, similar to mosses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Chlorophyll a, similar to green plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Bacteriochlorophyll, unique to prokaryotes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Phycoerythrin, similar to red algae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18,'B','Cyanobacteria have chlorophyll a similar to green plants and are photosynthetic autotrophs. They are unicellular, colonial or filamentous and may be freshwater/marine or terrestrial.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-num">Q19 of 65</div>
+                <div class="question-text">In cyanobacteria, atmospheric nitrogen fixation takes place in specialised cells called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Akinetes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Heterocysts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Hormogonia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Zoospores</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19,'B','Some cyanobacteria can fix atmospheric nitrogen in specialised cells called heterocysts. Examples include Nostoc and Anabaena.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-num">Q20 of 65</div>
+                <div class="question-text">Chemosynthetic autotrophic bacteria oxidise inorganic substances to produce energy for ATP. Which of the following is NOT one of the substances they oxidise?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Nitrates and Nitrites</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Ammonia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Glucose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Sulphur</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20,'C','Chemosynthetic bacteria oxidise inorganic substances such as nitrates, nitrites and ammonia. They also play a role in recycling nutrients like nitrogen, phosphorus, iron and sulphur. Glucose is an organic compound — it is NOT an inorganic substrate they oxidise.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-num">Q21 of 65</div>
+                <div class="question-text">Which of the following diseases is caused by bacteria?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Influenza</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Malaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Citrus canker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Sleeping sickness</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21,'C','Cholera, typhoid, tetanus, and citrus canker are well-known diseases caused by different bacteria. Influenza is viral, malaria is caused by Plasmodium (protozoan), and sleeping sickness is caused by Trypanosoma (flagellated protozoan).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-num">Q22 of 65</div>
+                <div class="question-text">Bacteria mainly reproduce by:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Budding</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Fission</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Fragmentation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Conjugation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22,'B','Bacteria reproduce mainly by fission. Under unfavourable conditions they produce spores. They also reproduce by a primitive type of DNA transfer (a sort of sexual reproduction) from one bacterium to another.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-num">Q23 of 65</div>
+                <div class="question-text">Mycoplasma are unique because they:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Are the largest known living cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Completely lack a cell wall and are the smallest living cells known</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Are obligate aerobes and found only in soil</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Are eukaryotic organisms placed under Monera</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23,'B','Mycoplasma are organisms that completely lack a cell wall. They are the smallest living cells known and can survive without oxygen. Many mycoplasma are pathogenic in animals and plants.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 3: KINGDOM PROTISTA
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 2.2 Kingdom Protista</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-num">Q24 of 65</div>
+                <div class="question-text">Kingdom Protista is defined as the kingdom that includes all:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Single-celled prokaryotes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Single-celled eukaryotes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Multicellular fungi-like organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) All aquatic photosynthetic organisms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24,'B','All single-celled eukaryotes are placed under Protista. Being eukaryotes, the protistan cell body contains a well-defined nucleus and other membrane-bound organelles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-num">Q25 of 65</div>
+                <div class="question-text">Chrysophytes include which two groups?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Diatoms and Golden algae (desmids)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Dinoflagellates and Euglenoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Slime moulds and Amoeba</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Plasmodium and Paramoecium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25,'A','Chrysophytes include diatoms and golden algae (desmids). They are found in fresh water as well as marine environments and are microscopic, floating passively as plankton.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-num">Q26 of 65</div>
+                <div class="question-text">In diatoms, the cell walls are embedded with which substance, making them indestructible?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Calcium carbonate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Chitin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Silica</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Cellulose</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26,'C','In diatoms, the cell walls form two thin overlapping shells (like a soap box) and are embedded with silica, making the walls indestructible. Their accumulated cell wall deposits form diatomaceous earth.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-num">Q27 of 65</div>
+                <div class="question-text">The accumulated cell wall deposits of diatoms over billions of years are referred to as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Fossil fuels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Diatomaceous earth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Peat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Biofilm matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27,'B','Diatoms have left behind large amounts of cell wall deposits in their habitat; this accumulation over billions of years is called diatomaceous earth. Being gritty, it is used in polishing and filtration of oils and syrups.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-num">Q28 of 65</div>
+                <div class="question-text">Which protist is referred to as the chief 'producers' in the oceans?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Dinoflagellates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Euglenoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Diatoms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Slime moulds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28,'C','Diatoms are the chief producers in the oceans due to their photosynthetic activity and enormous abundance as plankton.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-num">Q29 of 65</div>
+                <div class="question-text">The cell wall of Dinoflagellates on the outer surface consists of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Silica shells overlapping like a soap box</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Stiff cellulose plates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) A protein-rich pellicle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) A chitin and polysaccharide matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29,'B','The cell wall of dinoflagellates has stiff cellulose plates on the outer surface. Most of them have two flagella — one longitudinal and one transverse in a furrow between the wall plates.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-num">Q30 of 65</div>
+                <div class="question-text">The phenomenon of 'red tides' is caused by the rapid multiplication of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Cyanobacteria in freshwater lakes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Red dinoflagellates (e.g., Gonyaulax) in the sea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Euglenoids in polluted water bodies</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Diatoms in marine environments</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30,'B','Red dinoflagellates (e.g., Gonyaulax) undergo such rapid multiplication that they make the sea appear red (red tides). Toxins released by such large numbers may even kill other marine animals such as fishes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-num">Q31 of 65</div>
+                <div class="question-text">What is the protein-rich flexible layer present in Euglenoids instead of a cell wall called?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Cuticle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Pellicle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Capsid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Periplast</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31,'B','Euglenoids have a protein-rich layer called pellicle instead of a cell wall, which makes their body flexible. They have two flagella — a short and a long one.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-num">Q32 of 65</div>
+                <div class="question-text">When Euglenoids are deprived of sunlight, they behave like heterotrophs by:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Absorbing organic matter from dead substrates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Predating on other smaller organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Forming spores and entering dormancy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Forming a plasmodium to engulf material</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32,'B','Though euglenoids are photosynthetic in the presence of sunlight, when deprived of sunlight they behave like heterotrophs by predating on other smaller organisms. Their pigments are identical to those in higher plants.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-num">Q33 of 65</div>
+                <div class="question-text">Slime moulds are saprophytic protists. Under suitable conditions they form an aggregation called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Basidium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Mycelium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Plasmodium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Ascus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33,'C','Slime moulds move along decaying twigs and leaves engulfing organic material. Under suitable conditions they form an aggregation called plasmodium, which may grow and spread over several feet.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-num">Q34 of 65</div>
+                <div class="question-text">The spores of slime moulds are dispersed by:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Water currents</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Insects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Air currents</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Animals that feed on them</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34,'C','The spores of slime moulds possess true walls, are extremely resistant, and survive for many years even under adverse conditions. The spores are dispersed by air currents.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-num">Q35 of 65</div>
+                <div class="question-text">Which protozoan group causes sleeping sickness, and what is the example?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Ciliated protozoans – Paramoecium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Amoeboid protozoans – Entamoeba</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Flagellated protozoans – Trypanosoma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Sporozoans – Plasmodium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35,'C','Flagellated protozoans cause diseases such as sleeping sickness. The example given in the textbook is Trypanosoma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-num">Q36 of 65</div>
+                <div class="question-text">Ciliated protozoans have a cavity called the gullet. How does food enter it?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) By the action of pseudopodia engulfing food particles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Coordinated movement of rows of cilia steers water laden with food into the gullet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) By direct absorption through the pellicle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) By flagellar beating that creates a current drawing food in</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36,'B','In ciliated protozoans (e.g., Paramoecium), the coordinated movement of rows of cilia causes the water laden with food to be steered into the gullet, which opens to the outside of the cell surface.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-num">Q37 of 65</div>
+                <div class="question-text">Plasmodium (malarial parasite) belongs to which group of Protozoans?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Amoeboid protozoans</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Flagellated protozoans</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Ciliated protozoans</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Sporozoans</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37,'D','Plasmodium is the most notorious sporozoan — it causes malaria and has an infectious spore-like stage in its life cycle. Sporozoans include diverse organisms with this characteristic spore-like life cycle stage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 4: KINGDOM FUNGI
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 2.3 Kingdom Fungi</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-num">Q38 of 65</div>
+                <div class="question-text">With the exception of yeasts, fungi are:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Unicellular and motile</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Filamentous</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Prokaryotic and colonial</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Autotrophic and coenocytic</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38,'B','With the exception of yeasts which are unicellular, fungi are filamentous. Their bodies consist of long, slender thread-like structures called hyphae. The network of hyphae is known as mycelium.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-num">Q39 of 65</div>
+                <div class="question-text">Hyphae that are continuous tubes filled with multinucleated cytoplasm are called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Septate hyphae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Coenocytic hyphae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Conidiophores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Basidiocarps</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39,'B','Some hyphae are continuous tubes filled with multinucleated cytoplasm — these are called coenocytic hyphae. Others have septae or cross walls in their hyphae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-num">Q40 of 65</div>
+                <div class="question-text">The cell walls of fungi are composed of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Cellulose and pectin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Silica and polysaccharides</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Chitin and polysaccharides</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Peptidoglycan and amino acids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40,'C','The cell walls of fungi are composed of chitin and polysaccharides. This chitin composition is what differentiates them from plants (which have cellulosic walls) and was one reason for creating a separate Kingdom Fungi.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-num">Q41 of 65</div>
+                <div class="question-text">What are the three steps of the sexual cycle in fungi, in the correct sequence?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Karyogamy → Plasmogamy → Meiosis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Meiosis → Plasmogamy → Karyogamy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Plasmogamy → Karyogamy → Meiosis in zygote</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Plasmogamy → Meiosis → Karyogamy</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41,'C','The three steps of the sexual cycle are: (i) Plasmogamy — fusion of protoplasms between two motile or non-motile gametes; (ii) Karyogamy — fusion of two nuclei; (iii) Meiosis in the zygote resulting in haploid spores.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-num">Q42 of 65</div>
+                <div class="question-text">In ascomycetes and basidiomycetes, an intervening stage with two nuclei per cell (n+n) is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Diplophase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Dikaryon / Dikaryophase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Haplophase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Plasmogamic phase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42,'B','In ascomycetes and basidiomycetes, an intervening dikaryotic stage (n+n, i.e., two nuclei per cell) occurs. Such a condition is called a dikaryon and the phase is called dikaryophase of fungus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-num">Q43 of 65</div>
+                <div class="question-text">Members of Phycomycetes are characterised by mycelium that is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Branched and septate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Aseptate and coenocytic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Branched but non-coenocytic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Unbranched and unicellular</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43,'B','Phycomycetes mycelium is aseptate and coenocytic. Asexual reproduction takes place by zoospores (motile) or by aplanospores (non-motile), endogenously produced in a sporangium.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-num">Q44 of 65</div>
+                <div class="question-text">Albugo, a member of Phycomycetes, is a parasitic fungus found on which plant?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Wheat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Rice</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Mustard</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Sugarcane</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44,'C','Albugo is the parasitic fungi on mustard. Other examples of Phycomycetes include Mucor and Rhizopus (the bread mould).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-num">Q45 of 65</div>
+                <div class="question-text">Ascomycetes are commonly known as sac-fungi. Their sexual spores are called ascospores, which are produced endogenously in sac-like structures called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Basidia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Conidiophores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Asci</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Sporangia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45,'C','Sexual spores (ascospores) of Ascomycetes are produced endogenously in sac-like asci (singular: ascus). These asci are arranged in different types of fruiting bodies called ascocarps.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-num">Q46 of 65</div>
+                <div class="question-text">Which Ascomycete is used extensively in biochemical and genetic work?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Aspergillus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Saccharomyces</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Claviceps</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Neurospora</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46,'D','Neurospora is used extensively in biochemical and genetic work. Other ascomycetes include Aspergillus, Claviceps, as well as morels and truffles which are edible and considered delicacies.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-num">Q47 of 65</div>
+                <div class="question-text">In Basidiomycetes, how is plasmogamy achieved (given that sex organs are absent)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) By fusion of two motile zoospores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) By fusion of two vegetative or somatic cells of different strains</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) By fusion of ascospores produced in asci</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) By direct karyogamy without plasmogamy</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47,'B','In Basidiomycetes, sex organs are absent, but plasmogamy is brought about by fusion of two vegetative or somatic cells of different strains or genotypes. The resultant structure is dikaryotic, ultimately giving rise to a basidium.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-num">Q48 of 65</div>
+                <div class="question-text">How many basidiospores are produced on each basidium after karyogamy and meiosis in Basidiomycetes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Two</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Four</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Eight</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Sixteen</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48,'B','Karyogamy and meiosis take place in the basidium, producing four basidiospores. These basidiospores are exogenously produced on the basidium (pl.: basidia).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-num">Q49 of 65</div>
+                <div class="question-text">Deuteromycetes are commonly known as 'imperfect fungi' because:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Their mycelium is not well-developed</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Only the asexual or vegetative phases of these fungi are known</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) They lack cell walls entirely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) They cannot form spores of any kind</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49,'B','Deuteromycetes are called imperfect fungi because only the asexual or vegetative phases are known. When sexual forms were discovered, they were moved to the appropriate class (Ascomycetes or Basidiomycetes).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-num">Q50 of 65</div>
+                <div class="question-text">Which of the following is an example of Deuteromycetes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Agaricus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Alternaria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Mucor</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Penicillium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50,'B','Examples of Deuteromycetes are Alternaria, Colletotrichum and Trichoderma. Agaricus is a Basidiomycete, Mucor is a Phycomycete, and Penicillium is an Ascomycete.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 5: KINGDOM PLANTAE & ANIMALIA
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 2.4 & 2.5 Kingdom Plantae & Kingdom Animalia</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-num">Q51 of 65</div>
+                <div class="question-text">Kingdom Plantae includes all eukaryotic chlorophyll-containing organisms. Which of the following are examples of insectivorous plants mentioned in the textbook?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Cuscuta and Rafflesia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Bladderwort and Venus fly trap</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Rhizopus and Nepenthes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Sundew and Cuscuta</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51,'B','A few members of Plantae are partially heterotrophic — insectivorous plants or parasites. Bladderwort and Venus fly trap are examples of insectivorous plants; Cuscuta is a parasite.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-num">Q52 of 65</div>
+                <div class="question-text">The phenomenon where diploid sporophytic and haploid gametophytic phases alternate in the life cycle of plants is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Metagenesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Alternation of generation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Parthenogenesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Heteromorphic generation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52,'B','The life cycle of plants has two distinct phases — the diploid sporophytic and the haploid gametophytic — that alternate with each other. This phenomenon is called alternation of generation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-num">Q53 of 65</div>
+                <div class="question-text">Animals in Kingdom Animalia store food reserves as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Starch and oil</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Glycogen or fat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Glucose and protein</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Cellulose and lipids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53,'B','Animals (Kingdom Animalia) digest food in an internal cavity and store food reserves as glycogen or fat. Their mode of nutrition is holozoic — by ingestion of food.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-num">Q54 of 65</div>
+                <div class="question-text">The mode of nutrition in Kingdom Animalia is described as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Saprophytic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Parasitic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Holozoic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Chemosynthetic</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54,'C','The mode of nutrition in Kingdom Animalia is holozoic — by ingestion of food. They directly or indirectly depend on plants for food.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 6: VIRUSES, VIROIDS, PRIONS & LICHENS
+    ═══════════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 2.6 Viruses, Viroids, Prions and Lichens</h3>
+        <div class="section-inner">
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-num">Q55 of 65</div>
+                <div class="question-text">Who recognised certain microbes as the causal organism of the mosaic disease of tobacco in 1892?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) M.W. Beijerinek</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) W.M. Stanley</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Dmitri Ivanowsky</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) T.O. Diener</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55,'C','Dmitri Ivanowsky (1892) recognised certain microbes as the causal organism of the mosaic disease of tobacco. These were found to be smaller than bacteria because they passed through bacteria-proof filters.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-num">Q56 of 65</div>
+                <div class="question-text">M.W. Beijerinek (1898) named the new pathogen "virus" and called the infectious extract from tobacco plants:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Contagium vivum fluidum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Nucleoprotein complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Venenum biologicum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Spiritus infector</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56,'A','M.W. Beijerinek (1898) demonstrated that extract of infected tobacco plants could cause infection in healthy plants and named the new pathogen "virus" and called the fluid Contagium vivum fluidum (infectious living fluid).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-num">Q57 of 65</div>
+                <div class="question-text">W.M. Stanley (1935) showed that viruses could be crystallised. What do these crystals consist largely of?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Nucleic acids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Carbohydrates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Lipids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Proteins</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57,'D','W.M. Stanley (1935) showed that viruses could be crystallised and crystals consist largely of proteins. Viruses are inert outside their specific host cell and are obligate parasites.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-num">Q58 of 65</div>
+                <div class="question-text">Which statement about viral genetic material is CORRECT as per the textbook?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) All viruses contain both RNA and DNA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) No virus contains both RNA and DNA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Plant viruses always have double-stranded DNA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Animal viruses always have single-stranded RNA</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58,'B','No virus contains both RNA and DNA. In general, viruses that infect plants have single-stranded RNA; viruses that infect animals have either single or double stranded RNA or double stranded DNA. Bacteriophages are usually double stranded DNA viruses.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-num">Q59 of 65</div>
+                <div class="question-text">The protein coat of a virus is called the capsid, which is made of small subunits called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Capsomeres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Nucleotides</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Prions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Virions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59,'A','The protein coat called capsid is made of small subunits called capsomeres, which protect the nucleic acid. These capsomeres are arranged in helical or polyhedral geometric forms.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-num">Q60 of 65</div>
+                <div class="question-text">Which of the following is a plant disease symptom caused by viruses?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Powdery mildew on leaves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Mosaic formation, leaf rolling and curling</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Root rot and wilt</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Crown gall and leaf spot</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60,'B','In plants, viral diseases produce symptoms such as mosaic formation, leaf rolling and curling, yellowing and vein clearing, dwarfing and stunted growth.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-num">Q61 of 65</div>
+                <div class="question-text">Viroids were discovered by T.O. Diener in 1971. Which disease did the first-discovered viroid cause?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Tobacco mosaic disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Potato spindle tuber disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Citrus canker</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Wheat rust</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61,'B','In 1971, T.O. Diener discovered a new infectious agent smaller than viruses that caused potato spindle tuber disease. It was found to be a free RNA lacking the protein coat — hence the name viroid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-num">Q62 of 65</div>
+                <div class="question-text">How do viroids differ fundamentally from viruses?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Viroids have DNA; viruses have RNA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Viroids lack the protein coat (capsid) found in viruses; they are free RNA of low molecular weight</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Viroids are larger than viruses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Viroids can replicate outside cells; viruses cannot</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62,'B','Viroids are free RNA; they lack the protein coat (capsid) that is found in viruses. The RNA of the viroid was of low molecular weight. They are also smaller than viruses.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-num">Q63 of 65</div>
+                <div class="question-text">Prions are infectious agents that consist of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Naked RNA fragments of low molecular weight</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) DNA enclosed in a protein capsid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Abnormally folded protein, similar in size to viruses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Lipid-enveloped double-stranded DNA</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63,'C','Prions are infectious agents consisting of abnormally folded protein. The agent was similar in size to viruses. They cause infectious neurological diseases.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-num">Q64 of 65</div>
+                <div class="question-text">Bovine Spongiform Encephalopathy (BSE), commonly known as 'mad cow disease,' is caused by prions. Its analogous variant in humans is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Kuru disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Creutzfeldt–Jakob disease (CJD)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Alzheimer's disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Parkinson's disease</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64,'B','The most notable prion diseases are bovine spongiform encephalopathy (BSE — mad cow disease in cattle) and its analogous variant Creutzfeldt–Jakob disease (CJD) in humans.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-num">Q65 of 65</div>
+                <div class="question-text">In Lichens, the algal component is called the phycobiont and the fungal component is called the mycobiont. Which of the following CORRECTLY describes their roles?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Algae provide shelter; fungi prepare food</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Algae prepare food (autotrophic); fungi provide shelter and absorb mineral nutrients and water (heterotrophic)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Both algae and fungi prepare food independently</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Fungi prepare food; algae provide mineral nutrients</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65,'B','In Lichens: the phycobiont (algae) is autotrophic and prepares food for the fungi; the mycobiont (fungi) is heterotrophic and provides shelter and absorbs mineral nutrients and water for the algae. Lichens are also very good pollution indicators — they do not grow in polluted areas.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<!-- ── FLOATING SCORE DASHBOARD ── -->
+<div class="score-dashboard" id="floating-score">
+    <h4>NEET Live Tracker</h4>
+    <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 65</span></div>
+    <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color:#6fcf97;">0</span></div>
+    <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color:#eb8c8c;">0</span></div>
+    <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+</div>
+
+<footer>
+    &copy; Copyright 2026. All Rights Reserved. &nbsp;|&nbsp; interACTIVE EDUCATION System Portfolio &nbsp;|&nbsp; Dr. Shobhit Saxena &nbsp;|&nbsp; Content adapted line-by-line from NCERT Class 11 Biology, Chapter 2 — Biological Classification.
+</footer>
+
+<script>
+    const TOTAL_QUESTIONS = 65;
+    let attempted = 0, correct = 0, incorrect = 0;
+
+    function updateDashboard() {
+        document.getElementById('stat-attempted').textContent = attempted + ' / ' + TOTAL_QUESTIONS;
+        document.getElementById('stat-correct').textContent = correct;
+        document.getElementById('stat-incorrect').textContent = incorrect;
+        const net = (correct * 4) - (incorrect * 1);
+        document.getElementById('stat-score').textContent = (net >= 0 ? '+' : '') + net + ' M';
+        document.getElementById('stat-score').style.color = net >= 0 ? '#f4a261' : '#eb8c8c';
+
+        if (attempted === TOTAL_QUESTIONS) showResultBanner();
+    }
+
+    function showResultBanner() {
+        const net = (correct * 4) - (incorrect * 1);
+        const max = TOTAL_QUESTIONS * 4;
+        const pct = Math.round((net / max) * 100);
+        let grade = pct >= 85 ? '🏆 Excellent! NEET Ready.' : pct >= 65 ? '✅ Good. Revise weak areas.' : pct >= 40 ? '📖 Fair. More revision needed.' : '⚠️ Needs intensive revision.';
+        const banner = document.getElementById('result-banner');
+        document.getElementById('result-text').textContent =
+            'Score: ' + net + ' / ' + max + ' marks (' + pct + '%) | Correct: ' + correct + ' | Incorrect: ' + incorrect + ' | ' + grade;
+        banner.style.display = 'block';
+        banner.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function checkAnswer(qNum, correctLetter, explanation) {
+        const block = document.getElementById('qblock-' + qNum);
+        const radios = block.querySelectorAll('input[type="radio"]');
+        const submitBtn = block.querySelector('.submit-btn');
+        const feedback = document.getElementById('feedback-' + qNum);
+        const optionItems = block.querySelectorAll('.option-item');
+
+        // Check if already locked
+        if (submitBtn.disabled) return;
+
+        // Get selected value
+        let selected = null;
+        radios.forEach(r => { if (r.checked) selected = r.value; });
+
+        if (!selected) {
+            feedback.className = 'feedback-message incorrect-fb';
+            feedback.innerHTML = '<strong>⚠️ Please select an option before submitting.</strong>';
+            return;
+        }
+
+        // Lock block
+        radios.forEach(r => r.disabled = true);
+        submitBtn.disabled = true;
+        block.classList.add('locked');
+        attempted++;
+
+        // Apply visual states to options
+        optionItems.forEach(item => {
+            const radio = item.querySelector('input');
+            if (radio.value === correctLetter) {
+                item.classList.add('correct-answer');
+            } else if (radio.value === selected && selected !== correctLetter) {
+                item.classList.add('wrong-answer');
+            }
+        });
+
+        // Show feedback
+        if (selected === correctLetter) {
+            correct++;
+            feedback.className = 'feedback-message correct-fb';
+            feedback.innerHTML = '<strong>✓ Correct! (+4 Marks)</strong> ' + explanation;
+        } else {
+            incorrect++;
+            const letterMap = {A:'A',B:'B',C:'C',D:'D'};
+            feedback.className = 'feedback-message incorrect-fb';
+            feedback.innerHTML = '<strong>✗ Incorrect. (−1 Mark)</strong> The correct answer is <strong>Option ' + correctLetter + '</strong>. ' + explanation;
+        }
+
+        updateDashboard();
+    }
+</script>
+</body>
+</html>

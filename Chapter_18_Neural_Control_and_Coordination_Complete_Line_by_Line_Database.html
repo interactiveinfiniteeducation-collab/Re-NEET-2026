@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Neural Control and Coordination Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e; /* Deep forest green */
+            --accent-color: #00a896; /* Teal accent */
+            --bg-color: #f4f7f6;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --correct-color: #27ae60;
+            --incorrect-color: #cb4335;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0f2e24);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-container {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transition: border 0.3s ease, background-color 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #1a252f;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .option-item {
+            padding: 0.6rem 1rem;
+            border: 1px solid #dcdde1;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f8f9fa;
+            border-color: #bdc3c7;
+        }
+
+        .option-item label {
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-item input[type="radio"] {
+            transform: scale(1.1);
+            accent-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #008f80;
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        /* Live Score Tracker Dashboard */
+        .score-dashboard {
+            position: fixed;
+            right: 20px;
+            top: 120px;
+            width: 220px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.4rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 2px dashed #ddd;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        #stat-score {
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #0f2e24;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 1280px) {
+            .score-dashboard {
+                position: sticky;
+                top: 0;
+                width: 100%;
+                right: 0;
+                margin-bottom: 1.5rem;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                border-radius: 0;
+                border: none;
+                border-bottom: 3px solid var(--primary-color);
+                padding: 0.8rem;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+            .score-dashboard h4 {
+                margin-bottom: 0;
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                gap: 5px;
+            }
+            .score-total {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.6rem; }
+            .score-dashboard { flex-direction: column; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.1rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 18: Neural Control and Coordination — Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive High-Yield Line-by-Line Review</h3>
+            <p>Every conceptual assertion and detail within the text has been systematically transformed into a highly focused question block. Real-time immediate micro-evaluation applies a standard premium competitive scheme: <strong>+4 Marks</strong> for clean correctness and <strong>-1 Mark</strong> for structural errors.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.0 Introduction & Homeostasis Concepts</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Which of the following is defined by the text as the process through which two or more organs interact and complement the functions of one another?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Integration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Coordination</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Homeostasis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Synchronisation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'As per line 11, coordination is explicitly defined as the process through which two or more organs interact and complement the functions of one another.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. During periods of increased physical exercise, which physiological parameters increase as a direct necessity of heightened oxygen demand?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Rate of respiration only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Heartbeat rate only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Respiration rate, heart beat, and blood flow volume via blood vessels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Neurosecretory release and gastrointestinal motility</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'Line 13 states that the increased supply of oxygen necessitates an increase in the rate of respiration, heart beat and increased blood flow via blood vessels.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. When physical exercise is stopped, which specific group of organs is explicitly mentioned by the text as gradually returning to their normal conditions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Muscles, bones, and skin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Nerves, lungs, heart, and kidney</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Liver, pancreas, and spleen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Stomach, duodenum, and cerebral cortex</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'Line 14 explicitly notes: \'When physical exercise is stopped, the activities of nerves, lungs, heart and kidney gradually return to their normal conditions.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Complete the structural and functional interplay based on line 16: The neural system and the ________ system jointly coordinate and integrate all activities of the organs.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Excretory</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Cardiovascular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Endocrine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Lymphatic</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'According to line 16, the neural system and the endocrine system jointly coordinate and integrate all activities.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Match the nature of coordination provided by the two systems: The neural system provides an organized network of ________ connections for a quick coordination, whereas the endocrine system provides ________ integration through hormones.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) chemical; point-to-point</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) point-to-point; chemical</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) diffuse; localized</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) mechanical; thermal</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'Lines 18 and 19 establish that the neural system provides point-to-point connections for quick coordination, while the endocrine system provides chemical integration.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.1 Neural System (Comparative Analysis)</h3>
+            
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. What are the three highly specialized functional capacities assigned to neurons across all animals as stated in line 25?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Phagocytose, degrade, and excrete stimuli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Secretion, polarization, and active pumping</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Detect, receive, and transmit different kinds of stimuli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Synthesize, modify, and pack hormones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'C', 'Line 25 explicitly highlights that neurons are highly specialized cells which can detect, receive and transmit different kinds of stimuli.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. The neural organization is described as very simple in lower invertebrates. Which organism is singled out by the text as having a neural system composed simply of a 'network of neurons'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Pila</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Hydra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Pheretima</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Periplaneta</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'B', 'Line 26 states that the neural organization is very simple in lower invertebrates; for example, in Hydra it is composed of a network of neurons.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. According to line 27, how is the neural system better organized in insects compared to simpler lower invertebrates?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) It contains a well-formed myelin sheath and nodes of Ranvier.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) A brain is present along with a number of ganglia and neural tissues.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) It functions purely via chemical hormones without electrical pathways.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) It completely lacks a network configuration.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'Line 27 notes that the neural system is better organized in insects, where a brain is present along with a number of ganglia and neural tissues.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.2 Human Neural System Anatomy</h3>
+            
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. The site of information processing and control within the human neural system belongs explicitly to:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) The Peripheral Neural System (PNS)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) The Central Neural System (CNS)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) The Autonomic Neural System exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Visceral nerve plexuses</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'B', 'Lines 31 and 34 confirm that the CNS includes the brain and the spinal cord and is the site of information processing and control.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. The Peripheral Neural System (PNS) is anatomically composed of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Cranial meninges and cerebral cortex areas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) All the nerves of the body associated with the CNS (brain and spinal cord)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Only the sympathetic and parasympathetic trunks</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) The brainstem and cerebral aqueduct tract</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'B', 'Line 35 explicitly defines the PNS as comprising all the nerves of the body associated with the CNS (brain and spinal cord).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Differentiate between PNS nerve fibers: Which fibers transmit impulses from tissues/organs to the CNS?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Efferent fibres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Somatic motor fibres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Afferent fibres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Autonomic pathways</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'C', 'Line 40 explicitly specifies that the afferent nerve fibres transmit impulses from tissues/organs to the CNS.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. Efferent nerve fibers are functional for carrying which specific type of impulses according to line 40?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Inward sensory impulses from localized somatic regions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Regulatory impulses from the CNS to the concerned peripheral tissues/organs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Primary afferent visual stimulation currents</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Non-polarized baseline homeostatic measurements</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'B', 'Line 40 clarifies that efferent fibres transmit regulatory impulses from the CNS to the concerned peripheral tissues/organs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Contrast the destinations of the Somatic and Autonomic Neural Systems: The somatic system relays impulses from the CNS to ________, whereas the autonomic system transmits impulses from the CNS to ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) involuntary organs; skeletal muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) cerebral cortex; spinal cord nerves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) skeletal muscles; involuntary organs and smooth muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) gray matter; white matter</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'C', 'Line 42 states that the somatic neural system relays impulses from the CNS to skeletal muscles while the autonomic neural system transmits impulses from the CNS to the involuntary organs and smooth muscles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. What are the two constituent classifications of the Autonomic Neural System mentioned in line 43?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Somatic and Visceral systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Afferent and Efferent divisions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Sympathetic and Parasympathetic neural systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Central and Peripheral subdivisions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'C', 'Line 43 specifies: \'The autonomic neural system is further classified into sympathetic neural system and parasympathetic neural system.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Read line 44 carefully. The visceral nervous system is explicitly defined as a part of the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Central nervous system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Peripheral nervous system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Brain stem architecture exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Non-neuronal connective matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'B', 'Line 44 clarifies: \'Visceral nervous system is the part of the peripheral nervous system that comprises the whole complex of nerves, fibres, ganglia, and plexuses...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.3 Neuron Cytology & Structural Types</h3>
+            
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Line 47 mentions that a neuron is a microscopic structure composed of three major parts. What are they?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Nucleus, Cyton, and Synapse</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Cell body, dendrites, and axon</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Myelin sheath, Schwann cells, and Nodes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Pre-synaptic membrane, cleft, and post-synaptic membrane</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'Line 47 explicitly names the three major parts as cell body, dendrites, and axon.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. What unique granular bodies are found within the cytoplasm of a neuron\'s cell body along with typical cell organelles?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Tigroid canaliculi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Synaptic vesicles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Nissl\'s granules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Corpora quadrigemina bodies</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'C', 'Line 48 notes: \'The cell body contains cytoplasm with typical cell organelles and certain granular bodies called Nissl\'s granules.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. Based on lines 49 and 63, what structural feature defines dendrites and determines their impulse-conduction direction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Long unbranched single fibers; transmit away from the cell body</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Short fibers which branch repeatedly and project out of the cell body; transmit impulses towards the cell body</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Bulb-like structure terminals; release neurotransmitters into the cleft</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Convoluted axonal segments; maintain high concentrations of sodium inside</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'B', 'Lines 49 and 63 explain that dendrites are short fibers branching repeatedly, containing Nissl\'s granules, and transmitting impulses towards the cell body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. At the distal end of an axon, each individual branch terminates as a bulb-like structure called a ________ which contains synaptic vesicles filled with ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) node of Ranvier; ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) receptor; proteins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) synaptic knob; neurotransmitters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) ganglionic mass; grey matter</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'Line 65 describes that each branch terminates as a bulb-like structure called a synaptic knob which possesses synaptic vesicles containing chemicals called neurotransmitters.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. What directionality rule does line 66 establish for axon impulse conduction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Towards the cell body from a receptor site</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Alternating between bidirectional flows based on intensity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Away from the cell body to a synapse or to a neuro-muscular junction</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Purely inward through the cerebral aqueduct</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'C', 'Line 66 states that axons transmit nerve impulses away from the cell body to a synapse or to a neuro-muscular junction.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Match the neuron types with their accurate physiological anatomical locations from line 67:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Multipolar &rarr; Embryonic stage; Bipolar &rarr; Cerebral Cortex; Unipolar &rarr; Retina</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Multipolar &rarr; Retina; Bipolar &rarr; Embryonic stage; Unipolar &rarr; Cerebral Cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Multipolar &rarr; Cerebral cortex; Bipolar &rarr; Retina of eye; Unipolar &rarr; Embryonic stage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Multipolar &rarr; Autonomous system; Bipolar &rarr; Spinal nerves; Unipolar &rarr; Cranial nerves</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'C', 'Line 67 establishes: Multipolar in the cerebral cortex, Bipolar in the retina of the eye, and Unipolar usually in the embryonic stage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. What specific anatomical cell type is responsible for producing the myelin sheath around myelinated nerve fibers?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Astrocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Nissl cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Schwann cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Neurosecretory cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'C', 'Line 69 defines that myelinated nerve fibres are enveloped with Schwann cells, which form a myelin sheath around the axon.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Line 70 defines the 'nodes of Ranvier' as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) The junctional spaces between a pre-synaptic and post-synaptic cell</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) The gaps between two adjacent myelin sheaths</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Branches projecting directly out from the primary cyton</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Channels inside the cerebral cortex gray matter</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'Line 70 notes: \'The gaps between two adjacent myelin sheaths are called nodes of Ranvier.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. Where are myelinated nerve fibers primarily found, versus where unmyelinated nerve fibers are commonly distributed?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Myelinated &rarr; Embryonic tissue; Unmyelinated &rarr; Retina</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Myelinated &rarr; Cerebral cortex; Unmyelinated &rarr; Optic tract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Myelinated &rarr; Spinal and cranial nerves; Unmyelinated &rarr; Autonomous and somatic neural systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Myelinated &rarr; Limbic system; Unmyelinated &rarr; Hypothalamus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'C', 'Lines 71 and 72 clearly state that myelinated fibers are found in spinal and cranial nerves, whereas unmyelinated fibers are in autonomous and somatic systems.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.3.1 Generation and Conduction of Nerve Impulse</h3>
+            
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Why are neurons characterized as 'excitable cells' in line 75?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Because they can divide rapidly during development</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Because their membranes are in a polarised state</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Because they have large amounts of Nissl\'s granules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Because they actively produce hypothalamic hormones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'B', 'Line 75 explicitly establishes: \'Neurons are excitable cells because their membranes are in a polarised state.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. When a neuron is resting (not conducting any impulse), what are the permeability traits of its axonal membrane?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Permeable to Na+ and completely impermeable to K+</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Comparatively more permeable to potassium ions (K+) and nearly impermeable to sodium ions (Na+)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Equally permeable to both sodium and potassium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Freely permeable to negatively charged proteins</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'Line 78 states that when a neuron is resting, the axonal membrane is comparatively more permeable to potassium ions (K+) and nearly impermeable to sodium ions (Na+).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. Regarding the internal axoplasm of a resting axon, describe the relative concentrations of ions and proteins as per line 80:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) High Na+, low K+, and low negatively charged proteins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Low Na+, low K+, and high concentration of calcium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) High concentration of K+ and negatively charged proteins, and low concentration of Na+</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Absence of any ionic gradients</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'C', 'Line 80 clarifies that consequently, the axoplasm inside the axon contains high concentration of K+ and negatively charged proteins and low concentration of Na+.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. The ionic concentration gradients across the resting neural membrane are actively maintained by the sodium-potassium pump. What is its exact stoichiometric transport ratio?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) 2 Na+ outwards for 3 K+ inwards</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) 3 Na+ outwards for 2 K+ into the cell</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) 3 Na+ into the cell for 3 K+ outwards</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) 1 Na+ outwards for 2 K+ into the cell</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'Line 82 dictates that the sodium-potassium pump transports 3 Na+ outwards for 2 K+ into the cell.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. Due to the action of the active transport pumps and resting permeability traits, what are the net surface charges of a polarized resting membrane?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Outer surface is negative, inner surface is positive</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Both outer and inner surfaces possess a net positive charge</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Outer surface possesses a positive charge while its inner surface becomes negatively charged</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) The charges change randomly second-by-second</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'Lines 83 and 120 note that the outer surface of the axonal membrane possesses a positive charge while its inner surface becomes negatively charged and therefore is polarised.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. What term is used to describe the electrical potential difference measured across the resting plasma membrane?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Action potential</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Synaptic threshold</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Resting potential</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Spike discharge gradient</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'C', 'Line 120 explicitly notes: \'The electrical potential difference across the resting plasma membrane is called as the resting potential.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. When a mechanical or chemical stimulus is applied at site A of a polarized membrane, what immediate change occurs to its permeability status?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) It becomes completely impermeable to all ions.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) The membrane at the site A becomes freely permeable to Na+.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) It selective allows exit of negatively charged proteins.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) It restricts K+ movement completely while maintaining resting values.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'Line 123 specifies: \'the membrane at the site A becomes freely permeable to Na+. This leads to a rapid influx of Na...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. The rapid influx of sodium ions (Na+) at the point of stimulation directly causes:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Hyper-polarization of the inner core</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Reversal of polarity at that site (outer surface becomes negative, inner side positive)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Rapid degradation of the underlying myelin sheaths</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Immediate expulsion of neurotransmitter vesicles into the axoplasm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'B', 'Line 123 details that the rapid influx leads to the reversal of the polarity at that site, i.e., the outer surface becomes negatively charged and the inner side becomes positively charged.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. Complete the definition from line 125: The electrical potential difference across the plasma membrane at the depolarised site A is called the ________, which is in fact termed as a ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) resting potential; local static grade</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) action potential; nerve impulse</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) synaptic potential; neurotransmission loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) threshold current; refractory block</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'Line 125 states: \'The electrical potential difference across the plasma membrane at the site A is called the action potential, which is in fact termed as a nerve impulse.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. During impulse conduction along the axon, how does current flow to complete the circuit between a depolarized site A and an adjacent resting site B?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) On the inner surface from B to A, on the outer surface from A to B</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Flows purely on the outside surface through Node of Ranvier links</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) On the inner surface current flows from site A to site B; on the outer surface current flows from site B to site A</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Directly across the synaptic cleft via chemical intermediaries</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'C', 'Line 127 highlights that a current flows on the inner surface from site A to site B. On the outer surface current flows from site B to site A to complete the circuit.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. What phenomenon is directly responsible for restoring the resting potential of the neural membrane after excitation?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Continuous influx of sodium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Fusion of synaptic vesicles to the localized membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) K+ diffuses outside the membrane within a fraction of a second</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Phagocytic clearance of neurotransmitters from the axoplasm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'C', 'Line 130 states that the rise in Na+ permeability is short lived and is quickly followed by K+ diffusing outside the membrane, which restores the resting potential.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.3.2 Synaptic Transmission Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. A synapse is structurally formed by the membranes of which two components?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Cyton and dendrites of the same cell</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) A pre-synaptic neuron and a post-synaptic neuron</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Schwann cell membrane and myelin layers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Dura mater and pia mater coats</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'B', 'Line 136 establishes: \'A synapse is formed by the membranes of a pre-synaptic neuron and a post-synaptic neuron...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Which of the following statements is completely true regarding electrical synapses versus chemical synapses based on lines 138-142?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Electrical synapses are highly common in our system and slower than chemical ones.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Electrical synapses require fluid-filled spaces called synaptic clefts.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Impulse transmission across an electrical synapse is always faster than across a chemical synapse, but they are rare in our system.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Chemical synapses allow direct structural current flow across gap interfaces.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'C', 'Lines 141 and 142 clearly state that transmission across electrical synapses is always faster than chemical synapses, and electrical synapses are rare in our system.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. At a chemical synapse, what specific anatomical entity separates the membranes of the pre- and post-synaptic neurons?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Corpus callosum tract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) A fluid-filled space called synaptic cleft</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Dense clusters of Nissl granules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Cerebral aqueduct lining</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'B', 'Line 143 states that at a chemical synapse, the membranes of the pre- and post-synaptic neurons are separated by a fluid-filled space called synaptic cleft.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. What event is directly triggered when an action potential arrives at a chemical synapse\'s axon terminal?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Immediate re-absorption of all potassium ions from the cleft</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) It stimulates movement of synaptic vesicles towards the membrane where they fuse and release neurotransmitters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Sudden inversion of the post-synaptic receptors into the white matter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Rapid thickening of the arachnoid meninx layer</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'Line 146 explains: \'When an impulse arrives at the axon terminal, it stimulates the movement of the synaptic vesicles towards the membrane where they fuse with the plasma membrane and release their neurotransmitters...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Once neurotransmitters are released into the synaptic cleft, where do they bind?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) To Nissl bodies in the axonal cytoplasm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Directly to the Schwann cells of the incoming fiber</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) To specific receptors present on the post-synaptic membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Within the lumen of the cerebral aqueduct</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'C', 'Line 165 states that released neurotransmitters bind to their specific receptors, present on the post-synaptic membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. What is the physiological consequence of neurotransmitters binding to their post-synaptic receptors?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Permanent sealing of ion gates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) It opens ion channels allowing ion entry which can generate a new potential (either excitatory or inhibitory)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Destruction of the surrounding dendritic fibers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Selective accumulation of white matter lipids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'Lines 166 and 167 reveal that this binding opens ion channels allowing entry of ions which can generate a new potential that may be either excitatory or inhibitory.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.4 Central Neural System: Brain & Meninges</h3>
+            
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Which of the following is labeled as the 'command and control system' of the human body, governing voluntary movements and homeostasis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) The spinal cord reflex loops</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) The autonomic ganglionic chain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) The brain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) The sympathetic trunks</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'C', 'Line 169 explicitly states that the brain is the central information processing organ of our body, and acts as the \'command and control system\'.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Which complex set of processes is listed by line 171 as processed within the site of the human brain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Cellular filtration and nitrogenous output metrics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Vision, hearing, speech, memory, intelligence, emotions, and thoughts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Segmental peristalsis and active digestion gradients</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Myelin synthesis and Schwann cell mitotic cleavage</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'Line 171 states that the brain is also the site for processing of vision, hearing, speech, memory, intelligence, emotions and thoughts.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Name the cranial meninges layer sequence starting from the outermost layer to the innermost layer in direct contact with brain tissue:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Pia mater &rarr; Arachnoid &rarr; Dura mater</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Dura mater &rarr; Pia mater &rarr; Arachnoid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Dura mater &rarr; Arachnoid &rarr; Pia mater</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Arachnoid &rarr; Dura mater &rarr; Pia mater</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'C', 'Line 172 describes the cranial meninges as consisting of an outer layer called dura mater, a very thin middle layer called arachnoid and an inner layer called pia mater.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. What are the three major structural divisions of the human brain as outlined in line 173?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Cerebrum, Thalamus, and Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Forebrain, midbrain, and hindbrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Gray matter, white matter, and limbic core</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Pons, Cerebellum, and Medulla oblongata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'Line 173 confirms that the brain can be divided into three major parts: (i) forebrain, (ii) midbrain, and (iii) hindbrain.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.4.1 Forebrain Anatomy & Sub-structures</h3>
+            
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Line 194 states that the forebrain consists of three distinct components. What are they?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Pons, Corpora quadrigemina, and Medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Cerebrum, thalamus and hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Hippocampus, amygdala, and cerebral aqueduct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Dura, arachnoid, and pia mater layers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'Line 194 clearly asserts: \'The forebrain consists of cerebrum, thalamus and hypothalamus.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. The left and right cerebral hemispheres are structurally connected by a prominent tract of nerve fibers called the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Corpora quadrigemina</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Cerebral aqueduct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Corpus callosum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Association cortex tract</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'C', 'Line 196 clarifies: \'The hemispheres are connected by a tract of nerve fibres called corpus callosum.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. Why is the cerebral cortex referred to as 'grey matter'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Because it is heavily coated with thick white lipid myelin sheets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Due to high concentration of fluid from the cerebral aqueduct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Because the neuron cell bodies are concentrated here, giving it a greyish appearance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Because it completely lacks any motor or sensory nerve fibers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'C', 'Lines 198 and 199 confirm that the cerebral cortex is referred to as grey matter because the neuron cell bodies are concentrated here, giving the colour.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. What are 'association areas' within the cerebral cortex, and what functions are they responsible for?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Purely motor zones; regulating structural voluntary bone movement</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Regions neither clearly sensory nor motor; responsible for complex functions like intersensory associations, memory and communication</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Inner tracts of the white matter; speeding up saltatory neural signals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Secretory cells; creating the hypothalamic trophic hormones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'Lines 200 and 201 state that regions that are neither clearly sensory nor motor are called association areas and are responsible for intersensory associations, memory, and communication.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Why does the inner part of the cerebral hemisphere present an opaque white appearance (termed white matter)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Because it consists exclusively of unpigmented cyton cell bodies</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Due to high concentration of non-myelinated somatic receptors</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Because the fibers of the tracts are covered with the myelin sheath</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) It is due to calcification in late embryonic stages</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'C', 'Line 202 and 203 establish that fibres of the tracts are covered with the myelin sheath, which give an opaque white appearance, hence called white matter.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. Which structure acts as a major coordinating center for sensory and motor signaling, around which the cerebrum wraps?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Thalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Hippocampus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Pons Varolii</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'B', 'Line 204 notes that the cerebrum wraps around a structure called thalamus, which is a major coordinating centre for sensory and motor signaling.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. The centers controlling body temperature, urge for eating, and urge for drinking are located within the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Cerebellum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Association cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Medulla oblongata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'C', 'Line 206 states that the hypothalamus contains a number of centres which control body temperature, urge for eating and drinking.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. What structural components combine to form the limbic lobe or limbic system?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Pons, medulla, and the spinal nerve trunks</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Inner parts of cerebral hemispheres and a group of associated deep structures like amygdala, hippocampus, etc.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Thalamus and the four round lobes of the midbrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Dura mater sheets and the cerebral aqueduct channel</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'Line 208 clarifies that the inner parts of cerebral hemispheres and a group of associated deep structures like amygdala, hippocampus, etc., form the limbic system.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. Along with the hypothalamus, the limbic system is explicitly involved in the regulation of which behaviors?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Fine dynamic motor balance and saltatory pathway metrics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Respiration rate and baseline gastric secretions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Sexual behaviour, expression of emotional reactions (excitement, pleasure, rage, fear), and motivation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Intersensory coordination of cranial signals exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'C', 'Line 209 states that along with the hypothalamus, the limbic system is involved in the regulation of sexual behaviour, expression of emotional reactions, and motivation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">18.4.2 Midbrain & 18.4.3 Hindbrain</h3>
+            
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. Where is the midbrain anatomically located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Between the cerebrum and the corpus callosum tract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) At the very base of the medulla oblongata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Between the thalamus/hypothalamus of the forebrain and pons of the hindbrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) Inside the inner grey matter layer of the cerebellum</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'C', 'Line 211 describes that the midbrain is located between the thalamus/hypothalamus of the forebrain and pons of the hindbrain.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. What is the name of the central canal passage that runs directly through the midbrain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Corpus callosum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Cerebral aqueduct</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Central meningeal sinus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Pons connection tract</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'Line 212 states: \'A canal called the cerebral aqueduct passess through the midbrain.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. The dorsal portion of the midbrain consists mainly of four round swellings (lobes) called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Association areas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Amygdala nuclei</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Corpora quadrigemina</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Cerebellar hemispheres</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'C', 'Line 213 states: \'The dorsal portion of the midbrain consists mainly of four round swellings (lobes) called corpora quadrigemina.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Which structures collectively comprise the human hindbrain as listed in line 215?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Thalamus, hypothalamus, and corpus callosum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Midbrain, cerebral aqueduct, and corpora quadrigemina</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Pons, cerebellum and medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Spinal cord, filum terminale, and autonomic ganglia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'C', 'Line 215 confirms: \'The hindbrain comprises pons, cerebellum and medulla (also called the medulla oblongata).\推广')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. What is the structural function of the Pons according to line 216?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) It contains specialized neurosecretory centers releasing hypothalamic factors.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) It consists of fibre tracts that interconnect different regions of the brain.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) It provides a heavily folded surface to squeeze in billions of motor neurons.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) It acts as the master processing zone for auditory inputs.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'Line 216 notes: \'Pons consists of fibre tracts that interconnect different regions of the brain.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. What structural feature characterizes the surface of the cerebellum, and what purpose does it serve?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Completely smooth and un-folded; to speed up electrical surface currents</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Very convoluted surface; to provide additional space for many more neurons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Covered completely by myelin sheaths; to avoid external field interference</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Wrapped directly around the cerebral aqueduct; to monitor fluid pressure</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'Line 217 outlines that the cerebellum has a very convoluted surface in order to provide the additional space for many more neurons.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Which structural part of the brain is directly connected down to the spinal cord?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Cerebrum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Corpus callosum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Thalamus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'C', 'Line 218 clarifies: \'The medulla of the brain is connected to the spinal cord.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. What vital automatic regulatory centers are concentrated inside the medulla oblongata as noted in line 219?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Balance, equilibrium, and voluntary motor memory positioning</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Intersensory association, thoughts, and complex communications</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Centres which control respiration, cardiovascular reflexes and gastric secretions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Thermoregulation, thirst, and neurosecretory metabolic control</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'C', 'Line 219 states: \'The medulla contains centres which control respiration, cardiovascular reflexes and gastric secretions.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Which three distinct major regions of the brain uniquely aggregate to form the 'Brain stem'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Cerebrum, Thalamus, and Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Mid brain, pons, and medulla oblongata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Cerebellum, medulla, and spinal cord</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Forebrain, midbrain, and hindbrain stem core</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'Line 220 states: \'Three major regions make up the brain stem; mid brain, pons and medulla oblongata.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. What is the explicit connectivity function assigned to the brain stem in line 221?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Connecting the left and right hemisphere lobes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Bridging the thalamus directly with the limbic amygdala core</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Brain stem forms the connections between the brain and spinal cord</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Connecting the ear semicircular canals to the grey matter</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'C', 'Line 221 states: \'Brain stem forms the connections between the brain and spinal cord.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Based on the chapter summary (line 238), what unique inputs does the cerebellum integrate?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Hypothalamic hormones and cerebrospinal fluid flow rates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Information received from the semicircular canals of the ear and the auditory system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Long-term semantic memories and emotional speech associations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Purely visceral inputs arriving directly from involuntary organs</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'Line 238 reveals: \'The cerebellum integrates information received from the semicircular canals of the ear and the auditory system.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 65</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: var(--correct-color);">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: var(--incorrect-color);">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook standards.
+    </footer>
+
+    <script>
+        // Track states of each question block dynamically
+        const totalQuestions = 65;
+        const userAnswers = {};
+        
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Prevent double submission of the same block
+            if(userAnswers.hasOwnProperty(qNum)) return;
+            
+            // Look for checked radio
+            const selectedRadio = document.querySelector(`input[name="q${qNum}"]:checked`);
+            if(!selectedRadio) {
+                alert("Please select an option before submitting!");
+                return;
+            }
+            
+            const userChoice = selectedRadio.value;
+            userAnswers[qNum] = userChoice;
+            
+            // Disable all radio buttons and submit button for this block
+            const block = document.getElementById(`qblock-${qNum}`);
+            const radios = block.querySelectorAll(`input[name="q${qNum}"]`);
+            radios.forEach(r => r.disabled = true);
+            block.querySelector('.submit-btn').disabled = true;
+            
+            // Style individual option items sequentially
+            const items = block.querySelectorAll('.option-item');
+            items.forEach(item => {
+                const radioInItem = item.querySelector('input');
+                if(radioInItem.value === correctLetter) {
+                    item.style.borderColor = "#27ae60";
+                    item.style.backgroundColor = "#e8f8f5";
+                    item.style.fontWeight = "bold";
+                }
+                if(radioInItem.value === userChoice && userChoice !== correctLetter) {
+                    item.style.borderColor = "#cb4335";
+                    item.style.backgroundColor = "#feadad";
+                }
+            });
+            
+            // DisplayLocalized localized feedback box
+            const feedbackBox = document.getElementById(`feedback-${qNum}`);
+            feedbackBox.style.display = "block";
+            if(userChoice === correctLetter) {
+                feedbackBox.style.backgroundColor = "#e8f8f5";
+                feedbackBox.style.color = "#117a65";
+                feedbackBox.style.borderLeft = "4px solid #27ae60";
+                feedbackBox.innerHTML = `<strong>CORRECT! (+4 Marks)</strong><br>${explanationText}`;
+            } else {
+                feedbackBox.style.backgroundColor = "#ffdacd";
+                feedbackBox.style.color = "#78281f";
+                feedbackBox.style.borderLeft = "4px solid #cb4335";
+                feedbackBox.innerHTML = `<strong>INCORRECT (-1 Mark)</strong><br>Correct Option: <strong>${correctLetter}</strong><br>${explanationText}`;
+            }
+            
+            // Recalculate full real-time dashboard state
+            calculateMetrics();
+        }
+        
+        function calculateMetrics() {
+            let attempted = Object.keys(userAnswers).length;
+            let correct = 0;
+            let incorrect = 0;
+            
+            // Static lookup table mapping question to correct answer keys
+            const keys = {
+                1:'B', 2:'C', 3:'B', 4:'C', 5:'B', 6:'C', 7:'B', 8:'B', 9:'B', 10:'B',
+                11:'C', 12:'B', 13:'C', 14:'C', 15:'B', 16:'B', 17:'C', 18:'B', 19:'C', 20:'C',
+                21:'C', 22:'C', 23:'B', 24:'C', 25:'B', 26:'B', 27:'C', 28:'B', 29:'C', 30:'C',
+                31:'B', 32:'B', 33:'B', 34:'C', 35:'C', 36:'B', 37:'C', 38:'B', 39:'B', 40:'C',
+                41:'B', 42:'C', 43:'B', 44:'C', 45:'B', 46:'B', 47:'C', 48:'C', 49:'B', 50:'C',
+                51:'B', 52:'C', 53:'B', 54:'C', 55:'C', 56:'B', 57:'C', 58:'C', 59:'B', 60:'B',
+                61:'C', 62:'C', 63:'B', 64:'C', 65:'B'
+            };
+            
+            for(let q in userAnswers) {
+                if(userAnswers[q] === keys[q]) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            }
+            
+            let netScore = (correct * 4) - (incorrect * 1);
+            
+            document.getElementById('stat-attempted').innerText = `${attempted} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-incorrect').innerText = incorrect;
+            document.getElementById('stat-score').innerText = `${netScore} Marks`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Plant Growth and Development Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1e4620; /* Deep Forest Green */
+            --accent-color: #117a65; /* Teal Accent */
+            --bg-light: #f4f6f4;
+            --white: #ffffff;
+            --correct-bg: #e8f8f5;
+            --correct-border: #27ae60;
+            --incorrect-bg: #fdedec;
+            --incorrect-border: #cb4335;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-top: 0.3rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background-color: var(--white);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eaeded;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #e5e8e8;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .option-item {
+            margin-bottom: 0.6rem;
+            border: 1px solid #d5dbdb;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover:not(.locked) {
+            background-color: #f8faf8;
+            border-color: var(--accent-color);
+        }
+
+        .option-item label {
+            display: block;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.1);
+            vertical-align: middle;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            display: none;
+        }
+
+        /* Fixed Tracker Dashboard */
+        .score-dashboard {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            width: 240px;
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 0.6rem;
+            border-bottom: 1px solid #eaeded;
+            padding-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            border-top: 1px solid #eaeded;
+            padding-top: 0.4rem;
+            margin-top: 0.4rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        #stat-score {
+            color: var(--accent-color);
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: var(--white);
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            opacity: 0.9;
+        }
+
+        /* Micro-Interactivity States */
+        .option-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            font-weight: 600;
+        }
+
+        .option-incorrect {
+            background-color: var(--incorrect-bg) !important;
+            border-color: var(--incorrect-border) !important;
+        }
+
+        @media (max-width: 768px) {
+            .score-dashboard {
+                position: static;
+                width: 100%;
+                margin-top: 2rem;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.1rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 13: Plant Growth and Development — Full Continuous Core Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive NEET-Rigor Question Bank</h3>
+            <p>Every conceptual assertion and detail within the text has been systematically isolated into high-yield objective targets. Evaluation is instantaneous upon clicking "Submit Answer". Scoring Scheme: <strong>+4 Marks</strong> for a correct choice and <strong>-1 Mark</strong> for an incorrect attempt.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">1. Introduction & Germination Foundations</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Development in a plant is explicitly defined as the summation of which two fundamental processes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Replication and Cell Division</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Growth and Differentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Elongation and Senescence</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Anabolism and Catabolism</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'As per the opening lines of Chapter 13, development is the sum of two processes: growth and differentiation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. What is identified by the text as the very first prerequisite step in the process of plant growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Zygotic Division</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Epicotyl Elongation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Seed Germination</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Meristematic Activation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'The text states: \'The first step in the process of plant growth is seed germination.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. When environmental conditions are completely unfavorable for growth, what physiological state does a seed enter?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Immediate Necrosis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Permanent Differentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Redifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Suspended growth or rest</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'D', 'In the absence of favorable conditions, seeds enter a period of suspended growth or rest.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">2. Core Characteristics & Indeterminate Nature of Growth</h3>
+            
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. How is growth fundamentally defined at the organ, part, or individual cellular level?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) A temporary reversible change in fresh weight</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) An irreversible permanent increase in size</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Any change driven solely by catabolism</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Purely water absorption without metabolic expense</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'B', 'Growth is defined as an irreversible permanent increase in size of an organ or its parts or even of an individual cell.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Why is the swelling of a piece of wood when placed in water NOT technically categorized as proper biological growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) It happens too rapidly</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) It does not involve active metabolic processes occurring at the expense of energy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Wood lacks cell walls entirely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) It occurs only at low temperatures</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'True growth is accompanied by metabolic processes (anabolic/catabolic) and occurs at the expense of energy, unlike physical swelling/imbibition of dead wood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Plant growth is uniquely characterized as "indeterminate" because of the lifelong capacity for unlimited growth. Which specific tissue confers this ability?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Differentiated Parenchyma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Dead Sclerenchyma fibers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Meristems at certain locations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Mature Xylem Tracheids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'C', 'This unique ability is due to the presence of meristems at certain locations in their body which can divide and self-perpetuate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. The form of growth wherein new cells are always continually being added to the plant body by the persistent activity of meristems is termed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Closed form of growth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Open form of growth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Determinate growth profile</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Non-mitotic addition</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'B', 'The text explicit definition states this is known as the open form of growth.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Which meristems are fundamentally responsible for the primary growth of plants, contributing directly to elongation along the primary axis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Lateral meristems and Cork Cambium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Root apical meristem and Shoot apical meristem</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Interfascicular cambium only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Only differentiated vascular tissues</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'Root apical and shoot apical meristems are responsible for the primary growth of the plants and contribute to axial elongation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. In dicotyledonous plants and gymnosperms, which structural components appear later in life to bring about secondary growth (increase in girth)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Apical hooks and Primary cell walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Lateral meristems, vascular cambium, and cork-cambium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Protoplasmic connections and plasmodesmata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Tracheary elements and cotyledons</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'B', 'Dicotyledons and gymnosperms feature lateral meristems (vascular cambium and cork-cambium) which drive secondary growth.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">3. Growth Measurement Parameters & Phases</h3>
+            
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. At a true cellular level, growth is principally a direct consequence of an increase in the amount of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Secondary cell wall deposition</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Extracellular air spaces</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Protoplasm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Inorganic crystal salts</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'C', 'The text establishes that growth, at a cellular level, is principally a consequence of increase in the amount of protoplasm.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Match the textbook statistics: A single maize root apical meristem can produce ________ new cells per hour, while cells in a watermelon can increase in individual cell size by up to ________ times.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) >5,000 ; 10,000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) >17,500 ; 3,50,000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) >3,50,000 ; 17,500</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) >1,500 ; 50,000</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'B', 'The textbook specifically notes: more than 17,500 new cells per hour for maize, and cell size increase up to 3,50,000 times for watermelon.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. What parameter is standardly utilized to mathematically define the growth rate of a pollen tube?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Cell Number</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Surface Area</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Volume</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Length</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'D', 'The text directly notes: \'the growth of a pollen tube is measured in terms of its length\'.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. How is the physical growth of a standard dorsiventral leaf measured quantitatively?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Increase in surface area</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Absolute cell length</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Translocation index</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Protoplasmic density scaling</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'A', 'According to the text, an increase in surface area denotes the growth in a dorsiventral leaf.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. The three sequential chronological phases of plant growth are explicitly classified as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Mitotic, Meiotic, Senescent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Meristematic, Elongation, Maturation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Dormant, Germinating, Differentiating</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Primary, Secondary, Tertiary</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'B', 'The period of growth is generally divided into three phases, namely, meristematic, elongation and maturation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Which of the following structural descriptions matches the cells found in the meristematic phase of growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Depleted protoplasm with heavily lignified secondary walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Rich in protoplasm, possessing large conspicuous nuclei, with thin, cellulosic primary walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Giant vacuoles spanning 99% of total volume with no plasmodesmata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Completely devoid of any active nuclear structural boundaries</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'B', 'The textbook details that cells in the meristematic phase are rich in protoplasm, possess large conspicuous nuclei, and have primary, thin, cellulosic walls with abundant plasmodesmata.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Increased vacuolation, general cell enlargement, and new cell wall deposition are diagnostic landmarks of cells undergoing which phase?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Meristematic zone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Phase of maturation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Phase of elongation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Phase of senescence</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'C', 'Increased vacuolation, cell enlargement and new cell wall deposition are precise characteristics of the phase of elongation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Cells achieve their maximal absolute dimensions in terms of wall thickening and protoplasmic modifications in which zone?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Meristematic tip region</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Phase of maturation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Initial elongation segment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Distal zone of division</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'Cells of the maturation zone attain their maximal size in terms of wall thickening and protoplasmic modifications.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">4. Mathematical Models of Growth Rates</h3>
+            
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. In arithmetic growth, what happens to the two daughter cells produced following a mitotic division?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Both daughter cells instantly lose their ability to divide</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Both daughter cells continue dividing non-stop exponentially</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Only one continues to divide, while the other differentiates and matures</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) One undergoes apoptosis while the other remains dormant</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'C', 'Arithmetic growth dictates that following mitotic cell division, only one daughter cell continues to divide while the other differentiates and matures.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. Which biological system provides the simplest, classic expression of arithmetic growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) A fertilized zygote dividing up to blastula stage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) A single plant cell isolated in an artificial nutrient suspension culture</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) A root elongating at a constant rate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) A seasonal woody tree canopy expanding its total mass</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'The textbook states: \'The simplest expression of arithmetic growth is exemplified by a root elongating at a constant rate.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. What type of curve is generated when plotting the length of an arithmetically growing organ against time?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Sigmoid curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Linear curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Parabolic decline curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Hyperbolic step curve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'B', 'Arithmetic growth yields a linear curve when length is plotted against time, according to Figure 13.5.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Examine the equation: $L_t = L_0 + rt$. What does the symbol "r" represent here?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Logarithmic efficiency index base</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Protoplasmic reduction parameter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Growth rate / elongation per unit time</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Maximum threshold parameter at time zero</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'C', 'In the formula $L_t = L_0 + rt$, r is explicitly defined as the growth rate or elongation per unit time.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. Why does geometrical growth in a natural system eventually show a slowing down of growth, transitioning into a stationary phase?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Due to limited nutrient supply</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Due to sudden mutation of apical tips</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Due to complete absence of catabolic pathways</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Because cells change their genetic sequence</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'A', 'The text mentions: \'with limited nutrient supply, the growth slows down leading to a stationary phase.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. What specific growth curve shape is characteristically typical of living organisms growing in a natural environment?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Perfectly straight linear ascending curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Bell-shaped normal curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Sigmoid or S-curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Stepwise discontinuous curve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'C', 'A sigmoid curve is a landmark characteristic of a living organism growing in a natural environment.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. In the exponential growth equation $W_1 = W_0 e^{rt}$, what does parameter "r" stand for, and what alternate descriptor is it referred to as?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Absolute mass multiplier; growth index</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Relative growth rate; efficiency index</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Base exponent; differentiation factor</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Intrinsic decay quotient; rest index</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'In this equation, r is the relative growth rate and is also referred to as the efficiency index.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Quantitative comparisons of growth between systems can be made via absolute growth rate and relative growth rate. Define absolute growth rate.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Growth per unit initial mass multiplied by log base</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Total growth expressed only as cell count per hour</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Measurement and comparison of total growth per unit time</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Maximum dimensions achieved at senescent stage</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'C', 'The text states: \'measurement and the comparison of total growth per unit time is called the absolute growth rate.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. Based on textbook Figure 13.7, Leaf A ($5\text{ cm}^2$ initial) and Leaf B ($50\text{ cm}^2$ initial) both grow by $5\text{ cm}^2$ in a given time. Which leaf exhibits a significantly higher relative growth rate?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Leaf B, because its initial size is 10 times larger</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Both have exactly the same relative growth rate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Leaf A, because its proportional increase relative to its initial parameter is much greater</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Neither exhibits relative growth since it is only area data</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'C', 'Leaf A has a 100% relative increase ($5\text{ cm}^2$ on $5\text{ cm}^2$), whereas Leaf B has only a 10% relative increase ($5\text{ cm}^2$ on $50\text{ cm}^2$). Thus, Leaf A is higher.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">5. Physiological Prereqs & Conditions for Growth</h3>
+            
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. How does the specific property of cellular turgidity directly contribute to the growth of plant cells?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) It induces immediate cell death</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) It helps directly in extension growth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) It stops protoplasmic synthesis completely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) It converts primary cellulosic walls to lignin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'The textbook states: \'Turgidity of cells helps in extension growth.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. What precise role does Oxygen play among the essential external environmental conditions for plant growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) It serves as a direct medium for enzymatic pathways</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) It triggers genetic mutations for heterophylly</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) It helps in releasing metabolic energy essential for growth activities</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) It deposits crystals inside primary cell walls</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'C', 'The text confirms: \'Oxygen helps in releasing metabolic energy essential for growth activities.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. What functions do essential elements (macro and micro nutrients) perform during plant growth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) They are required for the synthesis of protoplasm and act as a source of energy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) They only regulate the physical direction of gravity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) They prevent water from entering the vascular tissue</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) They act as synthetic auxins within the Human Urine profile</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'A', 'Nutrients (macro and micro essential elements) are required by plants for the synthesis of protoplasm and act as a source of energy.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">6. Differentiation, Dedifferentiation, & Redifferentiation</h3>
+            
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. The formal act leading to the structural and functional maturation of meristematic cells to perform specific roles is designated as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Plasticity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Differentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Dedifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Vernalisation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'The act leading to maturation of meristem-derived cells to perform specific functions is termed differentiation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. During the specific differentiation of a cell to form a highly optimized tracheary element, what physical events occur?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) It doubles its nuclear DNA and creates plasmodesmata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) The cells lose their protoplasm and develop strong, elastic, lignocellulosic secondary cell walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) It becomes a living parenchymatous cell with thin cellulosic primary wall</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) It immediately transforms into an apical hook</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'To form a tracheary element, cells lose their protoplasm and develop a very strong, elastic, lignocellulosic secondary cell wall to handle extreme water tension.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. The remarkable biological phenomenon wherein living differentiated cells, which had completely lost the capacity to divide, regain that capacity under certain conditions is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Redifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Primary Elongation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Dedifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Apical Dominance</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'C', 'This phenomenon of regaining the lost capacity for active cell division is known as dedifferentiation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. Which of the following pairs represent textbook-verified examples of dedifferentiated meristems/tissues formed from fully mature parenchyma cells?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Root Cap and Epidermis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Interfascicular cambium and cork cambium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Tracheids and Vessel elements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Coleoptile tips and Apical buds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'The text provides: \'formation of meristems - interfascicular cambium and cork cambium from fully differentiated parenchyma cells\' is an example of dedifferentiation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. When dedifferentiated meristems produce cells that once again lose the capacity to divide and mature into specialized forms, the process is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Open Differentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Redifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Primary Division</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Plasmatic Growth</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'When cells from dedifferentiated meristems mature and lose division capacity again, they get redifferentiated.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. What primary factor determines the final structural type of a cell at maturity within plant open differentiation framework?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) The initial size of the zygote</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) The absolute concentration of nitrogen gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) The location/position of the cell within the plant organ</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) The age of the human urine used during isolation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'C', 'The text explicitly outlines: \'The final structure at maturity of a cell/tissue is also determined by the location of the cell within.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Give the positions example from the text: Cells pushed to the periphery mature as ________, while cells positioned away from the root apical meristem tip differentiate as ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Xylem; Phloem</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Epidermis; Root-cap cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Cork; Vascular bundles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Bark; Callus cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'B', 'The text states: \'cells positioned away from root apical meristems differentiate as root-cap cells, while those pushed to the periphery mature as epidermis.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">7. Development Sequence & Plasticity Phenotypes</h3>
+            
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Based on the developmental flow schematic of a plant cell (Figure 13.8), which pathway represents the correct structural progression?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Senescence -> Meristematic Cell -> Mitosis -> Death</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Meristematic cell -> Cell Division -> Plasmatic growth -> Differentiation -> Elongation/Expansion -> Maturation -> Mature Cell -> Senescence -> Death</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Mature cell -> Death -> Cell division -> Plasmatic growth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Meristematic cell -> Senescence -> Differentiation -> Elongation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'B', 'Figure 13.8 meticulously traces the sequence from a meristematic cell through division, plasmatic growth, differentiation, elongation, maturation, mature cell, senescence, and finally death.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. Plants follow entirely different developmental pathways in response to environment or phases of life to form different structures. This core ability is termed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Totipotency</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Redifferentiation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Plasticity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Indeterminate capacity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'C', 'The text defines this ability as plasticity.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. In which specific triad of plants does heterophylly occur strictly due to internal phases of life (juvenile vs. adult form)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Maize, Watermelon, Tomato</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Cotton, Coriander, Larkspur</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Buttercup, Rice, Pineapple</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Mango, Apple, Beetroot</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'The text explicitly list: \'heterophylly in cotton, coriander and larkspur. In such plants, the leaves of the juvenile plant are different in shape from those in mature plants.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. What classic example illustrates heterophyllous development driven entirely by variations in external environmental habitat (Air vs. Water)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Larkspur</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Buttercup</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Cotton</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Coriander</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'The difference in shapes of leaves produced in air and those produced in water in buttercup represents heterophyllous development due to environment.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">8. Chemical Profiles of Phytohormones (PGRs)</h3>
+            
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Match the direct chemical nature: Indole-3-acetic acid (IAA) belongs to ________ compounds, while Kinetin ($N^6$-furfurylamino purine) is a/an ________ derivative.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Terpene ; Carotenoid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Indole ; Adenine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Gaseous ; Purine free</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Carotenoid ; Indole</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'The text notes: IAA are indole compounds; kinetin is an adenine derivative ($N^6$-furfurylamino purine).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Abscisic acid (ABA) is chemically classified as a derivative of which of the following compounds?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Terpenes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Adenine base molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Carotenoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Indole structures</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'C', 'The text explicitly states that abscisic acid (ABA) is a derivative of carotenoids.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Gibberellic acid ($GA_3$) is chemically synthesized as a/an:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Terpene</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Indole compound</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Adenine derivative</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Gaseous hormone</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'A', 'The text groups gibberellic acid ($GA_3$) under terpenes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Which major phytohormone group can fit functionally into both promotional and inhibitory categories, but acts largely as an inhibitor of growth activities?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Auxin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Gibberellin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Cytokinins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Ethylene</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'D', 'The gaseous PGR, ethylene, could fit either of the groups, but it is largely an inhibitor of growth activities.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">9. Historical Discoveries of PGRs</h3>
+            
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. Who performed the initial experiments on canary grass coleoptiles observing their response to unilateral illumination?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) F.W. Went</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) E. Kurosawa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Charles Darwin and his son Francis Darwin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) F. Skoog</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'C', 'The historical trace begins with the observation of Charles Darwin and his son Francis Darwin regarding canary grass coleoptiles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Auxin was first isolated successfully from the tips of oat seedlings by which specific scientist?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) H.H. Cousins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) F.W. Went</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Miller et al.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) E. Kurosawa</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'Auxin was isolated by F.W. Went from tips of coleoptiles of oat seedlings.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. The "bakanae" (foolish seedling) disease of rice seedlings was discovered to be caused by which specific fungal pathogen species?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Gibberella fujikuroi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Herring DNA extract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Yeast blast pathogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Tobacco mosaic virus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'A', 'The \'bakanae\' disease of rice seedlings was explicitly caused by the fungal pathogen Gibberella fujikuroi.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. In 1926, which scientist reported the clear appearance of disease symptoms in normal rice seedlings upon treatment with sterile fungal filtrates?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) H.H. Cousins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) E. Kurosawa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) F. Skoog</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) F.W. Went</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'E. Kurosawa (1926) reported the appearance of symptoms of bakanae disease by treating seedlings with sterile filtrates of the fungus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. F. Skoog and his co-workers observed that callus from tobacco stem segments proliferated ONLY when auxin was supplemented along with:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Large amounts of Abscisic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Distilled water and pure carotenoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Extracts of vascular tissues, yeast extract, coconut milk, or DNA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Sterile filtrates of Gibberella fujikuroi only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'C', 'Skoog and co-workers found tobacco callus required supplements like extracts of vascular tissues, yeast extract, coconut milk, or DNA alongside auxins.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. In 1955, Miller and his colleagues identified and crystallized a cell-division promoting active compound from autoclaved herring sperm DNA. What did they call it?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Zeatin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Kinetin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Naphthalene acetic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Ethephon</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'Miller et al. (1955) identified and crystallised the cytokinesis-promoting active substance, naming it kinetin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. During mid-1960s, three independent research tracks purified three different inhibitors: inhibitor-B, abscission II, and dormin. What chemical reality was discovered?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) They were all variations of volatile ethylene gases</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) They were found to be completely identical and named Abscisic acid (ABA)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) They were synthetic modifications of IAA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) They were terpenes derived from fungi</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'B', 'All three inhibitors were proved to be chemically identical and subsequently named abscisic acid (ABA).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. In 1910, H.H. Cousins confirmed that a volatile substance released from ripened oranges hastened the ripening of stored unripened bananas. This substance was later identified as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Indole butyric acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Terpene carrier</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Ethylene</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Zeatin purine</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'C', 'Cousins confirmed the release of a volatile substance from ripened oranges, which was later identified as ethylene.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">10. Deep Exploration of Auxin Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. From what unique human metabolic source was the plant growth regulator auxin first isolated?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Blood plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Human saliva</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Human urine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Sweat secretions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'C', 'The text explicit detail specifies that auxin was first isolated from human urine.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. Identify the pair that includes only NATURALLY occurring auxins isolated directly from plants.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) NAA and 2, 4-D</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) IAA and IBA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) GA3 and Kinetin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Ethephon and ABA</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'B', 'Auxins like IAA (indole-3-acetic acid) and IBA (indole butyric acid) have been isolated from plants naturally.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. Which of the following compounds are explicitly synthetic auxins widely used in agricultural practices?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) IAA and IBA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) NAA and 2, 4-D</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Zeatin and Kinetin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) Ethephon and GA1</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'The text defines NAA (naphthalene acetic acid) and 2, 4-D (2, 4-dichlorophenoxyacetic) as synthetic auxins.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. What horticultural application of auxin is highly valued for commercial plant vegetative propagation?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Complete prevention of secondary growth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Rapid malting of barley stems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Initiating rooting in stem cuttings</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Breaking the dormancy of potato tubers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'C', 'Auxins help to initiate rooting in stem cuttings, an application widely used for vegetative plant propagation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. Auxins exhibit a dual effect on leaf drop/abscission. What is this dual effect?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) They promote abscission at early stages but prevent it entirely at old age</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) They help to prevent fruit and leaf drop at early stages but promote abscission of older mature leaves and fruits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) They prevent both young and old leaves from ever falling from the tree</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) They cause immediate death of all structural cells indiscriminately</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'The text explicitly says: \'They help to prevent fruit and leaf drop at early stages but promote the abscission of older mature leaves and fruits.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Apical dominance refers to the phenomenon where the growing apical bud inhibits lateral buds growth. What agricultural practice counteracts this, and what is its mechanism?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Application of carotenoids; increases secondary wall deposition</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Decapitation (removal of shoot tips), which triggers lateral buds to grow into branches</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Deepwater rice flooding; isolates ethylene synthesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Stomatal locking via synthetic ABA spray</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'Removal of shoot tips (decapitation) usually removes the auxin source, relieving the block on axillary buds, widely applied in tea plantations and hedge-making.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. The synthetic weedicide 2, 4-D is highly selective. How is it utilized by gardeners to maintain clean lawns?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) It kills mature monocotyledonous lawns without affecting weeds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) It kills dicotyledonous weeds while leaving mature monocotyledonous lawn plants unaffected</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) It acts as a fertilizer to boost seed germination rates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) It completely digests all protoplasm across every species present</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', '2, 4-D is widely used to kill dicotyledonous weeds, and does not affect mature monocotyledonous plants, making it a powerful tool for weed-free lawns.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">11. Deep Exploration of Gibberellins Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. How many distinct gibberellins have been reported from organisms like fungi and higher plants, and what is their chemical nature?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Exactly 5 forms; basic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) More than 100 gibberellins; all are acidic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Only 1 single compound; completely neutral purine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) 50 varieties; derived exclusively from human urine</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'The text mentions: \'There are more than 100 gibberellins reported... All GAs are acidic.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Which specific gibberellin was one of the very first to be discovered and remains the most intensively investigated form?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) $GA_{100}$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) $GA_1$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) $GA_3$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) $GA_2$</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'C', 'Gibberellic acid ($GA_3$) was one of the first discovered and remains the most intensively studied form.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. How is the capacity of gibberellins to increase the absolute axis length practically applied in the commercial fruit industry?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) To reduce the size of watermelon seeds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) To increase the length of grapes stalks and cause apples to elongate and improve shape</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) To trigger the early abscission of older leaves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) To block the entry of water via roots</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'B', 'Gibberellins are used to increase grape stalk length, and make apples elongate and improve their shape, while also delaying senescence.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. What commercial role does $GA_3$ fulfill within the brewing industry?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) It terminates the fermentation process</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) It is used to speed up the malting process</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) It acts as a weedicide to clear lawns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) It converts starch to lignin in grape stalks</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'The text states explicitly: \'$GA_3$ is used to speed up the malting process in brewing industry.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. Spraying a sugarcane crop with gibberellins yields a massive increase in commercial sugar output. What is the quantitative increase cited per acre?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) 2 tonnes per acre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) 20 tonnes per acre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) 200 tonnes per acre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) 5 tonnes per acre</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'B', 'Gibberellins increase the stem length of sugarcane, increasing the yield by as much as 20 tonnes per acre.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Define the process of "bolting" which is promoted by gibberellins in plants like beet and cabbages.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Immediate cell death of the apical hook</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Internode elongation just prior to flowering in rosette plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Lateral bud suppression</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Sudden loss of all cytoplasmic connection</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'The text defines bolting as internode elongation just prior to flowering in plants with a rosette habit.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12. Deep Exploration of Cytokinins Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. Does kinetin occur naturally in plants, and what natural substance with cytokinin activity was isolated from corn-kernels and coconut milk?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) Yes, it occurs naturally; isolated as IBA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) No, kinetin does not occur naturally; zeatin was isolated from corn-kernels and coconut milk</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) Yes, it is found in tobacco stems; isolated as adenine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) No, kinetin is a gas; isolated as ethephon</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'The text clarifies: \'Kinetin does not occur naturally in plants. Search for natural substances with cytokinin-like activities led to the isolation of zeatin from corn-kernels and coconut milk.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. Where are natural cytokinins specifically synthesized inside the plant body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Only inside dead sclerenchyma tissue</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) In regions where rapid cell division occurs, such as root apices, developing shoot buds, and young fruits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Exclusively inside the human urine extraction zone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Inside the old senescent leaves just before abscission</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'B', 'Natural cytokinins are synthesized in zones of rapid cell division, such as root apices, developing shoot buds, and young fruits.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. Which list contains only physiological functions attributed specifically to cytokinins?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Stomatal closure, seed dormancy, and xylem death</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Dicot weed destruction, linear Linear arithmetic tracking, and bolting</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Producing new leaves, chloroplasts in leaves, lateral shoot growth, adventitious shoot formation, and overcoming apical dominance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Thinning of walnuts, apples ripening, and malting indexing</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'C', 'Cytokinins promote new leaves, chloroplast formation, lateral and adventitious shoots, overcome apical dominance, and delay leaf senescence via nutrient mobilization.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">13. Deep Exploration of Ethylene Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. Which triplet of classic anatomical markers characterizes ethylene influence on growing dicot seedlings?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Root hair absence, thin axis, vertical linear path</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Horizontal growth of seedlings, swelling of the axis, and apical hook formation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Tracheid elongation, secondary growth, parthenocarpy induction</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) Malting acceleration, bolting habit, cell wall lignification</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'B', 'The text mentions: \'Influences of ethylene on plants include horizontal growth of seedlings, swelling of the axis and apical hook formation in dicot seedlings.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+
+            <div class="question-block" id="qblock-70">
+                <div class="question-text">Q70. What is "respiratory climactic" in relation to ethylene action during fruit ripening?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q70" value="A"> A) A sudden drop in oxygen release</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="B"> B) A significant enhancement/rise in the rate of cellular respiration during fruit ripening</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="C"> C) Complete blockage of metabolic energy paths</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="D"> D) Photo-induced evaporation of volatile juices</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(70, 'B', 'Ethylene enhances the respiration rate during fruit ripening, a rise called the respiratory climactic.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-70"></div>
+            </div>
+
+            <div class="question-block" id="qblock-71">
+                <div class="question-text">Q71. In deep-water rice cultivation, how does ethylene enable the upper parts of the shoot to survive prolonged flooding?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q71" value="A"> A) It induces immediate root decay</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="B"> B) It promotes rapid internode/petiole elongation to keep leaves above water</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="C"> C) It closes stomata to prevent gas escape</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="D"> D) It synthesizes specialized lignin crystals</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(71, 'B', 'Ethylene promotes rapid internode/petiole elongation in deep water rice plants, helping leaves/shoot tips stay above water.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-71"></div>
+            </div>
+
+            <div class="question-block" id="qblock-72">
+                <div class="question-text">Q72. What is the name of the most widely used aqueous compound that serves as a highly mobile commercial vehicle for delivering ethylene?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q72" value="A"> A) Kinetin-B solution</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="B"> B) Ethephon</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="C"> C) 2, 4-D lawns clear</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="D"> D) Acidic GA mixture</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(72, 'B', 'The most widely used compound as source of ethylene is ethephon, which is absorbed and releases ethylene slowly.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-72"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14. Deep Exploration of Abscisic Acid Mechanisms</h3>
+            
+            <div class="question-block" id="qblock-73">
+                <div class="question-text">Q73. Why is Abscisic acid (ABA) universally called the "stress hormone" in plant physiology?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q73" value="A"> A) It accelerates rapid vertical elongation under dark conditions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="B"> B) It stimulates the closure of stomata and increases the tolerance of plants to various kinds of stresses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="C"> C) It forces cells to divide at 17,500 cells per hour</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="D"> D) It completely de-lignifies secondary walls</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(73, 'B', 'ABA stimulates stomatal closure and increases plant tolerance to various stresses, earning the name stress hormone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-73"></div>
+            </div>
+
+            <div class="question-block" id="qblock-74">
+                <div class="question-text">Q74. In terms of functional interaction, Abscisic acid (ABA) acts systematically as a direct antagonist to which PGR family?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q74" value="A"> A) Auxins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="B"> B) Cytokinins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="C"> C) Gibberellins (GAs)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="D"> D) Ethylene compounds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(74, 'C', 'The text explicitly summarizes: \'In most situations, ABA acts as an antagonist to GAs.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-74"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 74</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: #27ae60;">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: #cb4335;">0</span></div>
+        <div class="score-total score-metric"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching high-stakes standard medical entrance specifications.
+    </footer>
+
+    <script>
+        // State variables
+        const totalQuestions = 74;
+        let attemptedCount = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        
+        // Tracking dictionary to prevent duplicate submits
+        const answeredState = {};
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Check if already answered
+            if (answeredState[qNum]) return;
+
+            // Get selected option
+            const options = document.getElementsByName('q' + qNum);
+            let selectedValue = null;
+            let selectedRadio = null;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedRadio = options[i];
+                    selectedValue = options[i].value;
+                    break;
+                }
+            }
+
+            // If nothing is selected, alert user
+            if (!selectedValue) {
+                alert("Please select an option before submitting!");
+                return;
+            }
+
+            // Lock this block state
+            answeredState[qNum] = true;
+            attemptedCount++;
+
+            // Disable all options in this block
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+                options[i].closest('.option-item').classList.add('locked');
+                
+                // Highlight correct structural path
+                if (options[i].value === correctLetter) {
+                    options[i].closest('.option-item').classList.add('option-correct');
+                }
+            }
+
+            // Evaluate answer
+            const feedbackBlock = document.getElementById('feedback-' + qNum);
+            feedbackBlock.style.display = "block";
+
+            if (selectedValue === correctLetter) {
+                correctCount++;
+                feedbackBlock.innerHTML = `<strong>&check; CORRECT!</strong><br>${explanationText}`;
+                feedbackBlock.style.backgroundColor = "var(--correct-bg)";
+                feedbackBlock.style.color = "var(--primary-color)";
+                feedbackBlock.style.borderLeft = "4px solid var(--correct-border)";
+            } else {
+                incorrectCount++;
+                selectedRadio.closest('.option-item').classList.add('option-incorrect');
+                feedbackBlock.innerHTML = `<strong>&cross; INCORRECT!</strong><br>You selected ${selectedValue}. The correct answer is ${correctLetter}.<br><br><em>Validation:</em> ${explanationText}`;
+                feedbackBlock.style.backgroundColor = "var(--incorrect-bg)";
+                feedbackBlock.style.color = "#922b21";
+                feedbackBlock.style.borderLeft = "4px solid var(--incorrect-border)";
+            }
+
+            // Disable the current submit button
+            const blockEl = document.getElementById('qblock-' + qNum);
+            const btn = blockEl.querySelector('.submit-btn');
+            if (btn) btn.disabled = true;
+
+            // Update floating evaluation dashboard metrics
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            
+            // NEET Rigor Formula: +4 for correct, -1 for incorrect
+            const netScore = (correctCount * 4) - (incorrectCount * 1);
+            document.getElementById('stat-score').innerText = `${netScore} M`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Respiration in Plants Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #2c3e50;
+            --accent-color: #16a085;
+            --bg-color: #f4f6f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --correct-color: #27ae60;
+            --incorrect-color: #cb4335;
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .question-block {
+            padding: 1.2rem;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #1a252f;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .option-item {
+            padding: 0.6rem 1rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            background-color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f1f2f6;
+        }
+
+        .option-item label {
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-item input[type="radio"] {
+            transform: scale(1.1);
+            accent-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #117a65;
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Verification States */
+        .correct-opt {
+            border: 2px solid var(--correct-color) !important;
+            background-color: #e8f8f5 !important;
+        }
+
+        .incorrect-opt {
+            border: 2px solid var(--incorrect-color) !important;
+            background-color: #fce4d6 !important;
+        }
+
+        /* Score Dashboard Widget */
+        .score-dashboard {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 220px;
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .score-total {
+            border-top: 1px dashed #ccc;
+            padding-top: 0.4rem;
+            margin-top: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        #stat-score {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .score-dashboard {
+                position: sticky;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                margin-top: 2rem;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            }
+            body { padding-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 12: Respiration in Plants — Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database (NEET Rigor)</h3>
+            <p>Every single detail, intermediate step, enzyme name, and structural conversion has been systematically isolated into targeted multiple-choice items. Instantaneous evaluation with standard high-stakes grading [+4 for Correct, -1 for Incorrect].</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.1 Introduction & Do Plants Breathe?</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. All the energy required for 'life' processes is obtained by the oxidation of macromolecules called 'food'. Which of the following groups can prepare their own food via photosynthesis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) All green plants and all bacteria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Only green plants and cyanobacteria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Green plants, fungi, and cyanobacteria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) All photosynthetic eukaryotes only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'As per page 1, only green plants and cyanobacteria can prepare their own food by trapping light energy.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. In green plants, which cells carry out the process of photosynthesis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) All cells, tissues, and organs of the plant</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Only cells located in the deep inner layers of the stem</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Only cells containing chloroplasts, most often located in superficial layers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) All superficial cells of the plant regardless of chloroplast presence</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'The text states that only cells containing chloroplasts, most often located in superficial layers, photosynthesise. Non-green parts require translocated food.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Complete the definition based on the text: The breaking of the ______ bonds of complex compounds through oxidation within cells, leading to the release of a considerable amount of energy is called respiration.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) C-H bonds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) C-O bonds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) C-C bonds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) N-H bonds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'C', 'Page 2 explicitly defines respiration as the breaking of C-C bonds of complex compounds through oxidation within cells.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Under certain conditions in some plants, which of the following substances can be utilized as respiratory substrates besides carbohydrates?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Proteins and fats only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Proteins, fats, and organic acids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Fats and organic acids only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Inorganic minerals, proteins, and fats</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'B', 'The text notes that usually carbohydrates are oxidised, but proteins, fats and even organic acids can be used under certain conditions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Why is the energy contained in respiratory substrates not released free into the cell or in a single step?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Because the single-step release is thermodynamically impossible in open systems.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) To allow the energy to be completely given out as heat directly to preserve body temperature.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) It is released in a series of slow step-wise reactions controlled by enzymes to trap it as chemical energy in ATP.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Because the cytoplasm cannot store multi-step compounds.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'C', 'Slow step-wise reactions controlled by enzymes allow the energy to be coupled to ATP synthesis rather than being entirely lost as heat.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Which structural structures are present in plants for gaseous exchange, compensative for their lack of specialized respiratory organs?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Stomata and lenticels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Tracheoles and stomata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Hydathodes and lenticels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Cuticular pores and pneumatophores only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'A', 'Plants have no specialized organs for gaseous exchange but have stomata and lenticels for this purpose.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. Which of the following is NOT a valid reason provided in the text for why plants can get along without specialized respiratory organs?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Each plant part takes care of its own gas-exchange needs; there is very little gas transport.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Roots, stems, and leaves respire at rates far lower than animals do.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Intracellular gas transport occurs exclusively through high-velocity active transport proteins.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) The distance that gases must diffuse even in large bulky plants is not great.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'Active transport of gases is not a reason; gases move via diffusion facilitated by loose packaging of cells and interconnected air spaces.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. In thick woody stems, where are the 'living' cells organized and located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Uniformly throughout the dense deep core of the stem</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) In thin layers inside and beneath the bark, while the interior cells are dead</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Exclusively within the specialized lenticel chambers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) In the dead bark layers only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'Page 3 highlights that living cells are in thin layers inside and beneath the bark. The interior cells are dead and provide mechanical support.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. What type of cells are loosely packed in leaves, stems, and roots to provide an interconnected network of air spaces that facilitates gas diffusion?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Sclerenchyma cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Collenchyma cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Parenchyma cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Epidermal cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'C', 'Loose packing of parenchyma cells in leaves, stems, and roots provides an interconnected network of air spaces.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.2 Glycolysis (The EMP Pathway)</h3>
+            
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. The term 'glycolysis' originates from Greek words. Choose the correct pairing of the word and its corresponding meaning according to the text:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) glycos = sweet, lysis = breakdown</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) glycos = sugar, lysis = splitting</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) glyco = starch, lysis = dissolution</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) glycos = glucose, lysis = conversion</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'B', 'Page 3 explicitly states: \'glycos for sugar, and lysis for splitting.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Who are the three scientists credited with giving the scheme of glycolysis, leading to its abbreviation as the EMP pathway?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Gustav Embden, Otto Meyerhof, and J. Parnas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) G. Embden, Max Meyerhof, and Peter Mitchell</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) J. Embden, O. Meyerhof, and Hans Krebs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Gustav Embden, Otto Warburg, and J. Parnas</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'A', 'The text defines the EMP pathway based on Gustav Embden, Otto Meyerhof, and J. Parnas.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. Where exactly inside a cell does glycolysis occur, and in which organisms is it present?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Mitochondrial matrix; present only in aerobes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Cytoplasm; present only in anaerobic organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Cytoplasm; present in all living organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Inner mitochondrial membrane; present in eukaryotes only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'C', 'Glycolysis occurs in the cytoplasm of the cell and is present in all living organisms. In anaerobic organisms, it is the only process.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. In plants, sucrose is converted into glucose and fructose by which enzyme before readily entering the glycolytic pathway?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Hexokinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Invertase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Phosphofructokinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Amylase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'B', 'Sucrose is converted into glucose and fructose by the enzyme, invertase.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of which enzyme?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Isomerase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Aldolase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Hexokinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Enolase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'C', 'The text mentions phosphorylation to glucose-6-phosphate by the activity of the enzyme hexokinase.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Glycolysis consists of a metabolic chain of how many enzyme-controlled reactions to produce pyruvate from glucose?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) 5 reactions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) 8 reactions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) 10 reactions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) 12 reactions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'C', 'Page 4 confirms: \'In glycolysis, a chain of ten reactions, under the control of different enzymes, takes place...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Identify the two specific chemical conversion steps in glycolysis where ATP is utilized (consumed):</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Glucose → Glucose-6-phosphate AND Fructose-6-phosphate → Fructose-1,6-bisphosphate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Glucose-6-phosphate → Fructose-6-phosphate AND PEP → Pyruvic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) BPGA → 3-PGA AND PEP → Pyruvic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) PGAL → BPGA AND Fructose-1,6-bisphosphate → Triose phosphate</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'A', 'ATP is utilized at two steps: conversion of glucose to glucose-6-phosphate and conversion of fructose-6-phosphate to fructose-1,6-bisphosphate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Fructose 1,6-bisphosphate is cleaved/split into which two structural isomers (3C compounds)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) 2-phosphoglycerate and 3-phosphoglycerate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Dihydroxyacetone phosphate and 3-phosphoglyceraldehyde (PGAL)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) 1,3-bisphosphoglycerate and phosphoenolpyruvate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Dihydroxyacetone phosphate and pyruvic acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'Fructose 1,6-bisphosphate splits into dihydroxyacetone phosphate and 3-phosphoglyceraldehyde (PGAL).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. At which exact step during glycolysis is $NADH + H^+$ formed from $NAD^+$?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Conversion of Glucose to Glucose-6-phosphate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Conversion of 3-phosphoglyceraldehyde (PGAL) to 1,3-bisphosphoglycerate (BPGA)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Conversion of 3-phosphoglyceric acid (PGA) to 2-phosphoglycerate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Conversion of Phosphoenolpyruvate (PEP) to Pyruvic acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'B', 'NADH + H+ is formed when 3-phosphoglyceraldehyde (PGAL) is converted to 1,3-bisphosphoglycerate (BPGA).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. During the conversion of PGAL to BPGA, what specific process occurs to transfer equivalents to $NAD^+$?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Two redox-equivalents are removed in the form of two hydrogen atoms from PGAL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Carbon dioxide is removed via decarboxylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) One molecule of inorganic oxygen is directly combined with NAD+</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) An ATP molecule is broken down to transfer a phosphate group to NAD+</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'A', 'Two redox-equivalents are removed (in the form of two hydrogen atoms) from PGAL and transferred to a molecule of NAD+.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. Identify the two steps in glycolysis where energy is trapped by the direct substrate-level synthesis of ATP:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Glucose → Glucose-6-phosphate AND Fructose-6-phosphate → Fructose-1,6-bisphosphate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) PGAL → BPGA AND 3-PGA → 2-PGA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Conversion of BPGA to 3-phosphoglyceric acid (PGA) AND conversion of PEP to pyruvic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Dihydroxyacetone phosphate → PGAL AND 2-phosphoglycerate → PEP</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'C', 'Direct ATP synthesis occurs during the conversion of BPGA to 3-phosphoglyceric acid (PGA) and PEP to pyruvic acid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. How many total molecules of ATP are DIRECTLY synthesized (gross yield) from one molecule of glucose during the payoff phase of glycolysis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) 2 ATP molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) 4 ATP molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) 6 ATP molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) 38 ATP molecules</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'Since each 6C glucose gives two 3C triose molecules, each of the two payoff reactions yields 2 ATP, leading to a gross direct synthesis of 4 ATP (net gain of 2).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.3 Fermentation (Anaerobic Respiration)</h3>
+            
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. What are the three major pathways by which different cells handle the pyruvic acid produced by glycolysis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Lactic acid fermentation, alcoholic fermentation, and aerobic respiration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Malic acid pathway, citric acid pathway, and oxidative phosphorylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Photorespiration, anaerobic breakdown, and EMP pathway</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Substrate level phosphorylation, matrix cycle, and electron transport system</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'A', 'Page 5 lists the three major ways: lactic acid fermentation, alcoholic fermentation, and aerobic respiration.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. In alcoholic fermentation (e.g., by yeast), pyruvic acid is converted to $CO_2$ and ethanol. Which enzymes catalyze these reactions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Lactate dehydrogenase and enolase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Pyruvic acid decarboxylase and alcohol dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Citrate synthase and pyruvate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Invertase and hexokinase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'The text mentions that \'pyruvic acid decarboxylase and alcohol dehydrogenase catalyse these reactions.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. In animal cells, such as muscles during strenuous exercise, when oxygen is inadequate for cellular respiration, pyruvic acid is reduced to lactic acid by which enzyme?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Pyruvate decarboxylase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Lactate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Succinate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Malate dehydrogenase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'When oxygen is inadequate, animal muscle cells reduce pyruvic acid to lactic acid via lactate dehydrogenase.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. What is the fate of $NADH + H^+$ during both lactic acid and alcoholic fermentation?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) It enters the mitochondria to produce 3 ATP molecules.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) It is accumulated in the cytoplasm without change.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) It acts as a reducing agent and is reoxidized to $NAD^+$ in both processes.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) It gets converted into FADH2.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'C', 'The text states: \'The reducing agent is NADH+H+ which is reoxidised to NAD+ in both the processes.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. How much of the energy in glucose is released during fermentation, and what is its dynamic status regarding ATP trapping?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) More than 50% is released, and all is trapped as ATP.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Less than seven per cent of the energy in glucose is released and not all of it is trapped as high energy bonds of ATP.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Exactly 15% is released, with 100% efficiency in ATP trapping.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) No energy is released; fermentation is purely an energy-neutral safety mechanism.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'Page 5 mentions: \'less than seven per cent of the energy in glucose is released and not all of it is trapped as high energy bonds of ATP.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. Yeasts poison themselves to death when the concentration of naturally fermented alcohol reaches about what percentage?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) 5 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) 13 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) 25 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) 7 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'Page 5 states: \'Yeasts poison themselves to death when the concentration of alcohol reaches about 13 per cent.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.4 Aerobic Respiration & The TCA Cycle</h3>
+            
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. Where do the two crucial events of aerobic respiration take place inside the eukaryotic cell?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) First process (oxidation of pyruvate) in the cytoplasm; Second process (passing of electrons) on the outer mitochondrial membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) First process in the mitochondrial matrix; Second process located on the inner membrane of the mitochondria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Both processes take place completely inside the inter-membrane space</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) First process in the matrix; Second process in the chloroplast stroma</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'Page 6 notes that the complete oxidation of pyruvate takes place in the matrix, while electron transport and ATP synthesis are located on the inner membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. Pyruvate undergoes oxidative decarboxylation in the mitochondrial matrix. This set of reactions is catalyzed by which enzyme complex and requires which ion?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Citrate synthase; $Ca^{2+}$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Pyruvate dehydrogenase; $Mg^{2+}$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Lactate dehydrogenase; $Mn^{2+}$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Alcohol dehydrogenase; $Zn^{2+}$</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'B', 'The oxidative decarboxylation of pyruvate is catalyzed by pyruvic/pyruvate dehydrogenase and requires $Mg^{2+}$ as seen in the equation on page 6.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. Which coenzymes participate in the oxidative decarboxylation reaction of pyruvic acid to form Acetyl CoA?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) ATP and FAD</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) NAD and Coenzyme A</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Biotin and NADP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) FMN and Cytochrome c</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'The reactions catalyzed by pyruvic dehydrogenase require the participation of several coenzymes, including NAD and Coenzyme A.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. The Tricarboxylic Acid (TCA) Cycle / Krebs' cycle starts with the condensation of an acetyl group with which 4-carbon compound and water to yield citric acid?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Succinic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Malic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Oxaloacetic acid (OAA)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) $\alpha$-ketoglutaric acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'C', 'The TCA cycle starts with the condensation of acetyl group with oxaloacetic acid (OAA) and water to yield citric acid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. Which specific enzyme catalyzes the initial condensation reaction of the Krebs' cycle that produces citric acid?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Citrate synthase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Aconitase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Isocitrate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Malate synthase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'A', 'The condensation reaction to yield citric acid is catalyzed by the enzyme citrate synthase.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. Following the isomerization of citrate to isocitrate, there are two successive steps of decarboxylation. What are the intermediate products formed sequentially after each decarboxylation?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Succinyl-CoA followed by Succinic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) $\alpha$-ketoglutaric acid (5C) followed by succinyl-CoA (4C)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Malic acid followed by Oxaloacetic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Succinic acid followed by Fumaric acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'Page 6 specifies: \'It is followed by two successive steps of decarboxylation, leading to the formation of $\alpha$-ketoglutaric acid and then succinyl-CoA.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. During the conversion of succinyl-CoA to succinic acid, what type of phosphorylation occurs, and what direct high-energy molecule is synthesized?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Oxidative phosphorylation; ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Photophosphorylation; NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Substrate level phosphorylation; GTP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Oxidative phosphorylation; GTP</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'C', 'During the conversion of succinyl-CoA to succinic acid, a molecule of GTP is synthesised via substrate level phosphorylation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. Within a single turn of the Citric Acid Cycle, how many points are there where $NAD^+$ is reduced to $NADH + H^+$ and how many points where $FAD^+$ is reduced to $FADH_2$?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Two points for NADH, two points for FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Three points for NADH, one point for FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Four points for NADH, zero points for FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Three points for NADH, two points for FADH2</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'Page 7 states: \'there are three points in the cycle where NAD is reduced to NADH + H+ and one point where FAD+ is reduced to FADH2.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. According to the summary equation of the Krebs' cycle phase operating in the mitochondrial matrix, how many molecules of $NADH + H^+$ and $FADH_2$ are produced per molecule of pyruvic acid entering the matrix?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) 3 NADH and 1 FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) 4 NADH and 1 FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) 8 NADH and 2 FADH2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) 2 NADH and 1 FADH2</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'B', 'The summary equation on page 7 shows: Pyruvic acid + 4NAD+ + FAD+ ... → 3CO2 + 4NADH + 4H+ + FADH2 + ATP. (Note: this includes the link reaction step converted to OAA continuity).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.4.2 Electron Transport System (ETS) & Oxidative Phosphorylation</h3>
+            
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Where exactly within the mitochondrion is the Electron Transport System (ETS) located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Outer membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Inter-membrane space</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Inner mitochondrial membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Mitochondrial matrix granules</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'C', 'The electron transport system (ETS) is present in the inner mitochondrial membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. Electrons from NADH produced in the matrix during the citric acid cycle are oxidised by which enzyme complex (Complex I)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Succinate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) NADH dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Cytochrome bc1 complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Cytochrome c oxidase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'B', 'Electrons from NADH are oxidised by an NADH dehydrogenase (complex I).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. From Complex I, electrons are transferred to which mobile lipophilic carrier located within the inner membrane?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Cytochrome c</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Ubiquinone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Plastoquinone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Ferredoxin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'Page 8 states: \'and electrons are then transferred to ubiquinone located within the inner membrane.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Complex II (Succinate dehydrogenase) transfers reducing equivalents generated during the oxidation of succinate in the citric acid cycle to which molecule?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Cytochrome b</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Ubiquinone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Cytochrome c</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Oxygen directly</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'Ubiquinone also receives reducing equivalents via FADH2 (complex II) generated during succinate oxidation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Complex III refers to which cytochrome complex responsible for transferring electrons from reduced ubiquinone (ubiquinol) to cytochrome c?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Cytochrome a-a3 complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Cytochrome bc1 complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Cytochrome b6f complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) NADH dehydrogenase complex</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'Complex III is designated as the cytochrome bc1 complex.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Describe the structure and location of Cytochrome c according to the text:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) A large integral multi-subunit membrane protein on the matrix side.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) A small protein attached to the outer surface of the inner membrane that acts as a mobile carrier.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) A core lipid component found deep within the bilayer.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) A soluble enzyme floating freely in the matrix.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'Cytochrome c is a small protein attached to the outer surface of the inner membrane and acts as a mobile carrier between complexes III and IV.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Complex IV (Cytochrome c oxidase complex) contains which specific cytochromes and metal centers?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Cytochromes b and c, with one iron center</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Cytochromes a and a3, and two copper centres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Cytochromes b6 and f, with two magnesium centers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Cytochromes c1 and a, with zinc centers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'Complex IV refers to cytochrome c oxidase complex containing cytochromes a and a3, and two copper centres.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Complete the theoretical values: Oxidation of one molecule of NADH gives rise to ____ molecules of ATP, while that of one molecule of $FADH_2$ produces ____ molecules of ATP.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) 2; 3</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) 3; 2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) 38; 2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) 4; 2</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'Page 8 states: \'Oxidation of one molecule of NADH gives rise to 3 molecules of ATP, while that of one molecule of FADH2 produces 2 molecules of ATP.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. What is the role of oxygen in aerobic respiration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) It operates at every single enzymatic step of glycolysis and the TCA cycle.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Its role is limited to the terminal stage, where it drives the process by removing hydrogen from the system as the final hydrogen acceptor.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) It acts as a primary donor of electrons to complex I.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) It converts ATP synthase into an active confirmation without chemical reduction.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'Oxygen acts as the final hydrogen acceptor at the terminal stage, removing hydrogen and driving the whole process.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. The structural components of ATP synthase (Complex V) are $F_1$ and $F_0$. What are their respective characteristics and positions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) F1 is an integral membrane channel; F0 is a peripheral headpiece floating in the space.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) F1 is a peripheral membrane protein complex containing the catalytic site for ATP synthesis; F0 is an integral membrane protein complex forming the proton channel.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Both F1 and F0 are completely soluble matrix proteins.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) F0 binds ADP while F1 transports the inorganic phosphate across the membrane.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'Page 9 states F1 is a peripheral complex containing the synthesis site, and F0 is an integral channel through which protons cross.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. For each single ATP molecule produced via oxidative phosphorylation, how many protons ($H^+$) pass through $F_0$ from the intermembrane space to the matrix?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) 2 Protons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) 4 Protons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) 6 Protons</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) 1 Proton</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'Page 9 explicitly states: \'For each ATP produced, 4H+ passes through F0 from the intermembrane space to the matrix...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.5 & 12.6 Respiratory Balance Sheet & Amphibolic Pathway</h3>
+            
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. What is the calculated theoretical net gain of ATP molecules during the complete aerobic respiration of one single molecule of glucose?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) 2 ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) 12 ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) 38 ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) 4 ATP</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'C', 'Page 9 states: \'Hence, there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Which of the following is an assumption made during the calculation of the net respiratory balance sheet?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Pathways function simultaneously with intermediates being drained continuously.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Sequential, orderly functioning of glycolysis, TCA cycle, and ETS one after another, with no intermediates utilized for any other biosynthesis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Alternative substrates like proteins and fats enter the pathway at intermediary stages randomly.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) NADH generated in glycolysis remains in the cytoplasm permanently.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'The assumptions include a sequential, orderly pathway where none of the intermediates are utilized to synthesize any other compound.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Why is the respiratory pathway more accurately designated as an 'amphibolic pathway' rather than traditionally catabolic?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Because it can function both in the presence and complete absence of water.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Because it is involved in both the breakdown (catabolism) and synthesis (anabolism) of respiratory substrates and intermediates.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Because it occurs in both plants and animals symmetrically.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Because it produces both gases and acids simultaneously.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'Since the pathway is involved in both catabolism (breakdown) and anabolism (synthesis/withdrawal of precursors), it is considered amphibolic.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. If fatty acids were to be broken down for respiration, they would first be degraded into which specific compound to enter the respiratory pathway?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Pyruvate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) PGAL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Acetyl CoA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Oxaloacetic acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'C', 'If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Glycerol enters the respiratory pathway after being converted to which compound?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Acetyl CoA</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Triose phosphate (PGAL)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Pyruvic acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Citric acid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'Page 10 states: \'Glycerol would enter the pathway after being converted to PGAL.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">12.7 Respiratory Quotient (RQ)</h3>
+            
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. Define Respiratory Quotient (RQ) precisely as stated in the textbook text:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Ratio of volume of O2 consumed to volume of CO2 evolved</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Ratio of volume of CO2 evolved to volume of O2 consumed</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Total mass of substrate utilized divided by glucose mass</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Total ATP produced per molecule of oxygen used</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'The ratio of the volume of CO2 evolved to the volume of O2 consumed in respiration is called the respiratory quotient (RQ).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. When carbohydrates are used as substrates and are completely oxidized, what is the value of the Respiratory Quotient (RQ)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Less than 1 (0.7)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) 1.0</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) 0.9</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Infinity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'B', 'When carbohydrates are used as substrate and are completely oxidised, the RQ will be 1, because equal amounts of CO2 and O2 are evolved and consumed.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. What is the calculated Respiratory Quotient (RQ) when the fatty acid tripalmitin is utilized as the respiratory substrate?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) 1.0</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) 0.9</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) 0.7</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) 1.3</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'C', 'According to the stoichiometric equation for tripalmitin on page 12, $102/145 = 0.7$.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. What is the approximate value of the Respiratory Quotient (RQ) when pure proteins are used as respiratory substrates?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) 1.0</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) 0.7</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) about 0.9</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Greater than 1.5</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'C', 'Page 12 states: \'When proteins are respiratory substrates the ratio would be about 0.9.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. What important detail does the text conclude about the usage of pure respiratory substrates in living organisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Living organisms utilize pure fats exclusively during periods of starvation.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) In living organisms respiratory substrates are often more than one; pure proteins or fats are never used as respiratory substrates.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Plants always use carbohydrates exclusively, whereas animals never use carbohydrates.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Organisms completely convert all substrates into pure amino acid forms before entering the Krebs cycle.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'Page 12 asserts: \'What is important to recognise is that in living organisms respiratory substrates are often more than one; pure proteins or fats are never used as respiratory substrates.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 57</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: var(--correct-color);">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: var(--incorrect-color);">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook competitive assessment standards.
+    </footer>
+
+    <script>
+        const totalQuestions = 57;
+        const state = {
+            attemptedCount: 0,
+            correctCount: 0,
+            incorrectCount: 0,
+            answeredQuestions: new Set()
+        };
+
+        function checkAnswer(qNum, correctLetter, explanation) {
+            // Check if already answered
+            if (state.answeredQuestions.has(qNum)) return;
+
+            const selectedRadio = document.querySelector(`input[name="q${qNum}"]:checked`);
+            if (!selectedRadio) {
+                alert("Please select an option before submitting!");
+                return;
+            }
+
+            const chosenValue = selectedRadio.value;
+            state.answeredQuestions.add(qNum);
+            state.attemptedCount++;
+
+            // Select all option list items inside this block
+            const qBlock = document.getElementById(`qblock-${qNum}`);
+            const optionItems = qBlock.querySelectorAll('.option-item');
+            const submitBtn = qBlock.querySelector('.submit-btn');
+            const feedbackBlock = document.getElementById(`feedback-${qNum}`);
+
+            // Disable inputs & submit button
+            qBlock.querySelectorAll(`input[name="q${qNum}"]`).forEach(input => input.disabled = true);
+            submitBtn.disabled = true;
+
+            let isCorrect = (chosenValue === correctLetter);
+
+            // Highlight Correct/Incorrect answers visually
+            optionItems.forEach(item => {
+                const radioInput = item.querySelector('input');
+                if (radioInput.value === correctLetter) {
+                    item.classList.add('correct-opt');
+                }
+                if (radioInput.value === chosenValue && !isCorrect) {
+                    item.classList.add('incorrect-opt');
+                }
+            });
+
+            // Update performance stats
+            if (isCorrect) {
+                state.correctCount++;
+                feedbackBlock.style.backgroundColor = "#e8f8f5";
+                feedbackBlock.style.color = "#27ae60";
+                feedbackBlock.innerHTML = `<strong>✓ Correct!</strong> ${explanation}`;
+            } else {
+                state.incorrectCount++;
+                feedbackBlock.style.backgroundColor = "#fce4d6";
+                feedbackBlock.style.color = "#cb4335";
+                feedbackBlock.innerHTML = `<strong>✗ Incorrect!</strong> Correct Option was ${correctLetter}. <br>${explanation}`;
+            }
+            feedbackBlock.style.display = "block";
+
+            // Update floating dashboard metrics
+            document.getElementById('stat-attempted').innerText = `${state.attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = state.correctCount;
+            document.getElementById('stat-incorrect').innerText = state.incorrectCount;
+            
+            // Calculate Net Score based on standard high-stakes scoring (+4 for correct, -1 for incorrect)
+            let finalScore = (state.correctCount * 4) - (state.incorrectCount * 1);
+            document.getElementById('stat-score').innerText = `${finalScore} M`;
+        }
+    </script>
+</body>
+</html>

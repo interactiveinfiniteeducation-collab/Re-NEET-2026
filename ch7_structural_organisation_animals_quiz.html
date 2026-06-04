@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education – Chapter 7: Structural Organisation in Animals | Exhaustive Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+        :root {
+            --bg:          #0d1f1a;
+            --surface:     #112920;
+            --card:        #162e23;
+            --card-hover:  #1b3a2c;
+            --border:      #2a4f3a;
+            --teal:        #2ec4a0;
+            --teal-dim:    #1a8870;
+            --orange:      #f4845f;
+            --orange-dim:  #c4603a;
+            --text:        #e8f4ef;
+            --muted:       #8ab5a0;
+            --correct-bg:  #0d3320;
+            --correct-bdr: #27ae60;
+            --wrong-bg:    #3a0d0d;
+            --wrong-bdr:   #cb4335;
+            --dash-bg:     rgba(13,31,26,0.97);
+            --radius:      12px;
+            --shadow:      0 4px 24px rgba(0,0,0,0.45);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, #0a2218 0%, #0f3226 50%, #0a2218 100%);
+            border-bottom: 2px solid var(--teal-dim);
+            text-align: center;
+            padding: 2.5rem 1.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(46,196,160,0.12), transparent);
+            pointer-events: none;
+        }
+        header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.4rem, 3vw, 2.1rem);
+            letter-spacing: 0.22em;
+            color: var(--teal);
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(46,196,160,0.4);
+        }
+        header h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: clamp(0.8rem, 1.8vw, 1rem);
+            color: var(--muted);
+            letter-spacing: 0.18em;
+            margin-top: 0.3rem;
+        }
+        .chapter-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            background: rgba(46,196,160,0.12);
+            border: 1px solid var(--teal-dim);
+            color: var(--teal);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            padding: 0.45rem 1.4rem;
+            border-radius: 30px;
+            letter-spacing: 0.08em;
+        }
+
+        /* ── LAYOUT ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.2rem 6rem;
+        }
+
+        /* ── RULES CARD ── */
+        .rules-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 2.5rem;
+        }
+        .rules-card h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--teal);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+        .rules-card p { color: var(--muted); font-size: 0.88rem; }
+        .scoring-pills {
+            display: flex; flex-wrap: wrap; gap: 0.6rem;
+            margin-top: 0.9rem;
+        }
+        .pill {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+        }
+        .pill-correct { background: rgba(39,174,96,0.15); border: 1px solid #27ae60; color: #5de89b; }
+        .pill-wrong   { background: rgba(203,67,53,0.15);  border: 1px solid #cb4335; color: #f4826e; }
+        .pill-total   { background: rgba(46,196,160,0.12); border: 1px solid var(--teal-dim); color: var(--teal); }
+
+        /* ── SECTION HEADING ── */
+        .section-container { margin-bottom: 1rem; }
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--orange);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--orange);
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--radius) var(--radius) 0 0;
+            margin-bottom: 0;
+        }
+
+        /* ── QUESTION BLOCK ── */
+        .question-block {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: none;
+            padding: 1.4rem 1.5rem 1.2rem;
+            margin-bottom: 0;
+            transition: background 0.2s;
+        }
+        .question-block:last-child,
+        .question-block.last-in-section {
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 2rem;
+        }
+        .question-block + .section-title { margin-top: 2rem; }
+
+        .question-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--teal-dim);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.96rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.55;
+        }
+
+        /* ── OPTIONS ── */
+        .options-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+        .option-item {
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            transition: border-color 0.18s, background 0.18s;
+            cursor: pointer;
+        }
+        .option-item:hover { border-color: var(--teal-dim); background: var(--card-hover); }
+        .option-item label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 0.65rem 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .option-item input[type="radio"] {
+            accent-color: var(--teal);
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 15px; height: 15px;
+        }
+        .option-item.correct-ans {
+            border-color: var(--correct-bdr) !important;
+            background: var(--correct-bg) !important;
+        }
+        .option-item.wrong-ans {
+            border-color: var(--wrong-bdr) !important;
+            background: var(--wrong-bg) !important;
+        }
+        .option-item.locked { cursor: default; }
+        .option-item.locked label { cursor: default; }
+
+        /* ── SUBMIT BUTTON ── */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+            color: #0a1f18;
+            border: none;
+            border-radius: 8px;
+            padding: 0.55rem 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled {
+            background: var(--border);
+            color: var(--muted);
+            cursor: not-allowed;
+            transform: none;
+            opacity: 0.6;
+        }
+
+        /* ── FEEDBACK ── */
+        .feedback-message {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .feedback-message.show { display: block; }
+        .feedback-message.correct-fb {
+            background: rgba(39,174,96,0.1);
+            border-left: 3px solid var(--correct-bdr);
+            color: #9ef0b8;
+        }
+        .feedback-message.wrong-fb {
+            background: rgba(203,67,53,0.1);
+            border-left: 3px solid var(--wrong-bdr);
+            color: #f4b2aa;
+        }
+
+        /* ── FLOATING DASHBOARD ── */
+        .score-dashboard {
+            position: fixed;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            background: var(--dash-bg);
+            border: 1px solid var(--teal-dim);
+            border-radius: var(--radius);
+            padding: 1rem 1.1rem;
+            min-width: 168px;
+            box-shadow: var(--shadow), 0 0 0 1px rgba(46,196,160,0.08);
+            z-index: 999;
+            backdrop-filter: blur(8px);
+        }
+        .score-dashboard h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.18em;
+            color: var(--teal);
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.6rem;
+        }
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.55rem;
+            font-size: 0.8rem;
+        }
+        .score-metric span:first-child { color: var(--muted); }
+        .score-metric span:last-child  { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.82rem; }
+        .score-total {
+            border-top: 1px solid var(--border);
+            padding-top: 0.55rem;
+            margin-top: 0.3rem;
+        }
+        .score-total span:last-child { color: var(--orange); font-size: 1rem; }
+
+        /* ── PROGRESS BAR ── */
+        .progress-wrap {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 0.9rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--teal-dim), var(--teal));
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 1.4rem 1rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            letter-spacing: 0.04em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 680px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0; top: auto; right: 0; left: 0;
+                transform: none;
+                border-radius: var(--radius) var(--radius) 0 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem 1rem;
+                align-items: center;
+                padding: 0.7rem 1rem;
+                min-width: unset;
+                border-top: 2px solid var(--teal-dim);
+            }
+            .score-dashboard h4 { display: none; }
+            .score-metric { margin: 0; gap: 0.3rem; }
+            .score-total { border-top: none; padding-top: 0; margin: 0; }
+            .progress-wrap { display: none; }
+            .container { padding-bottom: 8rem; }
+        }
+
+        /* Answered badge */
+        .answered-badge {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            padding: 0.18rem 0.6rem;
+            border-radius: 10px;
+            margin-left: 0.7rem;
+            vertical-align: middle;
+        }
+        .badge-correct { background: rgba(39,174,96,0.2); color: #5de89b; }
+        .badge-wrong   { background: rgba(203,67,53,0.2); color: #f4826e; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>INTERACTIVE EDUCATION</h1>
+    <h2>By DR. SHOBHIT SAXENA</h2>
+    <div class="chapter-badge">Chapter 7 · Structural Organisation in Animals — Complete Line-by-Line Database</div>
+</header>
+
+<div class="container">
+
+    <div class="rules-card">
+        <h3>Exhaustive Line-by-Line Review Database</h3>
+        <p>Every factual assertion from NCERT Chapter 7 has been systematically isolated into a testing prompt — from the chapter introduction through morphology, all organ systems of the frog, and the summary. Assessment is instantaneous and locked upon submission.</p>
+        <div class="scoring-pills">
+            <span class="pill pill-correct">✔ Correct → +4 Marks</span>
+            <span class="pill pill-wrong">✘ Incorrect → −1 Mark</span>
+            <span class="pill pill-total">Total Questions: 60</span>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 1: CHAPTER INTRODUCTION
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Chapter Introduction — Levels of Organisation</h3>
+
+        <div class="question-block" id="qblock-1">
+            <div class="question-num">Q 01 / 60</div>
+            <div class="question-text">In unicellular organisms, all functions like digestion, respiration and reproduction are performed by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q1" value="A"> A) A group of specialised cells</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="B"> B) A single cell</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Tissues</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Organ systems</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(1,'B','The NCERT text explicitly states: "In unicellular organisms, all functions like digestion, respiration and reproduction are performed by a single cell."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-1"></div>
+        </div>
+
+        <div class="question-block" id="qblock-2">
+            <div class="question-num">Q 02 / 60</div>
+            <div class="question-text">Which simple multicellular organism is cited in the chapter as having thousands of each type of cell?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Amoeba</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Hydra</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Planaria</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Sponge</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(2,'B','The text states: "The body of a simple organism like Hydra is made of different types of cells and the number of cells in each type can be in thousands."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-2"></div>
+        </div>
+
+        <div class="question-block" id="qblock-3">
+            <div class="question-num">Q 03 / 60</div>
+            <div class="question-text">A group of similar cells along with intercellular substances that perform a specific function is defined as a:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Organ</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Organ system</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Tissue</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Cell colony</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(3,'C','The NCERT defines: "a group of similar cells alongwith intercellular substances perform a specific function. Such an organisation is called tissue."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-3"></div>
+        </div>
+
+        <div class="question-block" id="qblock-4">
+            <div class="question-num">Q 04 / 60</div>
+            <div class="question-text">How many basic types of tissues do all complex animals consist of?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Two</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Three</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Five</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Four</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(4,'D','The NCERT states: "all complex animals consist of only four basic types of tissues."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-4"></div>
+        </div>
+
+        <div class="question-block" id="qblock-5">
+            <div class="question-num">Q 05 / 60</div>
+            <div class="question-text">When two or more organs perform a common function by their physical and/or chemical interaction, they form an:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Organ</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Organ system</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Tissue complex</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Functional unit</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(5,'B','The text states: "When two or more organs perform a common function by their physical and/or chemical interaction, they together form organ system."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-5"></div>
+        </div>
+
+        <div class="question-block" id="qblock-6">
+            <div class="question-num">Q 06 / 60</div>
+            <div class="question-text">The heart is cited as an example of an organ that consists of all four basic tissue types. Which of the following is NOT one of them?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Epithelial tissue</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Connective tissue</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Adipose tissue</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Neural tissue</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(6,'C','The NCERT says: "our heart consists of all the four types of tissues, i.e., epithelial, connective, muscular and neural." Adipose tissue is not listed.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-6"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2: ORGAN AND ORGAN SYSTEM (7.1)
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 7.1 — Organ and Organ System</h3>
+
+        <div class="question-block" id="qblock-7">
+            <div class="question-num">Q 07 / 60</div>
+            <div class="question-text">The discernible trend observed in the complexity of organs and organ systems across animals is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Adaptive trend</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Developmental trend</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Evolutionary trend</label></li>
+                <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Functional trend</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(7,'C','The NCERT text states: "This discernable trend is called evolutionary trend (You will study the details in class XII)."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-7"></div>
+        </div>
+
+        <div class="question-block" id="qblock-8">
+            <div class="question-num">Q 08 / 60</div>
+            <div class="question-text">The study of form or externally visible features of an organism is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Anatomy</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Physiology</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Morphology</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Histology</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(8,'C','"Morphology refers to study of form or externally visible features." — NCERT, Chapter 7.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-8"></div>
+        </div>
+
+        <div class="question-block" id="qblock-9">
+            <div class="question-num">Q 09 / 60</div>
+            <div class="question-text">The study of the morphology of internal organs in animals is conventionally termed:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Morphology</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Anatomy</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Taxonomy</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Cytology</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(9,'B','"The word anatomy conventionally is used for the study of morphology of internal organs in the animals." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-9"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3: FROGS — GENERAL INTRODUCTION (7.2)
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 7.2 — Frogs: General Introduction</h3>
+
+        <div class="question-block" id="qblock-10">
+            <div class="question-num">Q 10 / 60</div>
+            <div class="question-text">Frogs belong to which class and phylum respectively?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Reptilia — Chordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Amphibia — Chordata</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Amphibia — Arthropoda</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Pisces — Chordata</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(10,'B','"Frogs can live both on land and in freshwater and belong to class Amphibia of phylum Chordata." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-10"></div>
+        </div>
+
+        <div class="question-block" id="qblock-11">
+            <div class="question-num">Q 11 / 60</div>
+            <div class="question-text">The most common species of frog found in India is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Rana hexadactyla</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Bufo bufo</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Rana tigrina</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Hyla arborea</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(11,'C','"The most common species of frog found in India is Rana tigrina." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-11"></div>
+        </div>
+
+        <div class="question-block" id="qblock-12">
+            <div class="question-num">Q 12 / 60</div>
+            <div class="question-text">Animals whose body temperature varies with the temperature of the environment are called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Homeotherms</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Endotherms</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Poikilotherms</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Thermoregulators</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(12,'C','"Their body temperature varies with the temperature of the environment. Such animals are called cold blooded or poikilotherms." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-12"></div>
+        </div>
+
+        <div class="question-block" id="qblock-13">
+            <div class="question-num">Q 13 / 60</div>
+            <div class="question-text">The protective coloration (ability to change colour) that helps frogs hide from enemies is specifically called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Camouflage</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Mimicry</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Aposematism</label></li>
+                <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Counter-shading</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(13,'B','"They have the ability to change the colour to hide them from their enemies (camouflage). This protective coloration is called mimicry." — NCERT. Note: the act is camouflage but the coloration strategy is termed mimicry in the text.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-13"></div>
+        </div>
+
+        <div class="question-block" id="qblock-14">
+            <div class="question-num">Q 14 / 60</div>
+            <div class="question-text">The dormancy frogs undergo during peak summer (in deep burrows) is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Hibernation</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Brumation</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Aestivation</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Torpor</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(14,'C','"This is known as summer sleep (aestivation) and winter sleep (hibernation) respectively." — NCERT. Summer = aestivation.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-14"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 4: MORPHOLOGY (7.2.1)
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 7.2.1 — Morphology of Frog</h3>
+
+        <div class="question-block" id="qblock-15">
+            <div class="question-num">Q 15 / 60</div>
+            <div class="question-text">The skin of a frog is smooth and slippery due to the presence of:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Keratin</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Mucus</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Sebum</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Collagen</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(15,'B','"The skin is smooth and slippery due to the presence of mucus." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-15"></div>
+        </div>
+
+        <div class="question-block" id="qblock-16">
+            <div class="question-num">Q 16 / 60</div>
+            <div class="question-text">The colour of the dorsal side of a frog's body is generally:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Brown with yellow spots</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Pale yellow (uniform)</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Olive green with dark irregular spots</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Bright green with white stripes</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(16,'C','"The colour of dorsal side of body is generally olive green with dark irregular spots." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-16"></div>
+        </div>
+
+        <div class="question-block" id="qblock-17">
+            <div class="question-num">Q 17 / 60</div>
+            <div class="question-text">The colour of the ventral (belly) side of a frog's skin is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Olive green</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Uniformly pale yellow</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Dark brown</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Spotted white</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(17,'B','"On the ventral side the skin is uniformly pale yellow." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-17"></div>
+        </div>
+
+        <div class="question-block" id="qblock-18">
+            <div class="question-num">Q 18 / 60</div>
+            <div class="question-text">How does the frog obtain water?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q18" value="A"> A) By drinking through the mouth</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="B"> B) By absorbing it through the skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Through its nostrils</label></li>
+                <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Via food alone</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(18,'B','"The frog never drinks water but absorb it through the skin." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-18"></div>
+        </div>
+
+        <div class="question-block" id="qblock-19">
+            <div class="question-num">Q 19 / 60</div>
+            <div class="question-text">The body of a frog is divisible into:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Head, neck and trunk</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Head, trunk and tail</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Head and trunk only</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Head, thorax and abdomen</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(19,'C','"Body of a frog is divisible into head and trunk. A neck and tail are absent." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-19"></div>
+        </div>
+
+        <div class="question-block" id="qblock-20">
+            <div class="question-num">Q 20 / 60</div>
+            <div class="question-text">The nictitating membrane in frogs primarily serves to:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Improve vision in air</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Protect the eyes while in water</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Filter dust on land</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Absorb light for thermoregulation</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(20,'B','"Eyes are bulged and covered by a nictitating membrane that protects them while in water." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-20"></div>
+        </div>
+
+        <div class="question-block" id="qblock-21">
+            <div class="question-num">Q 21 / 60</div>
+            <div class="question-text">The membranous tympanum in frogs is located on either side of the:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Nostrils</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Mouth</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Eyes</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Forelimbs</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(21,'C','"On either side of eyes a membranous tympanum (ear) receives sound signals." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-21"></div>
+        </div>
+
+        <div class="question-block" id="qblock-22">
+            <div class="question-num">Q 22 / 60</div>
+            <div class="question-text">How many digits are present on the hind limbs of a frog?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Four</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Six</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Three</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Five</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(22,'D','"The hind limbs end in five digits and they are larger and muscular than fore limbs that end in four digits." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-22"></div>
+        </div>
+
+        <div class="question-block" id="qblock-23">
+            <div class="question-num">Q 23 / 60</div>
+            <div class="question-text">The webbed digits of a frog's feet primarily help in:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Leaping on land</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Burrowing in soil</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Swimming</label></li>
+                <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Grasping prey</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(23,'C','"Feet have webbed digits that help in swimming." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-23"></div>
+        </div>
+
+        <div class="question-block" id="qblock-24">
+            <div class="question-num">Q 24 / 60</div>
+            <div class="question-text">Male frogs can be distinguished from female frogs by the presence of (choose ALL correct features — select the best single answer):</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Larger body size and brighter colour</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Sound-producing vocal sacs and a copulatory pad on the first digit of forelimbs</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Longer hind limbs only</label></li>
+                <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Absence of tympanum</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(24,'B','"Male frogs can be distinguished by the presence of sound producing vocal sacs and also a copulatory pad on the first digit of the fore limbs which are absent in female frogs." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-24"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 5: DIGESTIVE SYSTEM (7.2.2)
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ 7.2.2 Anatomy — Digestive System</h3>
+
+        <div class="question-block" id="qblock-25">
+            <div class="question-num">Q 25 / 60</div>
+            <div class="question-text">The alimentary canal of frogs is short because frogs are:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Herbivores</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Omnivores</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Carnivores</label></li>
+                <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Detritivores</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(25,'C','"The alimentary canal is short because frogs are carnivores and hence the length of intestine is reduced." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-25"></div>
+        </div>
+
+        <div class="question-block" id="qblock-26">
+            <div class="question-num">Q 26 / 60</div>
+            <div class="question-text">The correct sequence of the alimentary canal in a frog from mouth to exterior is:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Mouth → Stomach → Oesophagus → Intestine → Rectum → Cloaca</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Mouth → Buccal cavity → Pharynx → Oesophagus → Stomach → Intestine → Rectum → Cloaca</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Mouth → Oesophagus → Stomach → Pharynx → Intestine → Cloaca</label></li>
+                <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Mouth → Buccal cavity → Oesophagus → Intestine → Stomach → Rectum → Cloaca</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(26,'B','The NCERT describes: mouth → buccal cavity → pharynx → oesophagus → stomach → intestine → rectum → cloaca. Option B matches this sequence exactly.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-26"></div>
+        </div>
+
+        <div class="question-block" id="qblock-27">
+            <div class="question-num">Q 27 / 60</div>
+            <div class="question-text">Bile in frogs is secreted by the liver and stored in the:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Pancreas</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Spleen</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Gall bladder</label></li>
+                <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Duodenum</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(27,'C','"Liver secretes bile that is stored in the gall bladder." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-27"></div>
+        </div>
+
+        <div class="question-block" id="qblock-28">
+            <div class="question-num">Q 28 / 60</div>
+            <div class="question-text">Food is captured by the frog's tongue which is described as:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Long and tubular</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Flat and sticky</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Bilobed</label></li>
+                <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Pointed and retractile</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(28,'C','"Food is captured by the bilobed tongue." — NCERT. The summary also confirms it is bilobed at the tip.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-28"></div>
+        </div>
+
+        <div class="question-block" id="qblock-29">
+            <div class="question-num">Q 29 / 60</div>
+            <div class="question-text">Digestion of food in the stomach of a frog takes place by the action of:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Bile and trypsin</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="B"> B) HCl and gastric juices</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Pancreatic juice and bile</label></li>
+                <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Salivary amylase only</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(29,'B','"Digestion of food takes place by the action of HCl and gastric juices secreted from the walls of the stomach." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-29"></div>
+        </div>
+
+        <div class="question-block" id="qblock-30">
+            <div class="question-num">Q 30 / 60</div>
+            <div class="question-text">Partially digested food passed from the stomach to the duodenum is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Bolus</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Chyle</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Chyme</label></li>
+                <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Emulsion</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(30,'C','"Partially digested food called chyme is passed from stomach to the first part of the small intestine, the duodenum." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-30"></div>
+        </div>
+
+        <div class="question-block" id="qblock-31">
+            <div class="question-num">Q 31 / 60</div>
+            <div class="question-text">Bile from the gall bladder and pancreatic juices from the pancreas enter the duodenum through a:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Hepatic vein</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Common bile duct</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Separate ducts respectively</label></li>
+                <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Pyloric sphincter</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(31,'B','"The duodenum receives bile from gall bladder and pancreatic juices from the pancreas through a common bile duct." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-31"></div>
+        </div>
+
+        <div class="question-block" id="qblock-32">
+            <div class="question-num">Q 32 / 60</div>
+            <div class="question-text">Digested food in the intestine of a frog is absorbed by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Finger-like folds called villi and microvilli</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Smooth walls of the colon</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Glandular cells of the stomach</label></li>
+                <li class="option-item"><label><input type="radio" name="q32" value="D"> D) The cloaca lining</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(32,'A','"Digested food is absorbed by the numerous finger-like folds in the inner wall of intestine called villi and microvilli." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-32"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 6: RESPIRATORY SYSTEM
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Anatomy — Respiratory System</h3>
+
+        <div class="question-block" id="qblock-33">
+            <div class="question-num">Q 33 / 60</div>
+            <div class="question-text">When in water, the frog uses which organ as its aquatic respiratory organ?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Gills</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Buccal cavity</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Lungs</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(33,'C','"In water, skin acts as aquatic respiratory organ (cutaneous respiration). Dissolved oxygen in the water is exchanged through the skin by diffusion." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-33"></div>
+        </div>
+
+        <div class="question-block" id="qblock-34">
+            <div class="question-num">Q 34 / 60</div>
+            <div class="question-text">Respiration by the lungs in frogs is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Cutaneous respiration</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Branchial respiration</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Buccal respiration</label></li>
+                <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Pulmonary respiration</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(34,'D','"The respiration by lungs is called pulmonary respiration." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-34"></div>
+        </div>
+
+        <div class="question-block" id="qblock-35">
+            <div class="question-num">Q 35 / 60</div>
+            <div class="question-text">The lungs of a frog are described as a pair of elongated, ___-coloured sac-like structures present in the upper part of the trunk region (thorax):</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Red</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Pink</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="C"> C) White</label></li>
+                <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Yellow</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(35,'B','"The lungs are a pair of elongated, pink coloured sac-like structures present in the upper part of the trunk region (thorax)." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-35"></div>
+        </div>
+
+        <div class="question-block" id="qblock-36">
+            <div class="question-num">Q 36 / 60</div>
+            <div class="question-text">During aestivation and hibernation, gaseous exchange in frogs takes place through:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Lungs only</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Buccal cavity only</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Gills</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(36,'C','"During aestivation and hibernation gaseous exchange takes place through skin." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-36"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 7: CIRCULATORY / VASCULAR SYSTEM
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Anatomy — Circulatory / Vascular System</h3>
+
+        <div class="question-block" id="qblock-37">
+            <div class="question-num">Q 37 / 60</div>
+            <div class="question-text">The vascular system of a frog is described as:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Well-developed open type</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Poorly developed closed type</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Well-developed closed type</label></li>
+                <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Open type with lymph sinuses</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(37,'C','"The vascular system of frog is well-developed closed type." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-37"></div>
+        </div>
+
+        <div class="question-block" id="qblock-38">
+            <div class="question-num">Q 38 / 60</div>
+            <div class="question-text">The heart of a frog is covered by a membrane called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Pleura</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Pericardium</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Endocardium</label></li>
+                <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Myocardium</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(38,'B','"Heart is a muscular structure…and is covered by a membrane called pericardium." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-38"></div>
+        </div>
+
+        <div class="question-block" id="qblock-39">
+            <div class="question-num">Q 39 / 60</div>
+            <div class="question-text">The frog heart has how many chambers?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Two (one atrium, one ventricle)</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Three (two atria, one ventricle)</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Four (two atria, two ventricles)</label></li>
+                <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Five including the sinus venosus</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(39,'B','"It has three chambers, two atria and one ventricle." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-39"></div>
+        </div>
+
+        <div class="question-block" id="qblock-40">
+            <div class="question-num">Q 40 / 60</div>
+            <div class="question-text">The triangular structure called sinus venosus joins which chamber of the frog heart?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Left atrium</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Right atrium</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Ventricle</label></li>
+                <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Conus arteriosus</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(40,'B','"A triangular structure called sinus venosus joins the right atrium. It receives blood through the major veins called vena cava." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-40"></div>
+        </div>
+
+        <div class="question-block" id="qblock-41">
+            <div class="question-num">Q 41 / 60</div>
+            <div class="question-text">The special venous connection between the liver and intestine in frogs is called the:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Renal portal system</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Hepatic portal system</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Pulmonary portal system</label></li>
+                <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Lymphatic portal system</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(41,'B','"Special venous connection between liver and intestine…is called hepatic portal system and the latter [kidney & lower body] is called renal portal system." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-41"></div>
+        </div>
+
+        <div class="question-block" id="qblock-42">
+            <div class="question-num">Q 42 / 60</div>
+            <div class="question-text">RBCs (erythrocytes) of frogs differ from mammalian RBCs in that they are:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Enucleate and biconcave</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Nucleated and contain haemoglobin</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Nucleated but lack haemoglobin</label></li>
+                <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Smaller and enucleate</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(42,'B','"RBC\'s are nucleated and contain red coloured pigment namely haemoglobin." — NCERT. Unlike human RBCs which are enucleate.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-42"></div>
+        </div>
+
+        <div class="question-block" id="qblock-43">
+            <div class="question-num">Q 43 / 60</div>
+            <div class="question-text">Lymph differs from blood in that it:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Lacks platelets and plasma</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Lacks a few proteins and RBCs</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Contains more WBCs</label></li>
+                <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Contains haemoglobin</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(43,'B','"The lymph is different from blood. It lacks few proteins and RBCs." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-43"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 8: EXCRETORY SYSTEM
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Anatomy — Excretory System</h3>
+
+        <div class="question-block" id="qblock-44">
+            <div class="question-num">Q 44 / 60</div>
+            <div class="question-text">The excretory system of frogs consists of:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Kidneys, ureters, cloaca and urinary bladder</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Kidneys, urethra, bladder and skin</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Malpighian tubules and rectum</label></li>
+                <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Kidneys, ureters and urethra</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(44,'A','"The excretory system consists of a pair of kidneys, ureters, cloaca and urinary bladder." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-44"></div>
+        </div>
+
+        <div class="question-block" id="qblock-45">
+            <div class="question-num">Q 45 / 60</div>
+            <div class="question-text">The kidneys of frogs are described as compact, dark red and bean-like structures situated on:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Both sides of the vertebral column</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="B"> B) The ventral body wall</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="C"> C) The dorsal surface of the stomach</label></li>
+                <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Adjacent to the liver only</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(45,'A','"These are compact, dark red and bean like structures situated a little posteriorly in the body cavity on both sides of vertebral column." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-45"></div>
+        </div>
+
+        <div class="question-block" id="qblock-46">
+            <div class="question-num">Q 46 / 60</div>
+            <div class="question-text">The structural and functional units of kidneys in frogs are called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Glomeruli</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Uriniferous tubules or nephrons</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Loop of Henle</label></li>
+                <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Collecting ducts</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(46,'B','"Each kidney is composed of several structural and functional units called uriniferous tubules or nephrons." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-46"></div>
+        </div>
+
+        <div class="question-block" id="qblock-47">
+            <div class="question-num">Q 47 / 60</div>
+            <div class="question-text">In male frogs, ureters act as:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Purely urinary ducts</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Urinogenital ducts opening into the cloaca</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Sperm ducts only</label></li>
+                <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Oviducts</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(47,'B','"Two ureters emerge from the kidneys in the male frogs. The ureters act as urinogenital duct which opens into the cloaca." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-47"></div>
+        </div>
+
+        <div class="question-block" id="qblock-48">
+            <div class="question-num">Q 48 / 60</div>
+            <div class="question-text">The frog is called a ureotelic animal because it excretes:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Ammonia</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Uric acid</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Urea</label></li>
+                <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Creatinine</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(48,'C','"The frog excretes urea and thus is a ureotelic animal." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-48"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 9: NERVOUS SYSTEM & SENSE ORGANS
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Anatomy — Nervous System & Sense Organs</h3>
+
+        <div class="question-block" id="qblock-49">
+            <div class="question-num">Q 49 / 60</div>
+            <div class="question-text">The nervous system of a frog is organised into how many sub-systems?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Two: central and peripheral</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Three: central, peripheral and autonomic</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Two: somatic and visceral</label></li>
+                <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Four divisions</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(49,'B','"The nervous system is organised into a central nervous system (brain and spinal cord), a peripheral nervous system (cranial and spinal nerves) and an autonomic nervous system (sympathetic and parasympathetic)." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-49"></div>
+        </div>
+
+        <div class="question-block" id="qblock-50">
+            <div class="question-num">Q 50 / 60</div>
+            <div class="question-text">How many pairs of cranial nerves arise from the frog's brain?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q50" value="A"> A) 12</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="B"> B) 8</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="C"> C) 10</label></li>
+                <li class="option-item"><label><input type="radio" name="q50" value="D"> D) 14</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(50,'C','"There are ten pairs of cranial nerves arising from the brain." — NCERT. (Note: Humans have 12 pairs; frogs have 10.)')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-50"></div>
+        </div>
+
+        <div class="question-block" id="qblock-51">
+            <div class="question-num">Q 51 / 60</div>
+            <div class="question-text">The forebrain of a frog includes which of the following components?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Optic lobes and medulla oblongata</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Cerebellum and pons</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Olfactory lobes, paired cerebral hemispheres and unpaired diencephalon</label></li>
+                <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Cerebellum and olfactory lobes</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(51,'C','"Forebrain includes olfactory lobes, paired cerebral hemispheres and unpaired diencephalon." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-51"></div>
+        </div>
+
+        <div class="question-block" id="qblock-52">
+            <div class="question-num">Q 52 / 60</div>
+            <div class="question-text">The midbrain of a frog is characterised by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Cerebellum</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="B"> B) A pair of optic lobes</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Medulla oblongata</label></li>
+                <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Olfactory lobes</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(52,'B','"The midbrain is characterised by a pair of optic lobes." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-52"></div>
+        </div>
+
+        <div class="question-block" id="qblock-53">
+            <div class="question-num">Q 53 / 60</div>
+            <div class="question-text">The sense organ for smell in frogs is the:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Taste buds</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Nasal epithelium</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Sensory papillae</label></li>
+                <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Tympanum</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(53,'B','The NCERT lists: "organs of touch (sensory papillae), taste (taste buds), smell (nasal epithelium), vision (eyes) and hearing (tympanum with internal ears)."')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-53"></div>
+        </div>
+
+        <div class="question-block" id="qblock-54">
+            <div class="question-num">Q 54 / 60</div>
+            <div class="question-text">In frogs, the ear functions as an organ of both:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Smell and hearing</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Hearing and balancing (equilibrium)</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Vision and vibration detection</label></li>
+                <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Pressure sensing and hearing only in air</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(54,'B','"The ear is an organ of hearing as well as balancing (equilibrium)." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-54"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 10: REPRODUCTIVE SYSTEM
+    ═══════════════════════════════════════════ -->
+    <div class="section-container">
+        <h3 class="section-title">§ Anatomy — Reproductive System</h3>
+
+        <div class="question-block" id="qblock-55">
+            <div class="question-num">Q 55 / 60</div>
+            <div class="question-text">The testes in male frogs are attached to the upper part of kidneys by a double fold of peritoneum called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Mesovarium</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="B"> B) Mesorchium</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Peritoneum fold</label></li>
+                <li class="option-item"><label><input type="radio" name="q55" value="D"> D) Scrotum</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(55,'B','"a pair of yellowish ovoid testes…are found adhered to the upper part of kidneys by a double fold of peritoneum called mesorchium." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-55"></div>
+        </div>
+
+        <div class="question-block" id="qblock-56">
+            <div class="question-num">Q 56 / 60</div>
+            <div class="question-text">How many vasa efferentia arise from the testes of a male frog?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q56" value="A"> A) 2–4</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="B"> B) 5–7</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="C"> C) 10–12</label></li>
+                <li class="option-item"><label><input type="radio" name="q56" value="D"> D) 15–20</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(56,'C','"Vasa efferentia are 10-12 in number that arise from testes." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-56"></div>
+        </div>
+
+        <div class="question-block" id="qblock-57">
+            <div class="question-num">Q 57 / 60</div>
+            <div class="question-text">The cloaca in frogs is described as a small, median chamber used to pass:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Only urine and faeces</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Faecal matter, urine and sperms to the exterior</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Only reproductive products</label></li>
+                <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Metabolic gases and nitrogenous waste</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(57,'B','"The cloaca is a small, median chamber that is used to pass faecal matter, urine and sperms to the exterior." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-57"></div>
+        </div>
+
+        <div class="question-block" id="qblock-58">
+            <div class="question-num">Q 58 / 60</div>
+            <div class="question-text">How many ova can a mature female frog lay at one time?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q58" value="A"> A) 500–1000</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="B"> B) 1000–1500</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="C"> C) 2500–3000</label></li>
+                <li class="option-item"><label><input type="radio" name="q58" value="D"> D) 5000–6000</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(58,'C','"A mature female can lay 2500 to 3000 ova at a time." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-58"></div>
+        </div>
+
+        <div class="question-block" id="qblock-59">
+            <div class="question-num">Q 59 / 60</div>
+            <div class="question-text">The larval stage involved in the development of frogs is called:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Nauplius</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Tadpole</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Planula</label></li>
+                <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Trochophore</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(59,'B','"Development involves a larval stage called tadpole. Tadpole undergoes metamorphosis to form the adult." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-59"></div>
+        </div>
+
+        <div class="question-block last-in-section" id="qblock-60">
+            <div class="question-num">Q 60 / 60</div>
+            <div class="question-text">Frogs maintain ecological balance because they serve as an important link in the food chain and food web. Additionally, frogs benefit mankind directly by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Aerating soil through burrowing</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Eating insects and protecting crops</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Consuming algae in water bodies</label></li>
+                <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Producing enzymes used in biotechnology</label></li>
+            </ul>
+            <button class="submit-btn" onclick="checkAnswer(60,'B','"Frogs are beneficial for mankind because they eat insects and protect the crop." — NCERT.')">Submit Answer</button>
+            <div class="feedback-message" id="feedback-60"></div>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<!-- ═══ FLOATING DASHBOARD ═══ -->
+<div class="score-dashboard" id="floating-score">
+    <h4>⬡ NEET Live Tracker</h4>
+    <div class="score-metric">
+        <span>Attempted</span>
+        <span id="stat-attempted">0 / 60</span>
+    </div>
+    <div class="score-metric">
+        <span>Correct</span>
+        <span id="stat-correct" style="color:#5de89b;">0</span>
+    </div>
+    <div class="score-metric">
+        <span>Incorrect</span>
+        <span id="stat-incorrect" style="color:#f4826e;">0</span>
+    </div>
+    <div class="score-metric score-total">
+        <span>Net Score</span>
+        <span id="stat-score">0 M</span>
+    </div>
+    <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+</div>
+
+<footer>
+    &copy; Copyright 2026. All Rights Reserved. &nbsp;|&nbsp; Interactive Education System Portfolio &nbsp;|&nbsp; Dr. Shobhit Saxena<br>
+    Content adapted line-by-line from NCERT Biology Class XI, Chapter 7 — Structural Organisation in Animals
+</footer>
+
+<script>
+    const TOTAL = 60;
+    const state = {
+        attempted: 0,
+        correct: 0,
+        incorrect: 0,
+        answered: {}
+    };
+
+    function checkAnswer(qNum, correctLetter, explanation) {
+        if (state.answered[qNum]) return;
+
+        const radios = document.querySelectorAll(`input[name="q${qNum}"]`);
+        let selected = null;
+        radios.forEach(r => { if (r.checked) selected = r.value; });
+
+        if (!selected) {
+            const btn = document.querySelector(`#qblock-${qNum} .submit-btn`);
+            btn.style.animation = 'none';
+            btn.textContent = '⚠ Select an option!';
+            setTimeout(() => { btn.textContent = 'Submit Answer'; }, 1500);
+            return;
+        }
+
+        state.answered[qNum] = true;
+        state.attempted++;
+
+        const block = document.getElementById(`qblock-${qNum}`);
+        const feedbackEl = document.getElementById(`feedback-${qNum}`);
+        const btn = block.querySelector('.submit-btn');
+        const optionItems = block.querySelectorAll('.option-item');
+
+        // Lock all radios and button
+        radios.forEach(r => { r.disabled = true; });
+        btn.disabled = true;
+        optionItems.forEach(item => item.classList.add('locked'));
+
+        // Find correct and selected items
+        let correctItem = null, selectedItem = null;
+        optionItems.forEach(item => {
+            const radio = item.querySelector('input[type="radio"]');
+            if (radio.value === correctLetter) correctItem = item;
+            if (radio.value === selected) selectedItem = item;
+        });
+
+        if (selected === correctLetter) {
+            state.correct++;
+            correctItem.classList.add('correct-ans');
+            feedbackEl.className = 'feedback-message show correct-fb';
+            feedbackEl.innerHTML = `<strong>✔ Correct! (+4 Marks)</strong><br>${explanation}`;
+            block.style.borderLeft = '3px solid #27ae60';
+        } else {
+            state.incorrect++;
+            selectedItem.classList.add('wrong-ans');
+            correctItem.classList.add('correct-ans');
+            feedbackEl.className = 'feedback-message show wrong-fb';
+            feedbackEl.innerHTML = `<strong>✘ Incorrect. (−1 Mark)</strong>&nbsp; Correct answer: <strong>${correctLetter}</strong><br>${explanation}`;
+            block.style.borderLeft = '3px solid #cb4335';
+        }
+
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        const netScore = (state.correct * 4) - (state.incorrect * 1);
+        document.getElementById('stat-attempted').textContent = `${state.attempted} / ${TOTAL}`;
+        document.getElementById('stat-correct').textContent   = state.correct;
+        document.getElementById('stat-incorrect').textContent = state.incorrect;
+        document.getElementById('stat-score').textContent     = `${netScore >= 0 ? '+' : ''}${netScore} M`;
+        document.getElementById('progress-fill').style.width  = `${(state.attempted / TOTAL) * 100}%`;
+    }
+</script>
+</body>
+</html>

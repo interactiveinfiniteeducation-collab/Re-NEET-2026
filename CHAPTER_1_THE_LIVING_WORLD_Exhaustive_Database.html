@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - The Living World Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --primary-light: #2c6b56;
+            --accent-color: #14b8a6;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --correct-color: #27ae60;
+            --correct-bg: #e8f8f5;
+            --incorrect-color: #cb4335;
+            --incorrect-bg: #fceae9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-block {
+            padding: 1.2rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .question-block:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 2px 8px rgba(20, 184, 166, 0.1);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .option-item {
+            margin-bottom: 0.6rem;
+            padding: 0.6rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: var(--primary-light);
+        }
+
+        .option-item label {
+            width: 100%;
+            cursor: pointer;
+            display: block;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.15);
+            accent-color: var(--primary-light);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .submit-btn:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 500;
+            border-left: 4px solid transparent;
+        }
+
+        /* Lock states */
+        .question-block.correct-locked {
+            border: 2px solid var(--correct-color);
+            background-color: rgba(39, 174, 96, 0.02);
+        }
+
+        .question-block.incorrect-locked {
+            border: 2px solid var(--incorrect-color);
+            background-color: rgba(203, 67, 53, 0.02);
+        }
+
+        .option-item.correct-choice {
+            border: 2px solid var(--correct-color) !important;
+            background-color: var(--correct-bg) !important;
+            color: #196f3d;
+            font-weight: 600;
+        }
+
+        .option-item.incorrect-choice {
+            border: 2px solid var(--incorrect-color) !important;
+            background-color: var(--incorrect-bg) !important;
+            color: #922b21;
+        }
+
+        /* Floating Score Dashboard */
+        .score-dashboard {
+            position: fixed;
+            right: 20px;
+            top: 120px;
+            width: 220px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            border-top: 2px dashed #e2e8f0;
+            margin-top: 0.8rem;
+            padding-top: 0.6rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        #stat-score {
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 4rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1200px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                left: 0;
+                right: 0;
+                width: 100%;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                padding: 0.5rem 1rem;
+                box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            }
+            .score-dashboard h4 {
+                display: none;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                flex-direction: column;
+                align-items: center;
+            }
+            .score-total {
+                border-top: none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+            body {
+                padding-bottom: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            UNIT 7 &amp; CHAPTER 1: THE LIVING WORLD (Exhaustive Database)
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every conceptual assertion within the text has been systematically isolated into a testing prompt. Assessment is instantaneous upon submitting an individual question block. NEET Rigor: <strong>+4 Marks</strong> for correct, <strong>-1 Mark</strong> for incorrect options.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">UNIT 7: DIVERSITY IN THE LIVING WORLD (Unit Introduction)</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. According to the text, how is biology fundamentally defined?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) The study of physical chemical dynamics of inanimate ecosystems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) The science of life forms and living processes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) The technological manipulation of cellular machinery</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) The historical account of planetary atmospheric changes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'The text states: \'Biology is the science of life forms and living processes.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. What did early man deify due to a sense of awe or fear?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Intracellular molecular pathways</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Microscopic visible entities and multicellular cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Some inanimate matter (wind, sea, fire etc.) and some among animals and plants</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Evolutionary pathways of biological organisms exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'The text reads: \'Early man deified some of the inanimate matter (wind, sea, fire etc.) and some among the animals and plants.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Societies that indulged in which view of biology could register only limited progress in biological knowledge?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Ecocentric view</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Anthropocentric view</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Phylogenetic view</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Evolutionary cladistic view</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'The textbook notes: \'Societies which indulged in anthropocentric view of biology could register limited progress in biological knowledge.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. What development out of necessity brought in detailed systems of identification, nomenclature, and classification?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Random philosophical treatises on biodiversity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Systematic and monumental description of life forms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Ancient mystical deification rituals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Early molecular alignment profiles</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'B', 'The text mentions: \'Systematic and monumental description of life forms brought in, out of necessity, detailed systems of identification, nomenclature and classification.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. What was the biggest spin-off of systematic descriptions of life forms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Industrial exploitation guidelines for plant materials</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Proof that organisms are entirely independent and unrelated</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Recognition of the sharing of similarities among living organisms both horizontally and vertically</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Discovery of non-living cellular matter sharing genetic material</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'C', 'The text highlights: \'The biggest spin off of such studies was the recognition of the sharing of similarities among living organisms both horizontally and vertically.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Which revelation led to cultural movements for the conservation of biodiversity?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Inanimate matter has greater survival values than life forms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) That all present day living organisms are related to each other and also to all organisms that ever lived on this earth</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Early man was completely aware of the physical constants of species diversity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Biological systems have independent origins on distinct continents</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'B', 'The text asserts: \'That all present day living organisms are related to each other and also to all organisms that ever lived on this earth, was a revelation which humbled man and led to cultural movements for conservation of biodiversity.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">SCIENTIST PROFILE: ERNST MAYR</h3>
+            
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. What title or moniker is widely associated with Ernst Mayr?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) The Linnaeus of the 20th century</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) The Agassiz of modern morphology</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) The Darwin of the 20th century</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) The Father of modern Ornithology</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'The text mentions that Ernst Mayr \'has been called \"The Darwin of the 20th century\".\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Where was Ernst Mayr born and what was his lifespan?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Uppsala, Sweden; 1707–1778</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Kempten, Germany; 1904–2004</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Cambridge, England; 1809–1882</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Harvard, USA; 1953–1975</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'The text explicitly states: \'Born on 5 July 1904, in Kempten, Germany... Mayr died at the age of 100 in the year 2004.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. Which title did Ernst Mayr assume when he retired from Harvard University's Faculty of Arts and Sciences in 1975?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Alexander Agassiz Professor of Zoology Emeritus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Senior Curator of Plant Taxonomical Systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Regius Chair of Evolutionary Genetics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Permanent Secretary of Biological Nomenclature</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'A', 'Per the text: \'Mayr joined Harvard\'s Faculty of Arts and Sciences in 1953 and retired in 1975, assuming the title Alexander Agassiz Professor of Zoology Emeritus.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. Which central question of evolutionary biology did Mayr 'almost single-handedly' establish?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) The structural definition of metabolic homeostasis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) The origin of species diversity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) The chemical base sequence of genomic architecture</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) The rate of horizontal gene duplication</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'B', 'The text notes: \'He almost single-handedly made the origin of species diversity the central question of evolutionary biology that it is today.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Ernst Mayr pioneered the currently accepted definition of which entity?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) A biological genus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) A biological species</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) A taxonomical order</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) An ecological community</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'B', 'The text explicitly states: \'He also pioneered the currently accepted definition of a biological species.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. What three awards are widely regarded as the 'triple crown of biology', and were awarded to Mayr?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Nobel Prize, Copley Medal, Linnean Medal</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Balzan Prize (1983), International Prize for Biology (1994), and Crafoord Prize (1999)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Darwin Medal, Albert Einstein Award, Turing Prize</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Fields Medal, Kyoto Prize, Tyler Prize</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'B', 'The text states: \'Mayr was awarded the three prizes widely regarded as the triple crown of biology: the Balzan Prize in 1983, the International Prize for Biology in 1994, and the Crafoord Prize in 1999.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">CHAPTER 1 INTRODUCTION: WHAT IS LIVING?</h3>
+            
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Which of the following is NOT listed in the text as an extraordinary habitat where living organisms are found?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Cold mountains and hot springs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Deciduous forests and deserts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Oceans and fresh water lakes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Stratospheric vacuum zones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'D', 'The habitats explicitly listed are \'cold mountains, deciduous forests, oceans, fresh water lakes, deserts or hot springs\'. Stratospheric vacuum zones are not mentioned.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. The textbook states that the reflection on 'what indeed is life?' contains two implicit questions. Which one do we, as scientists, attempt to reflect upon?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) The philosophical question: what the purpose of life is</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) The technical question: what living is as opposed to the non-living</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) The sociological question: how urban life shapes population dynamics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Both the philosophical and structural criteria simultaneously</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'B', 'The text explicitly states: \'As scientists, we shall not attempt answering the second [philosophical] question. We will try to reflect on - what is living?\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">SECTION 1.1: DIVERSITY IN THE LIVING WORLD</h3>
+            
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Each different kind of plant, animal or organism that you see represents a:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Genus aggregate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Taxonomical order</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Species</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Phylum cohort</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'C', 'The text says: \'Each different kind of plant, animal or organism that you see, represents a species.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. What is the current range of the number of species that are known and described?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) 1.2–1.5 billion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) 1.7–1.8 million</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) 5.0–10.0 million</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) 17–18 million</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'According to the text: \'The number of species that are known and described range between 1.7-1.8 million.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. The number and types of organisms present on earth is explicitly referred to as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Systematics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Biodiversity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Identification matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'C', 'The text states: \'This refers to biodiversity or the number and types of organisms present on earth.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. What creates confusion when referring to organisms globally if standard means are not implemented?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Variation in local names from place to place, even within a country</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Lack of physiological studies</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Absolute similarity of specific epithets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Standardized rules of Latin derivations</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'A', 'The text states: \'These local names would vary from place to place, even within a country. Probably you would recognise the confusion that would be created if we did not find ways and means...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. The process of standardizing the naming of living organisms such that a particular organism is known by the same name all over the world is defined as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Classification</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Identification</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Characterisation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'The text reads: \'Hence, there is a need to standardise the naming of living organisms such that a particular organism is known by the same name all over the world. This process is called nomenclature.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. Naming or nomenclature is only possible when the organism is described correctly and we know to what organism the name is attached. This preliminary step is known as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Binomial indexing</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Identification</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Systematics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Taxon division</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'B', 'The text clearly states: \'Obviously, nomenclature or naming is only possible when the organism is described correctly and we know to what organism the name is attached to. This is identification.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Expand the full scientific abbreviation: ICBN</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) International Council for Biological Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) International Code for Botanical Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Internal Code of Binomial Names</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) International Categorization of Botanical Nature</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'The text provides: \'International Code for Botanical Nomenclature (ICBN).\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. Expand the full scientific abbreviation: ICZN</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) International Council of Zoology Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) International Code of Zoological Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Internal Classification of Zoological Networks</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Intercontinental Code for Zoological Names</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'B', 'The text states: \'Animal taxonomists have evolved International Code of Zoological Nomenclature (ICZN).\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Scientific names ensure that each organism has how many names?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Two distinct scientific names depending on region</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Only one name</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Separate names for vegetative and reproductive phases</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Up to three horizontal taxonomic names</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'The text states: \'The scientific names ensure that each organism has only one name.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. Every scientific name provided under binomial nomenclature consists of which two structural components?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Order name and Family epithet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Generic name and specific epithet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Class title and Author designation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Kingdom classification and Sub-species locator</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'The text specifies: \'Each name has two components the Generic name and the specific epithet. This system of providing a name with two components is called Binomial nomenclature.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Which scientist proposed the system of Binomial Nomenclature practiced today?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Ernst Mayr</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Alexander Agassiz</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Carolus Linnaeus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Charles Darwin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'C', 'The text states: \'This naming system given by Carolus Linnaeus is being practised by biologists all over the world.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. In the scientific name of mango (*Mangifera indica*), which word represents the genus and which represents the specific epithet?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) *indica* is genus, *Mangifera* is specific epithet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) *Mangifera* is genus, *indica* is specific epithet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Both terms together represent a combined sub-species level rank</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) *Mangifera* is order, *indica* is family</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'The text states: \'In this name Mangifera represents the genus while indica, is a particular species, or a specific epithet.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. Universal Rules of Nomenclature: Biological names are generally in which language and written in which typography?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Greek language, written in bold</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) English language, written in underlined block letters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Latin language, written in italics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) German language, written in script formatting</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'C', 'Rule 1 states: \'Biological names are generally in Latin and written in italics. They are Latinised or derived from Latin irrespective of their origin.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. When biological names are handwritten, how must they be treated structurally according to the rules?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Enclosed entirely in square brackets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Separately underlined</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Fully capitalized across both words</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Joined together by a hyphen with no space</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'Rule 3 states: \'Both the words in a biological name, when handwritten, are separately underlined, or printed in italics to indicate their Latin origin.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. According to the capitalization rules of binomial nomenclature, how must the genus and specific epithet start?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Genus starts with a small letter, specific epithet with a capital letter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Both words must start with capital letters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Genus starts with a capital letter, specific epithet with a small letter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Both words must start with small letters</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'Rule 4 states: \'The first word denoting the genus starts with a capital letter while the specific epithet starts with a small letter.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. In the scientific designation *Mangifera indica Linn.*, what does 'Linn.' indicate?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) The location where the specimen was discovered (Linear plains)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) That the name is valid only for lineage tracking</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) The name of the author, indicating this species was first described by Linnaeus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) That the plant is a linear leaf morphotype</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'C', 'The text states: \'Name of the author appears after the specific epithet... written in an abbreviated form, e.g., Mangifera indica Linn. It indicates that this species was first described by Linnaeus.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. The process by which anything is grouped into convenient categories based on some easily observable characters is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Classification</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Characterisation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Systematics</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'The text defines: \'Classification is the process by which anything is grouped into convenient categories based on some easily observable characters.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. If you are told to think of 'mammals', what specific morphological characters are instantly associated with the group according to the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Three pairs of jointed legs and wings</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) External ears and body hair</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Microscopic unicellular structures</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Floral structures and net-veined leaves</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'B', 'The text says: \'Similarly, suppose we were to say \'mammals\', you would, of course, think of animals with external ears and body hair.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. What is the explicit scientific term used for convenient categories like 'Dogs', 'Mammals', 'Wheat', and 'Plants'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Monophyletic cohorts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Morphological aggregates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Taxa (singular: taxon)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Systema groups</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'C', 'The text notes: \'The scientific term for these categories is taxa.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. Do 'animals', 'mammals', and 'dogs' represent taxa at the same level?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Yes, they are taxonomically equivalent ranks</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) No, they represent taxa at different levels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Only in botanical nomenclature systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) They do not constitute scientific taxa at all</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'The text explains: \'Therefore, \'animals\', \'mammals\' and \'dogs\' represent taxa at different levels.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. What components form the absolute basis of modern taxonomic studies?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Local utility matrices and geographic land barriers only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) External and internal structure, along with the structure of cell, development process, and ecological information</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Just the economic value for food, clothing, and shelter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Fossil records derived exclusively from ocean beds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'The text states: \'External and internal structure, along with the structure of cell, development process and ecological information of organisms are essential and form the basis of modern taxonomic studies.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Which four sequential processes are explicitly listed as basic to taxonomy?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Exploration, Isolation, Extraction, Preservation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Characterisation, Identification, Classification and Nomenclature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Mutation, Selection, Adaptation, Speciation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Collection, Serialization, Publication, Monetization</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'B', 'The text states: \'Hence, characterisation, identification, classification and nomenclature are the processes that are basic to taxonomy.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. What criteria were the earliest classifications of human beings based upon?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Cell structural layouts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Evolutionary lines of descent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) The \'uses\' of various organisms (food, clothing, shelter)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Floral symmetry patterns</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'C', 'The text mentions: \'Hence, the earliest classifications were based on the \'uses\' of various organisms.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. The Latin word *systema*, from which 'Systematics' is derived, means:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Evolutionary branch tracking</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Systematic arrangement of organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Cellular configuration index</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Identification keys</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'B', 'The text reads: \'The word systematics is derived from the Latin word \'systema\' which means systematic arrangement of organisms.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. Which publication title was chosen by Linnaeus for his historical work?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Systema Botanical</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Organismal Hierarchy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Systema Naturae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Historia Animalium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'C', 'The textbook notes: \'Linnaeus used Systema Naturae as the title of his publication.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. What critical parameter does Systematics take into account that distinguishes it or enlarges its scope?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Cellular life span limits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Evolutionary relationships between organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Artificial greenhouse growth rates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Local names compilation dictionaries</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'The text explicitly outlines: \'Systematics takes into account evolutionary relationships between organisms.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">SECTION 1.2: TAXONOMIC CATEGORIES &amp; HIERARCHY</h3>
+            
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Classification is a multi-step process where each individual step represents a:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Morphological aggregate only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Rank or category</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Specific epithet exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Linear sequence of author codes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'The text states: \'Classification is not a single step process but involves hierarchy of steps in which each step represents a rank or category.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. A unit of classification representing a rank is commonly termed as a:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Phylum unit</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Taxon (plural: taxa)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Binary element</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Class cohort</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'The text notes: \'Each category, referred to as a unit of classification, in fact, represents a rank and is commonly termed as taxon (pl.: taxa).\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Insects share which common feature that renders them a recognizable, concrete object for classification?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Presence of a dorsal hollow nerve cord</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Three pairs of jointed legs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Chitinous endoskeletal scales</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Anacardiaceae line similarities</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'The text states: \'Insects represent a group of organisms sharing common features like three pairs of jointed legs.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Taxonomic groups or categories are distinct ______ entities and not merely ______ aggregates.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) morphological, biological</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) chemical, cellular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) biological, morphological</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) geographical, phylogenetic</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'C', 'The text reads: \'These taxonomic groups/categories are distinct biological entities and not merely morphological aggregates.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. List the correct sequence of common taxonomic categories developed in taxonomical studies from lowest to highest category:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Kingdom &rarr; Phylum &rarr; Class &rarr; Order &rarr; Family &rarr; Genus &rarr; Species</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Species &rarr; Genus &rarr; Family &rarr; Order &rarr; Class &rarr; Phylum/Division &rarr; Kingdom</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Species &rarr; Family &rarr; Genus &rarr; Class &rarr; Order &rarr; Division &rarr; Kingdom</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Genus &rarr; Species &rarr; Order &rarr; Family &rarr; Class &rarr; Kingdom &rarr; Phylum</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'Figure 1.1 and the text demonstrate the ascending hierarchy: species, genus, family, order, class, phylum/division, kingdom.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. What forms the basic requirement to place an individual organism into various taxonomic categories?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Knowledge of the local names of the country</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Knowledge of characters of an individual or group of organisms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Knowing the exact date of its description by Linnaeus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) The commercial use profile in industry</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'The text states: \'The basic requirement is the knowledge of characters of an individual or group of organisms.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. 1.2.1 Species: Taxonomic studies consider a group of individual organisms with ______ similarities as a species.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Supercial structural</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Fundamental</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Purely geographical</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Floral color-based</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'The text states: \'Taxonomic studies consider a group of individual organisms with fundamental similarities as a species.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. In the biological names *Mangifera indica*, *Solanum tuberosum*, and *Panthera leo*, which components represent the specific epithets?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) *Mangifera*, *Solanum*, *Panthera*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) *indica*, *tuberosum*, *leo*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) *Linn*, *indica*, *Solanum*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) *tuberosum*, *leo*, *Panthera*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'The text states: \'All the three names, indica, tuberosum and leo, represent the specific epithets...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Each genus may have one or more than one specific epithets representing different organisms. Which other specific epithet of *Panthera* and species of *Solanum* are mentioned in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) *Panthera* has *indica*; *Solanum* has *sapens*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) *Panthera* has *tigris*; *Solanum* includes *nigrum* and *melongena*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) *Panthera* has *domestica*; *Solanum* has *aestivum*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) *Panthera* has *pardus*; *Solanum* has *leo*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'The text mentions: \'For example, Panthera has another specific epithet called tigris and Solanum includes species like nigrum and melongena.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Human beings belong to the species ______ which is grouped in the genus ______.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) *tuberosum*, *Solanum*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) *sapiens*, *Homo*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) *Homo*, *sapiens*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) *indica*, *Mangifera*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'The text explicitly says: \'Human beings belong to the species sapiens which is grouped in the genus Homo.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. 1.2.2 Genus: A Genus can be conceptually described as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) An absolute biological entity with unique non-overlapping single-cell traits</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) An aggregate of closely related families</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) A group of related species which has more characters in common in comparison to species of other genera</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) The highest structural rank within the plant division system</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'C', 'The text defines Genus: \'Genus comprises a group of related species which has more characters in common in comparison to species of other genera. We can say that genera are aggregates of closely related species.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Potato and brinjal are two different species but both belong to which single genus?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) *Mangifera*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) *Solanum*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) *Petunia*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) *Datura*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'The text notes: \'For example, potato and brinjal are two different species but both belong to the genus Solanum.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. Which species are listed as belonging to the genus *Panthera*, and from which genus containing cats does it differ?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) *leo*, *nigrum*, *melongena*; differs from *Musca*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) *leo* (lion), *pardus* (leopard), and *tigris* (tiger); differs from genus *Felis*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) *sapiens*, *aestivum*; differs from *Canidae*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) *domestica*, *indica*; differs from *Solanum*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'The text mentions: \'Lion (Panthera leo), leopard (P. pardus) and tiger (P. tigris)... are all species of the genus Panthera. This genus differs from another genus Felis which includes cats.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. 1.2.3 Family: On what features are plant families specifically characterized?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Exclusively on leaf vein dimensions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Cellular chromosome numbers only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Both vegetative and reproductive features of plant species</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Local agricultural utility indices</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'C', 'The text reads: \'Families are characterised on the basis of both vegetative and reproductive features of plant species.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. Which three plant genera are placed together in the family Solanaceae?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) *Mangifera*, *Triticum*, *Homo*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) *Solanum*, *Petunia*, and *Datura*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) *Convolvulaceae*, *Anacardiaceae*, *Poaceae*</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) *Felis*, *Panthera*, *Canidae*</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'The text states: \'Among plants for example, three different genera Solanum, Petunia and Datura are placed in the family Solanaceae.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Genus *Panthera* and genus *Felis* are put together into which animal family?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Canidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Felidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Muscidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Hominidae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'The text notes: \'genus Panthera... is put along with genus, Felis (cats) in the family Felidae.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. Cats and dogs are separated into which two different families respectively?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Felidae and Canidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Canidae and Felidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Muscidae and Hominidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Solanaceae and Poaceae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'A', 'The text explicitly outlines: \'They are separated into two different families - - Felidae and Canidae, respectively.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. 1.2.4 Order: Order and other higher taxonomic categories are identified based on:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Single specific vegetative mutations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) The aggregates of characters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Distinct single cell metabolic rates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) The geographical zone elevation profile</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'The text states: \'Generally, order and other higher taxonomic categories are identified based on the aggregates of characters.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. Plant families like Convolvulaceae and Solanaceae are included in the order Polymoniales mainly based on which characters?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Vegetative stem parameters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Roots tissue configuration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Floral characters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Fruit size distribution</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'C', 'The text states: \'Plant families like Convolvulaceae, Solanaceae are included in the order Polymoniales mainly based on the floral characters.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. The animal order Carnivora includes which families?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Muscidae and Hominidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Felidae and Canidae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Solanaceae and Anacardiaceae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Poaceae and Convolvulaceae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'The text mentions: \'The animal order, Carnivora, includes families like Felidae and Canidae.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. 1.2.5 Class: Order Primata (monkey, gorilla, gibbon) is placed in Class Mammalia along with which other order?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Diptera</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Sapindales</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Carnivora</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Poales</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'C', 'The text states: \'For example, order Primata comprising monkey, gorilla and gibbon is placed in class Mammalia along with order Carnivora that includes animals like tiger, cat and dog.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. 1.2.6 Phylum: Classes comprising fishes, amphibians, reptiles, birds along with mammals constitute the higher category called Phylum Chordata based on which common features?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Three pairs of jointed legs and exoskeleton</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Presence of notochord and dorsal hollow neural system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Presence of body hair and external ears exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Direct vegetative reproduction potential</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'B', 'The text states: \'All these, based on the common features like presence of notochord and dorsal hollow neural system, are included in phylum Chordata.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. In case of plants, classes with a few similar characters are assigned to a higher category called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Phylum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Division</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Order</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Family matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'The text notes: \'In case of plants, classes with a few similar characters are assigned to a higher category called Division.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. What happens to the number of common characteristics as we move higher from species to kingdom in the taxonomic hierarchy?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) The number of common characteristics goes on increasing</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) The number of common characteristics remains completely constant</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) The number of common characteristics goes on decreasing</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) It doubles at each consecutive vertical tier</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'C', 'The text explicitly says: \'Say, for example, as we go higher from species to kingdom, the number of common characteristics goes on decreasing.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Complete the principle stated in the text: 'Lower the taxa, ______ are the characteristics that the members within the taxon share.'</div >
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) fewer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) more</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) more highly unpredictable</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) completely unshared</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'The textbook asserts: \'Lower the taxa, more are the characteristics that the members within the taxon share.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">TABLE 1.1: ORGANISMS WITH THEIR TAXONOMIC CATEGORIES</h3>
+            
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. Match the taxonomic categories for Man (*Homo sapiens*) correctly according to Table 1.1:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) Family: Muscidae, Order: Diptera, Class: Insecta</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) Family: Hominidae, Order: Primata, Class: Mammalia, Phylum: Chordata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) Family: Anacardiaceae, Order: Sapindales, Class: Dicotyledonae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) Family: Poaceae, Order: Poales, Class: Monocotyledonae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'Table 1.1 explicitly maps Man to Hominidae (Family), Primata (Order), Mammalia (Class), Chordata (Phylum).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. According to Table 1.1, what is the Family, Order, Class, and Phylum of Housefly (*Musca domestica*)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Hominidae, Primata, Mammalia, Chordata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) Muscidae, Diptera, Insecta, Arthropoda</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Anacardiaceae, Sapindales, Dicotyledonae, Angiospermae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Poaceae, Poales, Monocotyledonae, Angiospermae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'B', 'Table 1.1 explicitly fields Housefly as: Muscidae (Family), Diptera (Order), Insecta (Class), Arthropoda (Phylum).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. According to Table 1.1, which Family and Order does Mango (*Mangifera indica*) belong to?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Family: Poaceae; Order: Poales</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Family: Muscidae; Order: Diptera</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Family: Anacardiaceae; Order: Sapindales</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Family: Hominidae; Order: Primata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'C', 'Table 1.1 maps Mango to Family: Anacardiaceae and Order: Sapindales.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. What is the Class and Phylum/Division of Wheat (*Triticum aestivum*) as listed in Table 1.1?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Class: Dicotyledonae; Division: Angiospermae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Class: Monocotyledonae; Division: Angiospermae</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Class: Insecta; Phylum: Arthropoda</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) Class: Mammalia; Phylum: Chordata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'B', 'Table 1.1 indicates that Wheat belongs to Class: Monocotyledonae and Division: Angiospermae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+
+            <div class="question-block" id="qblock-70">
+                <div class="question-text">Q70. From Exercise Question 5, identify the correctly written scientific name of Mango:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q70" value="A"> A) Mangifera Indica</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="B"> B) Mangifera indica</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="C"> C) mangifera indica</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="D"> D) MANGIFERA INDICA</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(70, 'B', 'According to binomial nomenclature rules, the genus name begins with a capital letter and the specific epithet begins with a small letter (Mangifera indica).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-70"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 70</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: var(--correct-color);">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: var(--incorrect-color);">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook standards.
+    </footer>
+
+    <script>
+        // State dictionary mapping user interactions
+        const totalQuestions = 70;
+        const userState = {};
+        
+        let attemptedCount = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Block multiple submission attempts
+            if (userState[qNum]) return;
+
+            const selectedRadio = document.querySelector(`input[name="q${qNum}"]:checked`);
+            
+            if (!selectedRadio) {
+                alert("Please select an option before submitting!");
+                return;
+            }
+
+            const chosenValue = selectedRadio.value;
+            userState[qNum] = chosenValue;
+            attemptedCount++;
+
+            const qBlock = document.getElementById(`qblock-${qNum}`);
+            const feedbackBlock = document.getElementById(`feedback-${qNum}`);
+            const optionsItems = qBlock.querySelectorAll('.option-item');
+
+            // Disable all radio buttons inside this question block
+            qBlock.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            // Disable the current block button
+            qBlock.querySelector('.submit-btn').disabled = true;
+
+            let isCorrect = (chosenValue === correctLetter);
+
+            // Style options item based on choices
+            optionsItems.forEach(item => {
+                const radioInput = item.querySelector('input[type="radio"]');
+                if (radioInput.value === correctLetter) {
+                    item.classList.add('correct-choice');
+                }
+                if (radioInput.value === chosenValue && !isCorrect) {
+                    item.classList.add('incorrect-choice');
+                }
+            });
+
+            // Handle evaluation messaging and metrics
+            feedbackBlock.style.display = "block";
+            if (isCorrect) {
+                correctCount++;
+                qBlock.classList.add('correct-locked');
+                feedbackBlock.innerHTML = `<strong>Correct!</strong> ${explanationText}`;
+                feedbackBlock.style.backgroundColor = "var(--correct-bg)";
+                feedbackBlock.style.color = "#196f3d";
+                feedbackBlock.style.borderLeftColor = "var(--correct-color)";
+            } else {
+                incorrectCount++;
+                qBlock.classList.add('incorrect-locked');
+                feedbackBlock.innerHTML = `<strong>Incorrect.</strong> The correct choice is ${correctLetter}. <br><small>${explanationText}</small>`;
+                feedbackBlock.style.backgroundColor = "var(--incorrect-bg)";
+                feedbackBlock.style.color = "#922b21";
+                feedbackBlock.style.borderLeftColor = "var(--incorrect-color)";
+            }
+
+            // Update live metrics dashboard tracker
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            
+            // NEET Scoring Rule: +4 for Correct, -1 for Incorrect
+            let netScore = (correctCount * 4) - (incorrectCount * 1);
+            document.getElementById('stat-score').innerText = `${netScore} M`;
+        }
+    </script>
+</body>
+</html>

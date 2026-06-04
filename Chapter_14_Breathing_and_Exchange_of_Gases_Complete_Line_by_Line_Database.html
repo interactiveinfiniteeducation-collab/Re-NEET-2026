@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Breathing and Exchange of Gases Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --primary-light: #2c6e56;
+            --accent-color: #00a896;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --correct-color: #27ae60;
+            --correct-light: #e8f8f0;
+            --incorrect-color: #cb4335;
+            --incorrect-light: #fdeaea;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: #ffffff;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .chapter-badge {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            margin-bottom: 10rem;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 2.5rem;
+        }
+
+        .rules-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .section-container {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #ffffff;
+            background: var(--primary-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f5;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a252f;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.2rem 0;
+        }
+
+        .option-item {
+            margin-bottom: 0.6rem;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #fafbfc;
+        }
+
+        .option-item:hover {
+            background-color: #f1f2f6;
+            border-color: #b2bec3;
+        }
+
+        .option-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 500;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.1);
+            accent-color: var(--primary-light);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .submit-btn:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: none;
+            line-height: 1.5;
+        }
+
+        /* Result styling states */
+        .option-item.correct-choice {
+            border-color: var(--correct-color) !important;
+            background-color: var(--correct-light) !important;
+            color: #1e6b39;
+        }
+
+        .option-item.incorrect-choice {
+            border-color: var(--incorrect-color) !important;
+            background-color: var(--incorrect-light) !important;
+            color: #8c251b;
+        }
+
+        /* Floating Score Dashboard */
+        .score-dashboard {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            width: 220px;
+            z-index: 1000;
+            border: 2px solid var(--primary-color);
+        }
+
+        .score-dashboard h4 {
+            margin: 0 0 0.8rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid #f1f2f6;
+            padding-bottom: 0.4rem;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .score-total {
+            border-top: 2px dashed #f1f2f6;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        @media (max-width: 600px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 12px 12px 0 0;
+                box-shadow: 0 -3px 15px rgba(0,0,0,0.15);
+                padding: 0.8rem;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                box-sizing: border-box;
+            }
+            .score-dashboard h4 {
+                grid-column: span 2;
+                margin-bottom: 0.2rem;
+            }
+            .score-total {
+                border-top: none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+            .container {
+                margin-bottom: 12rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div class="chapter-badge">
+            Chapter 14: Breathing and Exchange of Gases — Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every single concept, quantitative variable, structural tier, and physiological fact has been converted into an interactive test item. Marking Scheme: <strong>+4 Marks</strong> for a correct response, <strong>-1 Mark</strong> for an incorrect response.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Unit 5 Introduction: Human Physiology Perspective</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. The reductionist approach to the study of life forms historically resulted in the increasing use of which concepts and techniques?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Purely organismic and environmental parameters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Physico-chemical concepts and techniques</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Macro-ecological modeling</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Evolutionary pedigree mapping exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'The text explicitly states that the reductionist approach to the study of life forms resulted in increasing use of physico-chemical concepts and techniques.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. Early molecular physiology and reductionist studies predominantly employed which of the following models to derive cellular knowledge?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Whole organism imaging in vivo</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Computational ecosystem simulations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Surviving tissue models or cell-free systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Fossilized structural matrices</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'According to Unit 5 intro, majority of these early reductionist studies employed either surviving tissue models or straightaway cell-free systems.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. According to modern systems biology, all living phenomena are viewed as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Fixed, non-interacting linear configurations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Emergent properties due to interactions among components of the system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Products isolated solely within atomic structures without molecular assembly</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Non-regulated biochemical artifacts</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'Systems biology makes us believe that all living phenomena are emergent properties due to interaction among components of the system under study.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Scientist Profile: Alfonso Corti</h3>
+            
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. What did the Italian anatomist Alfonso Corti study at the very beginning of his scientific career?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) The avian respiratory systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) The mammalian reproductive cycle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) The cardiovascular systems of reptiles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) The insect nervous network</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'The text states: Corti began his scientific career studying the cardiovascular systems of reptiles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. In which year did Alfonso Corti publish his landmark paper describing the structural organ containing hair cells on the basilar membrane of the cochlea?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) 1822</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) 1851</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) 1888</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) 1901</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'The text states: In 1851, he published a paper describing a structure located on the basilar membrane of the cochlea containing hair cells...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Chapter 14 Intro & Respiratory Organs (14.1)</h3>
+            
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Which of the following statements correctly identifies the metabolic purpose of oxygen ($O_2$) utilization stated in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Directly combining with glucose to form complex glycogen structures</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Indirectly breaking down simple molecules like glucose, amino acids, and fatty acids to derive energy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Directly neutralizing the alkaline waste molecules in the cytoplasm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Acting as a structural scaffold within cellular membranes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'B', 'The text states: oxygen (O2) is utilised by the organisms to indirectly break down simple molecules like glucose, amino acids, fatty acids, etc., to derive energy...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. The process of exchange of $O_2$ from the atmosphere with $CO_2$ produced by the cells is known as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Glycolysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Fermentation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Breathing, commonly known as respiration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Cellular oxidation only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'The text reads: This process of exchange of O2 from the atmosphere with CO2 produced by the cells is called breathing, commonly known as respiration.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Mechanisms of breathing vary among different groups of animals depending mainly on which two factors?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Body weight and blood pressure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Habitats and levels of organisation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Diet and dynamic locomotion speed</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Ambient temperature and altitude</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'The text notes: Mechanisms of breathing vary among different groups of animals depending mainly on their habitats and levels of organisation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. Lower invertebrates like sponges, coelenterates, and flatworms exchange $O_2$ with $CO_2$ via:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Chitinous tracheal structures</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Simple diffusion over their entire body surface</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Highly vascularised internal bags</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Branchial opercular systems</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'B', 'Text line: Lower invertebrates like sponges, coelenterates, flatworms, etc., exchange O2 with CO2 by simple diffusion over their entire body surface.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. Match the animal with its correct respiratory structure according to the text: Earthworms use ______, while insects use ______:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Lungs, Gills</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Gills, Moist skin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Moist cuticle, Tracheal tubes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Entire surface, Vascularised bags</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'C', 'Text statement: Earthworms use their moist cuticle and insects have a network of tubes (tracheal tubes)...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Which groups of aquatic animals utilize special vascularised structures called gills (branchial respiration)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Most of the aquatic arthropods and molluscs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Terrestrial flatworms and roundworms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) All adult amphibians and reptiles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Sponges and coelenterates exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'A', 'The text states: Special vascularised structures called gills... are used by most of the aquatic arthropods and molluscs...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. Among vertebrates, which group exhibits cutaneous respiration in addition to pulmonary respiration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Fishes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Reptiles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Amphibians like frogs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Birds and mammals</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'C', 'The text says: Amphibians like frogs can respire through their moist skin (cutaneous respiration) also.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.1.1 Human Respiratory System (Structural Blueprint)</h3>
+            
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Where do the pair of external nostrils open out in the human body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Below the lower jaw line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Above the upper lips</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Directly inside the larynx</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Within the soft palate surface</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'B', 'The text explicitly says: We have a pair of external nostrils opening out above the upper lips.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Which region acts as the common passage for both food and air?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Larynx</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Trachea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Pharynx</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Nasal passage</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'C', 'The text states: The nasal chamber opens into the pharynx, a portion of which is the common passage for food and air.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Why is the larynx scientifically designated as the "sound box"?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) It filters dust particles with high-frequency vibrations</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) It is a cartilaginous box that helps in sound production</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) It contains muscular rings that click during respiration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) It regulates atmospheric air temperature via resonance</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'B', 'The text states: Larynx is a cartilaginous box which helps in sound production and hence called the sound box.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. What is the precise function of the epiglottis during swallowing?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) To push food directly down into the trachea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) To cover the glottis and prevent entry of food into the larynx</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) To humidify the incoming food matter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) To seal off the internal nostrils completely</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'The text says: During swallowing glottis can be covered by a thin elastic cartilaginous flap called epiglottis to prevent the entry of food into the larynx.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. At the level of which anatomical structure does the straight tracheal tube divide into the right and left primary bronchi?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) 1st cervical vertebra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) 5th thoracic vertebra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) 12th thoracic vertebra</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) 3rd lumbar vertebra</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'The text clearly specifies: trachea is a straight tube... which divides at the level of 5th thoracic vertebra into a right and left primary bronchi.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. Which structural segments of the human respiratory tract are supported by incomplete cartilaginous rings?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Only the trachea and primary bronchi</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Tracheae, primary, secondary and tertiary bronchi, and initial bronchioles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Terminal bronchioles and alveoli exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Pharynx, larynx, and trachea</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'B', 'The text says: The tracheae, primary, secondary and tertiary bronchi, and initial bronchioles are supported by incomplete cartilaginous rings.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. Each terminal bronchiole gives rise to very thin, irregular-walled, and vascularised bag-like structures named:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Tracheoles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Alveoli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Pleural layers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Pleural cavities</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'B', 'The text states: Each terminal bronchiole gives rise to a number of very thin, irregular-walled and vascularised bag-like structures called alveoli.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. What is contained between the two layers of the double-layered pleura covering the human lungs, and what is its physiological role?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Blood plasma; facilitates gas diffusion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Air pocket; acts as a cushion for ribs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Pleural fluid; reduces friction on the lung-surface</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Mucus; trapping microbial invaders</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'C', 'The text mentions: double layered pleura, with pleural fluid between them. It reduces friction on the lung-surface.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Match the locations of the outer and inner pleural membranes:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Outer with lung surface, inner with diaphragm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Outer with thoracic lining, inner with lung surface</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Outer with abdominal wall, inner with thoracic cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Both membranes are fused entirely to the ribs</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'The text states: The outer pleural membrane is in close contact with the thoracic lining whereas the inner pleural membrane is in contact with the lung surface.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. Which elements comprise the "conducting part" of the human respiratory tract?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) From external nostrils up to the terminal bronchioles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Alveoli and alveolar ducts exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Pharynx, larynx, and trachea only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) The entire tract inside the lungs only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'A', 'The text states: The part starting with the external nostrils up to the terminal bronchioles constitute the conducting part...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Which of the following is NOT a designated function of the conducting part of the respiratory system?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Transporting atmospheric air to the alveoli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Clearing the air from foreign particles and humidifying it</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Bringing the air to body temperature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Serving as the site of actual diffusion of oxygen and carbon dioxide</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'D', 'The site of actual diffusion is the respiratory/exchange part (alveoli and their ducts), not the conducting part.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. Identify the structural boundaries of the air-tight thoracic cavity (Dorsal, Ventral, Lateral, Lower side):</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Dorsal: Sternum; Ventral: Vertebral column; Lateral: Diaphragm; Lower: Ribs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Dorsal: Vertebral column; Ventral: Sternum; Lateral: Ribs; Lower: Dome-shaped diaphragm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Dorsal: Clavicle; Ventral: Ribs; Lateral: Sternum; Lower: Abdomen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Completely enclosed by a singular continuous bony plate</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'The text explicitly states: formed dorsally by the vertebral column, ventrally by the sternum, laterally by the ribs and on the lower side by the dome-shaped diaphragm.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Why is the unique anatomical setup of the lungs within the thorax essential for breathing?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Because it allows separate temperature regulation for each lung</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Because any change in thoracic cavity volume is reflected in the pulmonary cavity, as we cannot directly alter pulmonary volume</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) To ensure that the heart can expand without changing lung pressure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) To filter fluid directly through the chest wall</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'B', 'The text states: any change in the volume of the thoracic cavity will be reflected in the lung (pulmonary) cavity. Such an arrangement is essential for breathing, as we cannot directly alter the pulmonary volume.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Five Core Sequential Steps of Respiration</h3>
+            
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. What is the correct order of the first three sequential steps involved in respiration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Transport of gases -> Cellular respiration -> Diffusion across alveolar membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Diffusion across tissue -> Pulmonary ventilation -> Transport by blood</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) (i) Pulmonary ventilation, (ii) Diffusion across alveolar membrane, (iii) Transport of gases by blood</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Cellular respiration -> Tissue diffusion -> Alveolar diffusion</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'C', 'The text states the precise sequential order: (i) Breathing or pulmonary ventilation... (ii) Diffusion of gases across alveolar membrane, (iii) Transport of gases by the blood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.2 Mechanism of Breathing (Inspiration vs Expiration)</h3>
+            
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. Air movement into and out of the lungs is driven physically by creating:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Temperature fluctuations between blood and air</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) A pressure gradient between the lungs and the atmosphere</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) A purely electrical chemical potential</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Passive mechanical shifts with zero pressure modification</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'The text reads: The movement of air into and out of the lungs is carried out by creating a pressure gradient between the lungs and the atmosphere.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. For inspiration to occur, the pressure condition within the lungs (intra-pulmonary pressure) must be:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Higher than atmospheric pressure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Less than the atmospheric pressure (negative pressure in the lungs)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Completely equal to atmospheric pressure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Independent of any external structural gradients</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'The text states: Inspiration can occur if the pressure within the lungs (intra-pulmonary pressure) is less than the atmospheric pressure, i.e., there is a negative pressure...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. Inspiration is initiated by the contraction of the diaphragm, which increases the volume of the thoracic chamber in which specific axis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Dorso-ventral axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Lateral-medial axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Antero-posterior axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Horizontal-transverse axis</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'Text statement: Inspiration is initiated by the contraction of diaphragm which increases the volume of thoracic chamber in the antero-posterior axis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. The contraction of external inter-costal muscles lifts up the ribs and the sternum, causing an increase in thoracic chamber volume along which axis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Antero-posterior axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Dorso-ventral axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Vertical axis only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Transverse axis exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'The text states: The contraction of external inter-costal muscles lifts up the ribs and the sternum causing an increase in the volume of the thoracic chamber in the dorso-ventral axis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. Which of the following events triggers normal expiration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Additional forceful contraction of the abdominal muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Relaxation of the diaphragm and the inter-costal muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Further elevation of the ribs and sternum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Substantial decrease in intra-pulmonary pressure below atmospheric levels</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'The text explicitly outlines: Relaxation of the diaphragm and the inter-costal muscles returns the diaphragm and sternum to their normal positions and reduce the thoracic volume...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. We have the capability to enhance the baseline strength of inspiration and expiration using additional muscles located in the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Neck region</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Upper arm skeletal framework</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Abdomen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Thoracic vertebrae matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'C', 'The text states: We have the ability to increase the strength of inspiration and expiration with the help of additional muscles in the abdomen.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. On average, a healthy human breathes how many times per minute?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) 5–8 times/minute</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) 12–16 times/minute</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) 20–25 times/minute</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) 72–80 times/minute</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'The text explicitly states: On an average, a healthy human breathes 12-16 times/minute.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. Which clinical diagnostic apparatus is utilized to measure respiratory volume changes for pulmonary assessment?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Sphygmomanometer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Electrocardiograph</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Spirometer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Stethoscope</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'C', 'The text highlights: The volume of air involved in breathing movements can be estimated by using a spirometer which helps in clinical assessment of pulmonary functions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.2.1 Respiratory Volumes and Capacities (Quantitative Targets)</h3>
+            
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. Define Tidal Volume (TV) and its approximate value for a healthy human per minute:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) 1000 mL; ~12000 mL/min</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) 500 mL; 6000 to 8000 mL of air per minute</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) 2500 mL; ~30000 mL/min</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) 150 mL; ~2000 mL/min</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'The text gives Tidal Volume as approx. 500 mL, meaning a healthy man can inspire/expire 6000 to 8000 mL of air per minute.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. What is the standard range for the Inspiratory Reserve Volume (IRV) specified in the textbook?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) 1000 mL to 1100 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) 1100 mL to 1200 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) 2500 mL to 3000 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) 5000 mL to 6000 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'C', 'The text explicitly states: Inspiratory Reserve Volume (IRV)... averages 2500 mL to 3000 mL.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. What is the quantitative average for the Expiratory Reserve Volume (ERV)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) 500 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) 1000 mL to 1100 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) 1500 mL to 2000 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) 2500 mL to 3000 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'B', 'The textbook states: Expiratory Reserve Volume (ERV)... averages 1000 mL to 1100 mL.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. Residual Volume (RV) is the volume of air remaining in the lungs even after a forcible expiration. What is its numerical average?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) 500 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) 1000 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) 1100 mL to 1200 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) 3000 mL to 3500 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'C', 'The text explicitly states: Residual Volume (RV)... averages 1100 mL to 1200 mL.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. Inspiratory Capacity (IC) includes which components?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) ERV + RV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) TV + IRV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) TV + ERV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Vital Capacity + RV</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'The text states: Inspiratory Capacity (IC)... includes tidal volume and inspiratory reserve volume (TV+IRV).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Expiratory Capacity (EC) is formulationally structured as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) RV + ERV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) TV + IRV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) TV + ERV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) IRV + ERV + TV</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'C', 'The text states: Expiratory Capacity (EC)... includes tidal volume and expiratory reserve volume (TV+ERV).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Functional Residual Capacity (FRC) consists of the summation of which volumes?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) TV + RV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) ERV + RV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) IRV + TV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) VC + RV</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'The text notes: Functional Residual Capacity (FRC)... includes ERV+RV.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Which statement accurately represents Vital Capacity (VC)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) The total volume of air remaining in lungs after normal expiration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) It includes ERV, TV and IRV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) It is formulaically identical to TV + RV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) It excludes the Tidal Volume entirely</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'The text states: Vital Capacity (VC): The maximum volume of air a person can breathe in after a forced expiration. This includes ERV, TV and IRV...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Total Lung Capacity (TLC) includes which variables according to the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Only IRV and ERV</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) RV, ERV, TV and IRV (or vital capacity + residual volume)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Functional Residual Capacity + Tidal Volume</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Inspiratory capacity + Expiratory capacity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'The text states: Total Lung Capacity (TLC)... includes RV, ERV, TV and IRV or vital capacity + residual volume.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.3 Exchange of Gases (Partial Pressures & Diffusion)</h3>
+            
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. What are the primary sites of gaseous exchange in the human respiratory framework?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Bronchioles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Alveoli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Tracheal rings</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Primary bronchi</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'The text states explicitly: Alveoli are the primary sites of exchange of gases.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. Define "partial pressure":</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) The overall weight of a liquid column</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Pressure contributed by an individual gas in a mixture of gases</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) The cellular resistance to gaseous infiltration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) The temperature-dependent force exerted by liquids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'The text states: Pressure contributed by an individual gas in a mixture of gases is called partial pressure...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. According to Table 14.1, what are the exact partial pressures of Oxygen ($pO_2$) and Carbon Dioxide ($pCO_2$) within the Alveoli?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) $pO_2 = 159$, $pCO_2 = 0.3$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) $pO_2 = 40$, $pCO_2 = 45$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) $pO_2 = 104$, $pCO_2 = 40$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) $pO_2 = 95$, $pCO_2 = 40$ mm Hg</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'C', 'Table 14.1 lists Alveoli values: O2 = 104 mm Hg and CO2 = 40 mm Hg.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. What are the partial pressures of $O_2$ and $CO_2$ in deoxygenated blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) $pO_2 = 95$, $pCO_2 = 40$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) $pO_2 = 40$, $pCO_2 = 45$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) $pO_2 = 104$, $pCO_2 = 40$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) $pO_2 = 159$, $pCO_2 = 0.3$ mm Hg</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'Table 14.1 lists Deoxygenated Blood values: O2 = 40 mm Hg and CO2 = 45 mm Hg.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. What are the partial pressures of $O_2$ and $CO_2$ in oxygenated blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) $pO_2 = 40$, $pCO_2 = 45$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) $pO_2 = 95$, $pCO_2 = 40$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) $pO_2 = 104$, $pCO_2 = 40$ mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) $pO_2 = 40$, $pCO_2 = 40$ mm Hg</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'Table 14.1 lists Oxygenated Blood values: O2 = 95 mm Hg and CO2 = 40 mm Hg.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Why is the amount of $CO_2$ diffusing through the diffusion membrane per unit difference in partial pressure much higher compared to $O_2$?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Because $CO_2$ molecules are structurally smaller</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Because the solubility of $CO_2$ is 20-25 times higher than that of $O_2$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Because the alveolar membrane actively pumps carbon dioxide outward</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Because oxygen repels the basement substance</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'The text states: As the solubility of CO2 is 20-25 times higher than that of O2, the amount of CO2 that can diffuse... is much higher...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Name the three layers that constitute the ultra-thin mammalian diffusion membrane:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Ciliated epithelium, smooth muscle layer, and pleural outer coat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Thin squamous epithelium of alveoli, endothelium of alveolar capillaries, and intervening basement substance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Mucosal lining, submucosal cartilage matrix, and connective layer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Cuticle layer, tracheal ring cell wall, and plasma border</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'The text states: The diffusion membrane is made up of three major layers... namely, the thin squamous epithelium of alveoli, the endothelium of alveolar capillaries and the basement substance... in between them.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. What is the total combined thickness of the respiratory diffusion membrane?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Exactly 5 millimetres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Much less than a millimetre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Exactly 1 centimetre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) 2 to 3 millimetres</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'B', 'The text explicitly states: However, its total thickness is much less than a millimetre.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.4 Transport of Gases</h3>
+            
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. What percentage of oxygen ($O_2$) is transported by red blood cells (RBCs), and how is the remaining fraction carried?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) 50% by RBCs; 50% as bicarbonate in plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) 97 per cent by RBCs; remaining 3 per cent in a dissolved state through plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) 70% by RBCs; 30% via carbamino compounds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) 100% through white blood cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'The text states: About 97 per cent of O2 is transported by RBCs in the blood. The remaining 3 per cent of O2 is carried in a dissolved state through the plasma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. According to the text, what are the three modes of transport for Carbon Dioxide ($CO_2$) and their respective percentages?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) 97% RBC, 3% Plasma dissolve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) 50% Bicarbonate, 50% carbamino-haemoglobin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) 20-25% by RBCs, 70% as bicarbonate, and about 7% in a dissolved state through plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) 10% RBC, 10% Bicarbonate, 80% Plasma dissolve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'C', 'The text states: Nearly 20-25 per cent of CO2 is transported by RBCs whereas 70 per cent of it is carried as bicarbonate. About 7 per cent of CO2 is carried in a dissolved state through plasma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. Each individual hemoglobin molecule can bind and transport a maximum of how many oxygen molecules?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) One molecule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Two molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Four molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Eight molecules</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'C', 'The text states: Each haemoglobin molecule can carry a maximum of four molecules of O2.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. What curve profile is generated when the percentage saturation of hemoglobin with $O_2$ is plotted against the $pO_2$?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Hyperbolic curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) Linear straight line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Sigmoid curve</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) J-shaped exponential curve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'C', 'The text states: A sigmoid curve is obtained when percentage saturation of haemoglobin with O2 is plotted against the pO2.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Which of the following structural environments explicitly favors the formation of oxyhemoglobin within the alveoli?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Low $pO_2$, High $pCO_2$, High $H^+$ concentration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) High $pO_2$, low $pCO_2$, lesser $H^+$ concentration and lower temperature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) High temperature and high $pCO_2$ exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Absence of an iron pigment factor</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'The text explicitly lists: In the alveoli, where there is high pO2, low pCO2, lesser H+ concentration and lower temperature, the factors are all favourable for the formation of oxyhaemoglobin...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. In the tissue sites, what micro-environmental variables promote the regular dissociation of oxygen from oxyhemoglobin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) High $pO_2$ and low $pCO_2$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Low $pO_2$, high $pCO_2$, high $H^+$ concentration and higher temperature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Substantially lowered temperature levels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Minimal presence of carbon dioxide waste</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'The text states: ...whereas in the tissues, where low pO2, high pCO2, high H+ concentration and higher temperature exist, the conditions are favourable for dissociation...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Under normal physiological conditions, every 100 mL of oxygenated blood can deliver approximately how much oxygen ($O_2$) to the tissues?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) 20 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) 4 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) 5 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) 15 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'C', 'The text says: Every 100 ml of oxygenated blood can deliver around 5 ml of O2 to the tissues under normal physiological conditions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. Carbon dioxide is carried by hemoglobin as carbamino-hemoglobin. What conditions in tissues promote the binding of $CO_2$ to hemoglobin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Low $pCO_2$ and high $pO_2$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) High $pCO_2$ and low $pO_2$</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Zero oxygen levels completely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Identical partial pressures of both gases</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'The text states: When pCO2 is high and pO2 is low as in the tissues, more binding of carbon dioxide occurs...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. Which crucial enzyme is present in a very high concentration within RBCs and in minute quantities in the plasma to facilitate bicarbonate inter-conversion?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Amylase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Carbonic anhydrase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Carboxypeptidase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Alkaline phosphatase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'The text specifies: RBCs contain a very high concentration of the enzyme, carbonic anhydrase and minute quantities of the same is present in the plasma too.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Every 100 mL of deoxygenated blood delivers approximately how much carbon dioxide ($CO_2$) to the alveoli?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) 5 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) 4 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) 10 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) 2 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'The text states: Every 100 ml of deoxygenated blood delivers approximately 4 ml of CO2 to the alveoli.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.5 Regulation of Respiration</h3>
+            
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. Where is the primary "respiratory rhythm centre" located in the human brain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Cerebellum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Medulla region</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Occipital lobe</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'B', 'The text reads: A specialised centre present in the medulla region of the brain called respiratory rhythm centre is primarily responsible for this regulation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Where is the "pneumotaxic centre" located, and what modification can its signals produce on inspiration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Medulla; increases inspiration duration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Pons region; can reduce the duration of inspiration and alter respiratory rate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Midbrain; completely stops diaphragm action</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Cerebrum; doubles the depth of breathing</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'The text states: Another centre present in the pons region of the brain called pneumotaxic centre... Neural signal from this centre can reduce the duration of inspiration and thereby alter the respiratory rate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. The chemosensitive area situated adjacent to the rhythm centre is highly sensitive to which chemicals?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Oxygen concentration exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) $CO_2$ and hydrogen ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Nitrogen gas pressure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Hemoglobin levels</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'B', 'The text reads: A chemosensitive area is situated adjacent to the rhythm centre which is highly sensitive to CO2 and hydrogen ions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Peripheral receptors capable of recognizing changes in $CO_2$ and $H^+$ concentration to send regulatory signals to the rhythm centre are located inside the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Pulmonary vein matrix</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Alveolar single cell membrane walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Aortic arch and carotid artery</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Coronary sinus lines</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'C', 'The text notes: Receptors associated with aortic arch and carotid artery also can recognise changes in CO2 and H+ concentration...')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. Which statement accurately reflects the role of oxygen ($O_2$) in regulating the human respiratory rhythm?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) It is the primary driving chemical force</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) It is quite insignificant</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) It acts equivalently to carbon dioxide</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) It completely overrides medulla activity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'The text explicitly asserts: The role of oxygen in the regulation of respiratory rhythm is quite insignificant.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">14.6 Disorders of Respiratory System</h3>
+            
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. What is the pathological hallmark of Asthma according to the textbook?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Decrease in total number of functioning alveoli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) Difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Permanent proliferation of fibrous connective tissue</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Complete paralysis of the thoracic diaphragm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'B', 'The text states: Asthma is a difficulty in breathing causing wheezing due to inflammation of bronchi and bronchioles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. Emphysema is a chronic respiratory disorder characterized by:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Severe microbial inflammation of the pleural fluid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Damage to alveolar walls, leading to a decrease in the respiratory surface</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Sudden closure of the cartilaginous epiglottis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Intermittent vocal cord spasms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'B', 'The text states: Emphysema is a chronic disorder in which alveolar walls are damaged due to which respiratory surface is decreased.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. What is identified as one of the major etiologies/causes of Emphysema?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Stone breaking and crushing dust</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Cigarette smoking</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Chronic bacterial infections</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) High altitude climbing</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'B', 'The text notes directly: One of the major causes of this is cigarette smoking.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+
+            <div class="question-block" id="qblock-70">
+                <div class="question-text">Q70. In Occupational Respiratory Disorders, long-term exposure to dust in grinding or stone-breaking industries causes:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q70" value="A"> A) Immediate structural dissolution of the trachea</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="B"> B) Inflammation leading to fibrosis (proliferation of fibrous tissues) causing serious lung damage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="C"> C) Dilation of the bronchial sound box</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="D"> D) Hyper-production of pleural fluid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(70, 'B', 'The summary page states: Long exposure can give rise to inflammation leading to fibrosis (proliferation of fibrous tissues) and thus causing serious lung damage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-70"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 70</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: var(--correct-color);">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: var(--incorrect-color);">0</span></div>
+        <div class="score-total score-metric"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook standards.
+    </footer>
+
+    <script>
+        // Track states of user actions securely
+        const totalQuestions = 70;
+        const answersState = {};
+        let countAttempted = 0;
+        let countCorrect = 0;
+        let countIncorrect = 0;
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Block repetitive answers submissions
+            if (answersState[qNum] !== undefined) return;
+
+            const qBlock = document.getElementById(`qblock-${qNum}`);
+            const selectedOption = qBlock.querySelector(`input[name="q${qNum}"]:checked`);
+
+            if (!selectedOption) {
+                alert("Please select an answer option before submitting.");
+                return;
+            }
+
+            const chosenLetter = selectedOption.value;
+            answersState[qNum] = chosenLetter;
+            countAttempted++;
+
+            // Disable radio inputs and submission button inside this completed question block
+            const radios = qBlock.querySelectorAll(`input[name="q${qNum}"]`);
+            radios.forEach(r => r.disabled = true);
+            qBlock.querySelector(".submit-btn").disabled = true;
+
+            const listItems = qBlock.querySelectorAll(".option-item");
+            
+            // Apply targeted visual UI feedback
+            listItems.forEach(item => {
+                const radioInput = item.querySelector('input');
+                if (radioInput.value === correctLetter) {
+                    item.classList.add("correct-choice");
+                }
+                if (radioInput.value === chosenLetter && chosenLetter !== correctLetter) {
+                    item.classList.add("incorrect-choice");
+                }
+            });
+
+            // Handle score statistics
+            const feedbackBox = document.getElementById(`feedback-${qNum}`);
+            feedbackBox.style.display = "block";
+
+            if (chosenLetter === correctLetter) {
+                countCorrect++;
+                feedbackBox.style.backgroundColor = "var(--correct-light)";
+                feedbackBox.style.color = "#1e6b39";
+                feedbackBox.style.borderLeft = "4px solid var(--correct-color)";
+                feedbackBox.innerHTML = `<strong>CORRECT! [+4 Marks]</strong><br>${explanationText}`;
+            } else {
+                countIncorrect++;
+                feedbackBox.style.backgroundColor = "var(--incorrect-light)";
+                feedbackBox.style.color = "#8c251b";
+                feedbackBox.style.borderLeft = "4px solid var(--incorrect-color)";
+                feedbackBox.innerHTML = `<strong>INCORRECT! [-1 Mark]</strong><br>Correct Answer: <strong>Option ${correctLetter}</strong><br>${explanationText}`;
+            }
+
+            // Calculate standard high-stakes testing formula: Net Score = (Correct * 4) - (Incorrect * 1)
+            const netScore = (countCorrect * 4) - (countIncorrect * 1);
+
+            // Update floating score widget interface live
+            document.getElementById("stat-attempted").innerText = `${countAttempted} / ${totalQuestions}`;
+            document.getElementById("stat-correct").innerText = countCorrect;
+            document.getElementById("stat-incorrect").innerText = countIncorrect;
+            document.getElementById("stat-score").innerText = `${netScore} M`;
+        }
+    </script>
+</body>
+</html>

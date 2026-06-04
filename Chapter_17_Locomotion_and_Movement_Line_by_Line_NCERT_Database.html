@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Locomotion and Movement Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --accent-color: #00a896;
+            --dark-color: #2c3e50;
+            --light-bg: #f4f7f6;
+            --correct-bg: #e8f8f5;
+            --correct-border: #27ae60;
+            --incorrect-bg: #fceae9;
+            --incorrect-border: #cb4335;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0f2e24);
+            color: #ffffff;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        header h2 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            padding-bottom: 8rem;
+        }
+
+        .rules-card {
+            background: #ffffff;
+            border-left: 5px solid var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2.5rem;
+        }
+
+        .rules-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .section-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+        }
+
+        .question-block {
+            background: #fafbfc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .option-item {
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f7fafc;
+        }
+
+        .option-item label {
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #12352b;
+        }
+
+        .submit-btn:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Interactive Choice Feedback States */
+        .choice-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: #196f3d;
+        }
+
+        .choice-incorrect {
+            background-color: var(--incorrect-bg) !important;
+            border-color: var(--incorrect-border) !important;
+            color: #922b21;
+        }
+
+        /* Floating Score Dashboard Widget */
+        .score-dashboard {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #ffffff;
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 1.2rem;
+            width: 240px;
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            margin: 0 0 0.8rem 0;
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.4rem;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .score-total {
+            border-top: 2px dashed #cbd5e0;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #0f2e24;
+            color: #a0aec0;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                border-radius: 12px 12px 0 0;
+                box-sizing: border-box;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                align-items: center;
+                padding: 0.6rem;
+                box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+                border: none;
+                border-top: 3px solid var(--primary-color);
+            }
+            .score-dashboard h4 {
+                width: 100%;
+                margin-bottom: 0.3rem;
+                padding-bottom: 0.2rem;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                gap: 5px;
+            }
+            .score-total {
+                border-top: none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+            .container {
+                padding-bottom: 12rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 17: Locomotion and Movement - Line-by-Line NCERT Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every conceptual assertion within the textbook has been systematically isolated into high-yield prompts mapping to NEET/high-stakes curriculum rigor. Assessment is instantaneous upon submitting each block.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.1 Types of Movement</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Streaming of protoplasm in a unicellular organism like Amoeba is classified as which form of movement?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Complex ciliary movement</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Simple form of movement</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Exclusive locomotory movement</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Specialized muscular movement</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'NCERT Page 218 explicitly notes that streaming of protoplasm in unicellular organisms like Amoeba is a simple form of movement.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. Which of the following statements correctly evaluates the link between movement and locomotion based on the chapter text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) All movements are locomotions, but all locomotions are not movements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) All locomotions are movements, but all movements are not locomotions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Locomotion and movement are identical and must be studied separately</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Locomotion does not involve any structural components utilized in non-locomotory movements</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'B', 'The text clearly states: \'all locomotions are movements but all movements are not locomotions\'.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. In Paramoecium, what is the dual role played by the cilia?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Capturing prey and defense</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Posture changes and attachment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Movement of food through cytopharynx and locomotion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Exclusively for water currents inside canal systems</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'C', 'NCERT explicitly highlights Paramoecium utilizing cilia for movement of food through the cytopharynx as well as for locomotion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Cells of the human body exhibit three main types of movements. These are:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Amoeboid, flagellar, and ciliary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Ciliary, muscular, and flagellar</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Amoeboid, ciliary, and muscular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Amoeboid, streaming, and skeletal</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'Page 218 lists the three main types of human body cell movements: amoeboid, ciliary, and muscular.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Which human blood cells are specifically identified as exhibiting amoeboid movement?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Erythrocytes and platelets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Macrophages and leucocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Macrophages and erythrocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Lymphocytes and thrombocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'The text explicitly identifies specialized cells like macrophages and leucocytes in the blood as displaying amoeboid movement.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Which cytoskeletal elements are involved in effecting amoeboid movement along with streaming of protoplasm?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Microtubules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Intermediate filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Microfilaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Collagen fibres</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'C', 'NCERT explicitly states: \'Cytoskeletal elements like microfilaments are also involved in amoeboid movement.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. Coordinated ciliary movement inside the human trachea serves what exact function?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Pushing food particles down towards esophagus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Removing dust particles and foreign substances inhaled with air</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Facilitating gas exchange across alveolar sheets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Circulating lymph across tracheal tubes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'B', 'The textbook explains that coordinated movements of cilia in the trachea help in removing dust particles and inhaled foreign substances.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. The passage of ova through the female reproductive tract is facilitated by:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Amoeboid movement of epithelial lining</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Flagellar movement of specialized microvilli</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Ciliary movement of ciliated epithelium lining internal tubular organs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Purely involuntary skeletal contraction</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'C', 'NCERT states that the passage of ova through the female reproductive tract is facilitated by ciliary movement.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. Perfect locomotion in human beings requires a synchronized, coordinated activity of which three systems?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Muscular, Skeletal, and Integumentary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Muscular, Digestive, and Neural</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Muscular, Skeletal, and Neural</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Circulatory, Neural, and Muscular</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'C', 'Page 218 concludes section 17.1 by explicitly noting that locomotion requires a perfect coordinated activity of muscular, skeletal, and neural systems.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.2 Muscle (Classification and Core Properties)</h3>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. Flagellar movement plays an important role in which of the following biological processes highlighted in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Swimming of spermatozoa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Maintenance of water current in the canal system of sponges</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Locomotion of Protozoans like Euglena</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) All of the above</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'D', 'Page 218 explicitly links flagellar movement to all three processes: swimming of spermatozoa, sponge canal systems, and Euglena locomotion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. What is the embryonic origin of muscular tissue, and what percentage of adult human body weight does it constitute?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Ectodermal, 40-50 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Mesodermal, 20-30 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Mesodermal, 40-50 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Endodermal, 50-60 percent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'C', 'Muscle tissue is of mesodermal origin and contributes about 40-50 percent of the body weight of a human adult.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. Which of the following is NOT listed as a special property of muscle tissue in the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Excitability</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Secretability</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Extensibility</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Elasticity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'B', 'The four explicit properties listed in NCERT are excitability, contractility, extensibility, and elasticity.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. What three distinct criteria are utilized to classify human muscles?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Color, location, and diameter</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Shape, location, and nerve supply</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Location, appearance, and nature of regulation of their activities</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Myoglobin count, location, and striations</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'C', 'NCERT page 218 explicitly lists these criteria: location, appearance, and nature of regulation of their activities.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Why are skeletal muscles designated as voluntary muscles?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Because they possess strong striated patterns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Their activities are under the direct voluntary control of the nervous system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) They function continuously without nervous stimulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) They are structurally coupled with hollow viscera</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'B', 'As their activities are under the voluntary control of the nervous system, they are known as voluntary muscles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Where are visceral muscles located, and what is their histological appearance?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Intimate connection with bones; striated appearance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Inner walls of hollow visceral organs; non-striated, smooth appearance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Walls of heart vessels; branched and striped</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Lining deep tendons; rough and scaled</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'B', 'Visceral muscles are located in the inner walls of hollow visceral organs, show no striation, and are smooth (nonstriated).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Which physiological processes are directly assisted by visceral muscles according to the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Locomotion and changes of posture</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Pumping of blood and oxygen circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Transportation of food through the digestive tract and gametes through the genital tract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Filtration of metabolic wastes in renal pyramids</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'C', 'The text notes they assist in the transportation of food through the digestive tract and gametes through the genital tract.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Which unique structural layout characterizes cardiac muscle tissue?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Single unbranched unnucleated long cylinders</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Many cells assembled in a branching pattern</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Concentric smooth sheets without lines</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Isolated individual cells acting without functional coordination</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'NCERT states: \'Many cardiac muscle cells assemble in a branching pattern to form a cardiac muscle.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. Based on appearance and nature of regulation, cardiac muscles are categorized as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Non-striated and voluntary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Striated and voluntary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Striated and involuntary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Non-striated and involuntary</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'C', 'Page 219 states: \'Based on appearance, cardiac muscles are striated. They are involuntary in nature...\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Anatomy of Skeletal Muscle and Myofibril</h3>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. What term designates the common collagenous connective tissue layer holding multiple muscle bundles (fascicles) together?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Sarcolemma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Perimysium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Fascia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Sarcoplasm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'Each organized skeletal muscle is made of fascicles held together by a common collagenous connective tissue layer called fascia.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. Why is a skeletal muscle fibre considered a syncytium?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Because it lacks a proper plasma membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Its sarcoplasm contains a single highly branched nucleus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Its sarcoplasm contains many nuclei</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) It is rich in specialized calcium-storing cisternae</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'C', 'The text states: \'Muscle fibre is a syncitium as the sarcoplasm contains many nuclei.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Which organelle serves as the intracellular storehouse of calcium ions ($Ca^{2+}$) within muscle fibres?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Golgi apparatus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Sarcoplasmic reticulum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Mitochondria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Ribosomal clusters</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'The endoplasmic reticulum, i.e., sarcoplasmic reticulum of the muscle fibres is the store house of calcium ions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. The alternate dark and light bands seen on each myofibril are due to the distribution pattern of which two proteins?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Actin and Troponin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Myosin and Tropomyosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Actin and Myosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Collagen and Elastin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'C', 'The text notes that the striated appearance is due to the distribution pattern of two important proteins - Actin and Myosin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Which of the following statements matches the alignment and description of bands inside a myofibril?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Light band is 'A' band and contains myosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Light band is 'I' or Isotropic band and contains actin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Dark band is 'I' or Anisotropic band and contains actin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Dark band is 'A' band and contains exclusively troponin subunits</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'NCERT confirms: \'The light bands contain actin and is called I-band or Isotropic band, whereas the dark band called A or Anisotropic band contains myosin.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. What structural element bisects the isotropic ('I') band and acts as the anchor line for thin filaments?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) M line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) H zone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Z line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Cross arm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'C', 'In the centre of each I band is an elastic fibre called Z line which bisects it. Thin filaments are firmly attached to it.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. How are thick filaments within the 'A' band held together in the middle of the dark band?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) By an elastic Z line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) By a thin fibrous membrane called M line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) By direct covalent linkages to actin monomers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) By regular loops of troponin components</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'B', 'The thick filaments in the A band are held together in the middle of this band by a thin fibrous membrane called M line.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. Define the anatomical and functional unit of contraction known as a sarcomere.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) The area spanning from one M line to the next consecutive M line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) The central part of the thick filament not overlapped by thin filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) The entire length of a single isolated dark Anisotropic band</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) The portion of the myofibril between two successive Z lines</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'D', 'The text states: \'The portion of the myofibril between two successive Z lines is considered as the functional unit of contraction and is called a sarcomere.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. In a resting state, what is the 'H' zone?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) The dark band region containing purely actin filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) The central part of thick filaments not overlapped by thin filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) The outer edge where thin and thick filaments fully interlock</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) The flexible anchoring line made of structural connective fascia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'The central part of the thick filament, not overlapped by thin filaments during resting state, is called the H zone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.2.1 Structure of Contractile Proteins</h3>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. Each actin (thin) filament is composed of which basic sub-units and structural configuration?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) A single straight chain of heavy meromyosins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Two 'F' (filamentous) actins helically wound to each other</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Concentric rings of modular G actins lacking helical symmetry</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Triple coiled ropes of complex troponin matrices</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'Page 220 confirms: \'Each actin (thin) filament is made of two F (filamentous) actins helically wound to each other.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. What is the fundamental monomeric unit of an 'F' actin filament?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Meromyosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Tropomyosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) 'G' (Globular) actin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Troponin T</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'Each F actin is a polymer of monomeric G (Globular) actins.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. Describe the distribution profile of troponin and tropomyosin on the thin filament.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Tropomyosin forms the central core while troponin masks the Z disc entirely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Two filaments of tropomyosin run close to F actins, and complex troponin is distributed at regular intervals on tropomyosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Troponin runs straight throughout the length, while tropomyosin is isolated at the tips</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) They exist completely independent of the F actin assembly</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'NCERT text: \'Two filaments of another protein, tropomyosin also run close to the F actins throughout its length. A complex protein Troponin is distributed at regular intervals on the tropomyosin.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. In the resting state, what specific function does a subunit of troponin execute?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Hydrolyzes ATP molecule into ADP and inorganic phosphate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Binds to M line to trigger structural collapse</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Masks the active binding sites for myosin on the actin filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Unmasks the calcium storage cisternae within the sarcoplasm</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'C', 'In the resting state, a subunit of troponin masks the active binding sites for myosin on the actin filaments.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. Thick filaments are polymerised structures made of which monomeric proteins?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Globular actins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Tropomyosins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Meromyosins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Fascicles</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'C', 'Each myosin (thick) filament is a polymerised protein made of many monomeric proteins called Meromyosins.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. What are the two vital components of a meromyosin monomer, and how are they classified?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Globular head with a short arm (LMM) and a long tail (HMM)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Globular head with a short arm (HMM) and a tail (LMM)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Central core rope (LMM) and terminal troponin loops (HMM)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Extensible cross arm (LMM) and rigid tail segment (HMM)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'Each meromyosin has a globular head with a short arm (heavy meromyosin, HMM) and a tail (light meromyosin, LMM).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. What structural entity forms the 'cross arm' of the thick filament?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) The tail of the light meromyosin lying along the central long axis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) The HMM component (head and short arm) projecting outwards at a regular distance and angle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) The troponin molecules flanking the Z line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) The overlap zone of raw tropomyosin fibers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'The head and short arm (HMM component) project outwards at regular distance and angle from the surface and is known as the cross arm.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. The globular head of meromyosin acts as an active enzyme for which specific reaction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Lactic acid dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Active ATPase enzyme with binding sites for ATP and active sites for actin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Polymerase enzyme for G-actin recruitment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Calcium kinase activation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'NCERT explicitly states: \'The globular head is an active ATPase enzyme and has binding sites for ATP and active sites for actin.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.2.2 Mechanism of Muscle Contraction</h3>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Which theory best explains the mechanism of skeletal muscle contraction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Myofibril breakdown theory</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Visceral contraction framework</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Sliding filament theory</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Postural cross link framework</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'C', 'The sliding filament theory states that contraction of a muscle fibre takes place by the sliding of the thin filaments over the thick filaments.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Muscle contraction is initiated by a neural signal sent by the central nervous system (CNS) via which type of neuron?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Sensory neuron</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Afferent autonomic neuron</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Motor neuron</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Somatosensory relay line</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'C', 'NCERT states: \'Muscle contraction is initiated by a signal sent by the central nervous system (CNS) via a motor neuron.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. What structural entity constitutes a 'motor unit'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) A motor neuron along with all the muscle fibres connected to it</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) The combination of a single sarcomere and an M line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) The brain center coordinating gait and trunk movements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Fascicles wrapped tightly together inside a connective sleeve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'A', 'A motor neuron alongwith the muscle fibres connected to it constitute a motor unit.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. Define the neuromuscular junction or motor-end plate.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) The anchoring space between deep fascia layers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) The junction between a motor neuron and the sarcolemma of the muscle fibre</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) The link between adjacent cardiac intercalated discs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) The direct contact zone of Z line and thick filaments</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'The junction between a motor neuron and the sarcolemma of the muscle fibre is called the neuromuscular junction or motor-end plate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Which specific neurotransmitter is released upon a neural signal reaching the neuromuscular junction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Adrenaline</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Acetyl choline</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Gamma-aminobutyric acid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Serotonin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'A neural signal reaching this junction releases a neurotransmitter (Acetyl choline) which generates an action potential in the sarcolemma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Following generation of an action potential in the sarcolemma, what immediate intracellular event triggers contraction?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Influx of sodium into the nuclear membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Release of calcium ions ($Ca^{2+}$) into the sarcoplasm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Direct breakdown of structural tropomyosin cords</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Efflux of potassium out of myofilament bands</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'The action potential spreads through the muscle fibre and causes the release of calcium ions into the sarcoplasm.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. How does the increase in $Ca^{2+}$ concentration in the sarcoplasm remove the masking of active sites for myosin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Calcium actively binds to the light meromyosin tail</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Calcium binds with a subunit of troponin on actin filaments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Calcium directly digests the M line connective sheet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Calcium converts G-actin into a straight rigid chain</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'Increase in Calcium level leads to the binding of calcium with a subunit of troponin on actin filaments and thereby removes the masking.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. What energy-dependent step permits the myosin head to form a cross-bridge with the exposed active site on actin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Synthesis of ATP from raw glucose cycles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Energy utilization from ATP hydrolysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Anaerobic conversion of lactic acid back to glycogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Direct breakdown of phosphagen matrices without ATP involvement</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'Utilising the energy from ATP hydrolysis, the myosin head now binds to the exposed active sites on actin to form a cross bridge.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. During muscle shortening (contraction), which of the following mechanical changes occurs to the structural bands?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) 'A' bands get reduced, whereas 'I' bands retain length</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Both 'I' and 'A' bands completely vanish from the myofibril</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) 'I' bands get reduced, whereas 'A' bands retain their original length</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Z lines separate further away from each other</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'C', 'NCERT Page 222 states: \'during shortening of the muscle, i.e., contraction, the I bands get reduced, whereas the A bands retain the length.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. What molecular event leads to the direct breaking of the cross-bridge during relaxation or cycling?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Release of inorganic phosphate from the cross arm</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Binding of a new ATP molecule to the myosin head</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Pumping of calcium back to cisternae exclusively</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Complete depletion of tissue oxygen blocks</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'The text confirms: \'A new ATP binds and the cross-bridge is broken (Figure 17.4).\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Muscle fatigue occurs due to repeated activation leading to the accumulation of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Myoglobin crystals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Uric acid precipitates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Lactic acid due to anaerobic breakdown of glycogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Excess calcium salts inside the M line</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'C', 'Repeated activation of the muscles can lead to the accumulation of lactic acid due to anaerobic breakdown of glycogen in them, causing fatigue.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. Characterize 'Red fibres' based on their organelle content and physiological category.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) High myoglobin, few mitochondria, anaerobic muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) High myoglobin, plenty of mitochondria, aerobic muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Low myoglobin, high sarcoplasmic reticulum, white muscles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) No mitochondria, high lactic acid output</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'Red fibres contain high myoglobin, plenty of mitochondria to utilize oxygen for ATP production, and are called aerobic muscles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. Which structural layout matches 'White fibres' according to the text?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) High myoglobin, high oxygen storage capacity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Abundant mitochondria, low sarcoplasmic reticulum lines</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Very less quantity of myoglobin, few mitochondria, high amount of sarcoplasmic reticulum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Fully dependent on oxygen storage for quick spasms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'C', 'White fibres possess very less quantity of myoglobin, few mitochondria, but the amount of sarcoplasmic reticulum is high, depending on anaerobic processes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.3 Skeletal System (Axial Skeleton Breakdown)</h3>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Differentiate the matrix composition of bone tissue from that of cartilage tissue.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Bone has chondroitin salts; cartilage has calcium salts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Bone has a very hard matrix due to calcium salts; cartilage has a slightly pliable matrix due to chondroitin salts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Both possess an identical non-pliable crystalline matrix</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Bone matrix completely lacks any organic or mineral salts</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'NCERT Page 224 explicitly details: \'The former (bone) has a very hard matrix due to calcium salts in it and the latter (cartilage) has slightly pliable matrix due to chondroitin salts.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. How many total bones comprise the human skeleton, and into what principal divisions is it split?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) 300 bones; Cranial and Appendicular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) 206 bones; Axial and Appendicular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) 80 bones; Axial and Pectoral</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) 206 bones; True and False divisions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'In human beings, the skeletal system is made up of 206 bones and a few cartilages, grouped into the axial and appendicular skeleton.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. How many bones make up the human axial skeleton?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) 126 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) 22 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) 80 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) 26 bones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'C', 'Axial skeleton comprises 80 bones distributed along the main axis of the body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. The skull is composed of two sets of bones (cranial and facial). What are their respective counts totaling 22 bones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Cranial = 14, Facial = 8</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Cranial = 8, Facial = 14</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Cranial = 10, Facial = 12</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Cranial = 12, Facial = 10</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'NCERT explicitly states: \'Cranial bones are 8 in number... The facial region is made up of 14 skeletal elements which form the front part of the skull.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. What single U-shaped bone is present at the base of the buccal cavity and included in skull counts?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Sphenoid bone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Ethmoid bone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Hyoid bone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Mandible</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'C', 'A single U-shaped bone called hyoid is present at the base of the buccal cavity and it is also included in the skull.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. Name the three tiny ear ossicles present in each middle ear collectively.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Frontal, Parietal, Temporal</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Malleus, Incus, and Stapes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Ilium, Ischium, Pubis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Maxilla, Mandible, Vomer</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'B', 'Each middle ear contains three tiny bones - Malleus, Incus and Stapes, collectively called Ear Ossicles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. Why is the human skull described as a 'dicondylic skull'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Because it contains two distinct sets of teeth rows</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) It possesses exactly two fused maxilla bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) The skull region articulates with the vertebral column with the help of two occipital condyles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) It features dual temporal pathways</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'C', 'The skull region articulates with the superior region of the vertebral column with the help of two occipital condyles (dicondylic skull).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Our vertebral column is formed by how many serially arranged units (vertebrae)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) 33 un-fused segments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) 26 units</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) 12 units</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) 5 fused blocks</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'NCERT Page 225 states: \'Our vertebral column is formed by 26 serially arranged units called vertebrae and is dorsally placed.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. What is the central hollow portion of each vertebra called, and what passes through it?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Acetabulum cavity; femoral head</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Glenoid fossa; humerus head</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Neural canal; spinal cord</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Obturator foramen; sciatic nerve</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'C', 'Each vertebra has a central hollow portion (neural canal) through which the spinal cord passes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Name the first vertebra and describe its articulation feature.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Axis; articulates with the sacrum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Atlas; articulates with the occipital condyles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Lumbar; articulates with true ribs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Coccyx; locks onto pelvic fibrous plates</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'First vertebra is the atlas and it articulates with the occipital condyles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. Specify the exact numerical differentiation of the human vertebral column regions starting from the skull.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Cervical (5), Thoracic (10), Lumbar (5), Sacral (5), Coccygeal (4)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Cervical (7), Thoracic (12), Lumbar (5), Sacral (1-fused), Coccygeal (1-fused)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Cervical (7), Thoracic (10), Lumbar (6), Sacral (2), Coccygeal (1)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Cervical (8), Thoracic (12), Lumbar (5), Sacral (1), Coccygeal (1)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'NCERT lists: cervical (7), thoracic (12), lumbar (5), sacral (1-fused) and coccygeal (1-fused) regions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. How many cervical vertebrae do mammals generally possess?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Variable depending on the neck length</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Seven in almost all mammals including human beings</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Nine in large herbivores</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Five in aquatic cetaceans</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'The number of cervical vertebrae are seven in almost all mammals including human beings.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Identify the anatomical description of the sternum.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) A large triangular flat bone on the dorsal part of thorax</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) A flat bone on the ventral midline of thorax</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) A curved collar bone flanking the neck line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) A small cup shaped bone covering the knee</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'Sternum is a flat bone on the ventral midline of thorax.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. Why are ribs termed 'bicephalic'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Because they possess two distinct branches on the ventral side</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Each rib has two articulation surfaces on its dorsal end</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) They split into two segments halfway along the thorax</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) They articulate with both true and false vertebrae simultaneously</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'B', 'Each rib has two articulation surfaces on its dorsal end and is hence called bicephalic.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Evaluate the classification parameters of True, False, and Floating ribs based on their pairs.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) True = 1-5 pairs, False = 6-10 pairs, Floating = 11-12 pairs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) True = 1-7 pairs, False = 8th, 9th, 10th pairs, Floating = 11th and 12th pairs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) True = 1-8 pairs, False = 9-11 pairs, Floating = 12th pair only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) True = All ribs attached directly to sternum bone with fibrous cartilage</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'NCERT specifies first 7 pairs as true ribs, 8th, 9th, 10th pairs as false (vertebrochondral) ribs, and last 2 pairs (11th and 12th) as floating ribs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. What specific cartilage mediates the ventral attachment of true ribs to the sternum?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Elastic cartilage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Fibrous dense cartilage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Hyaline cartilage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Pliable chondroitin matrix layer</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'C', 'NCERT states that true ribs are ventrally connected to the sternum with the help of hyaline cartilage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Appendicular Skeleton (Limbs and Girdles)</h3>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Each human limb is made up of how many bones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) 24 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) 30 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) 60 bones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) 14 bones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'The text states explicitly: \'Each limb is made of 30 bones.\'')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. Match the wrist, palm, and digit bones of the hand with their respective counts.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) Carpals = 5, Metacarpals = 8, Phalanges = 14</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) Carpals = 8, Metacarpals = 5, Phalanges = 14</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) Carpals = 7, Metacarpals = 5, Phalanges = 12</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) Carpals = 8, Metacarpals = 4, Phalanges = 14</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'NCERT lists: carpals (wrist bones - 8 in number), metacarpals (palm bones - 5 in number) and phalanges (digits - 14 in number).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. Which bone is designated as the longest bone of the human body, and how many tarsals are present in the ankle?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Humerus; 8 tarsals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) Tibia; 5 tarsals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Femur; 7 tarsals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Fibula; 7 tarsals</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'C', 'Femur (thigh bone - the longest bone) and tarsals (ankle bones - 7 in number) are explicitly highlighted.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. What is the cup-shaped knee cap covering the knee ventrally called?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Scapula</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Clavicle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Patella</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Pubis symphysis</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'C', 'A cup shaped bone called patella covers the knee ventrally (knee cap).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. Where exactly is the scapula situated in the human body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Ventral part of the chest between 1st and 3rd rib rows</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Dorsal part of the thorax between the second and the seventh ribs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Inner wall of the pelvic basin fusing with lower lumbar bands</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) Directly flanking the neural canal in the neck region</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'B', 'Scapula is a large triangular flat bone situated in the dorsal part of the thorax between the second and the seventh ribs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+
+            <div class="question-block" id="qblock-70">
+                <div class="question-text">Q70. Identify the depression on the scapula below the acromion that articulates with the head of the humerus.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q70" value="A"> A) Acetabulum cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="B"> B) Glenoid cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="C"> C) Neural canal line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="D"> D) Obturator fossa</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(70, 'B', 'Below the acromion is a depression called the glenoid cavity which articulates with the head of the humerus to form the shoulder joint.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-70"></div>
+            </div>
+
+            <div class="question-block" id="qblock-71">
+                <div class="question-text">Q71. Each coxal bone of the pelvic girdle is formed by the structural fusion of which three bones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q71" value="A"> A) Malleus, Incus, Stapes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="B"> B) Clavicle, Scapula, Sternum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="C"> C) Ilium, Ischium, and Pubis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="D"> D) Femur, Patella, Tibia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(71, 'C', 'Pelvic girdle consists of two coxal bones. Each coxal bone is formed by the fusion of three bones - ilium, ischium and pubis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-71"></div>
+            </div>
+
+            <div class="question-block" id="qblock-72">
+                <div class="question-text">Q72. What cavity is formed at the point of fusion of the ilium, ischium, and pubis bones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q72" value="A"> A) Glenoid cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="B"> B) Acetabulum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="C"> C) Pubic symphysis channel</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="D"> D) Suture margin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(72, 'B', 'At the point of fusion of the above bones is a cavity called acetabulum to which the thigh bone articulates.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-72"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">17.4 Joints and 17.5 Disorders</h3>
+
+            <div class="question-block" id="qblock-73">
+                <div class="question-text">Q73. Which type of joint permits NO movement and is exemplified by skull sutures?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q73" value="A"> A) Synovial joints</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="B"> B) Cartilaginous joints</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="C"> C) Fibrous joints</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="D"> D) Ball and socket layout</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(73, 'C', 'Fibrous joints do not allow any movement. This type of joint is shown by the flat skull bones which fuse end-to-end as sutures.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-73"></div>
+            </div>
+
+            <div class="question-block" id="qblock-74">
+                <div class="question-text">Q74. The adjacent vertebrae in the vertebral column are bound together by which structural form of joint?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q74" value="A"> A) Fibrous joint with zero motility</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="B"> B) Cartilaginous joint permitting limited movements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="C"> C) Synovial fluid-filled socket joint</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="D"> D) Saddle configuration</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(74, 'B', 'In cartilaginous joints, the bones involved are joined together with the help of cartilages, as between adjacent vertebrae.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-74"></div>
+            </div>
+
+            <div class="question-block" id="qblock-75">
+                <div class="question-text">Q75. Match the joint between atlas and axis with its correct structural category.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q75" value="A"> A) Hinge joint</label></li>
+                    <li class="option-item"><label><input type="radio" name="q75" value="B"> B) Saddle joint</label></li>
+                    <li class="option-item"><label><input type="radio" name="q75" value="C"> C) Pivot joint</label></li>
+                    <li class="option-item"><label><input type="radio" name="q75" value="D"> D) Gliding joint</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(75, 'C', 'NCERT lists the joint between atlas and axis explicitly as an example of a pivot joint.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-75"></div>
+            </div>
+
+            <div class="question-block" id="qblock-76">
+                <div class="question-text">Q76. Characterize Myasthenia gravis based on the chapter's clinical descriptions.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q76" value="A"> A) Genetic progressive degeneration of skeletal muscle matrices</label></li>
+                    <li class="option-item"><label><input type="radio" name="q76" value="B"> B) Autoimmune disorder affecting neuromuscular junction leading to fatigue, weakening and paralysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q76" value="C"> C) Rapid spasms caused purely by hypercalcemia conditions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q76" value="D"> D) Deposition of uric acid crystal matrices in small joints</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(76, 'B', 'Myasthenia gravis is an auto immune disorder affecting neuromuscular junction leading to fatigue, weakening and paralysis of skeletal muscle.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-76"></div>
+            </div>
+
+            <div class="question-block" id="qblock-77">
+                <div class="question-text">Q77. What disorder is characterized by rapid spasms (wild contractions) in muscle due to low $Ca^{2+}$ in body fluid?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q77" value="A"> A) Muscular dystrophy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q77" value="B"> B) Tetany</label></li>
+                    <li class="option-item"><label><input type="radio" name="q77" value="C"> C) Gout</label></li>
+                    <li class="option-item"><label><input type="radio" name="q77" value="D"> D) Osteoporosis</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(77, 'B', 'Tetany is defined in the text as rapid spasms (wild contractions) in muscle due to low Ca++ in body fluid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-77"></div>
+            </div>
+
+            <div class="question-block" id="qblock-78">
+                <div class="question-text">Q78. Identify the primary age-related causal link mentioned for Osteoporosis.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q78" value="A"> A) Accumulation of high levels of uric acid crystals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q78" value="B"> B) Decreased levels of estrogen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q78" value="C"> C) Progressive failure of motor unit acetylcholine release</label></li>
+                    <li class="option-item"><label><input type="radio" name="q78" value="D"> D) Fibrous fusion of adjacent vertebral bodies</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(78, 'B', 'Osteoporosis is characterized by decreased bone mass where decreased levels of estrogen is a common cause.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-78"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 78</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: #27ae60;">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: #cb4335;">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. High-yield line-by-line textbook database execution.
+    </footer>
+
+    <script>
+        // Track states using simple structures
+        const totalQuestions = 78;
+        const userState = {};
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Guard against multiple submissions for the same question block
+            if (userState[qNum]) return;
+
+            const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+            
+            if (!selectedOption) {
+                alert("Please select an answer choice option before submitting.");
+                return;
+            }
+
+            const chosenValue = selectedOption.value;
+            userState[qNum] = {
+                chosen: chosenValue,
+                isCorrect: chosenValue === correctLetter
+            };
+
+            // Dom elements targeting
+            const qBlock = document.getElementById(`qblock-${qNum}`);
+            const feedbackBlock = document.getElementById(`feedback-${qNum}`);
+            const listItems = qBlock.querySelectorAll('.option-item');
+            const submitButton = qBlock.querySelector('.submit-btn');
+
+            // Lock input controls
+            submitButton.disabled = true;
+            qBlock.querySelectorAll(`input[name="q${qNum}"]`).forEach(input => input.disabled = true);
+
+            // Highlight choice items contextually
+            listItems.forEach(item => {
+                const radioInput = item.querySelector('input');
+                if (radioInput.value === correctLetter) {
+                    item.classList.add('choice-correct');
+                }
+                if (radioInput.value === chosenValue && chosenValue !== correctLetter) {
+                    item.classList.add('choice-incorrect');
+                }
+            });
+
+            // Display Local Feedback assertion text block
+            feedbackBlock.style.display = "block";
+            if (userState[qNum].isCorrect) {
+                feedbackBlock.className = "feedback-message choice-correct";
+                feedbackBlock.innerHTML = `CORRECT! <span style="font-weight:400; display:block; margin-top:0.4rem;">${explanationText}</span>`;
+            } else {
+                feedbackBlock.className = "feedback-message choice-incorrect";
+                feedbackBlock.innerHTML = `INCORRECT (Selected ${chosenValue})! <span style="font-weight:400; display:block; margin-top:0.4rem;">Correct Answer is ${correctLetter}. ${explanationText}</span>`;
+            }
+
+            // Re-render live statistics to floating counter widget dashboard
+            updateLiveTrackerDashboard();
+        }
+
+        function updateLiveTrackerDashboard() {
+            let attemptedCount = Object.keys(userState).length;
+            let correctCount = 0;
+            let incorrectCount = 0;
+
+            for (let key in userState) {
+                if (userState[key].isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+            }
+
+            // NEET Evaluation rules mapping (+4 for Correct, -1 for Incorrect)
+            let netScore = (correctCount * 4) - (incorrectCount * 1);
+
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            document.getElementById('stat-score').innerText = `${netScore} Marks`;
+        }
+    </script>
+</body>
+</html>

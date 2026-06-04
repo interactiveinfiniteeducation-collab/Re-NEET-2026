@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Complete Exhaustive Quiz Database</title>
+    <style>
+        :root {
+            --primary-color: #0b5345;
+            --secondary-color: #117a65;
+            --background-light: #f2f9f6;
+            --text-dark: #2c3e50;
+            --correct-color: #27ae60;
+            --incorrect-color: #cb4335;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header h2 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            padding-bottom: 8rem; /* Space for sticky dashboard on mobile */
+        }
+
+        .rules-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .rule-item {
+            background-color: var(--background-light);
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .section-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid #e8f8f5;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .question-block {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed #d5dbdb;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #1b2631;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            background-color: #fff;
+            border: 2px solid #e5e8e8;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary-color);
+            background-color: #f4f6f6;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 1rem;
+            accent-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .option-item.correct {
+            border-color: var(--correct-color) !important;
+            background-color: #e8f8f5 !important;
+            font-weight: 600;
+        }
+
+        .option-item.incorrect {
+            border-color: var(--incorrect-color) !important;
+            background-color: #fdebd0 !important;
+        }
+
+        .feedback-message {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback-message.correct-bg {
+            display: block;
+            background-color: #e8f8f5;
+            color: #1e8449;
+            border-left: 4px solid var(--correct-color);
+        }
+
+        .feedback-message.incorrect-bg {
+            display: block;
+            background-color: #ffad9d;
+            color: #78281f;
+            border-left: 4px solid var(--incorrect-color);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .score-dashboard {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 1000;
+            border: 2px solid var(--primary-color);
+            min-width: 240px;
+        }
+
+        .score-dashboard h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .score-val {
+            font-weight: bold;
+        }
+
+        .score-total {
+            border-top: 2px solid #e5e8e8;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #1c2833;
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                box-sizing: border-box;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                padding: 0.75rem;
+            }
+            .score-dashboard h4 { display: none; }
+            .score-metric { margin-bottom: 0; flex-direction: column; align-items: center; }
+            .score-total { border-top: none; margin-top: 0; padding-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 11: Photosynthesis in Higher Plants (Exhaustive Database)
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every conceptual assertion and detail within the chapter text has been systematically isolated into a testing prompt. Assessment is instantaneous upon submitting an individual question block.</p>
+            <div class="rules-grid">
+                <div class="rule-item" style="color: var(--correct-color); border: 1px solid var(--correct-color);">Correct Option: +4</div>
+                <div class="rule-item" style="color: var(--incorrect-color); border: 1px solid var(--incorrect-color);">Incorrect Option: -1</div>
+                <div class="rule-item" style="color: var(--text-dark); border: 1px solid #bdc3c7;">Target Metric: NEET Rigor</div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Unit 4 Introduction & Melvin Calvin Profile</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. According to the Unit 4 introductory statement, description of biological processes at the organismic level and above resulted in ecology, whereas description at cellular and molecular levels resulted in:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Evolution and Systematics</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Morphology and Anatomy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Physiology and Biochemistry</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Genetics and Biotechnology</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'C', 'NCERT explicitly pairs cellular/molecular text view analysis with physiology and biochemistry.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. In which country and year was Melvin Calvin born?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Germany, 1905</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Minnesota (USA), April 1911</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C) UK, 1920</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) California, 1915</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'B', 'Melvin Calvin was born in Minnesota in April, 1911.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Melvin Calvin was inspired to use radioactive carbon isotopes for tracking carbon assimilation paths just after World War II due to global awareness regarding radioactivity following the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Discovery of cosmic radiation paths</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Invention of nuclear power plants in Europe</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Hiroshima-Nagasaki bombings and its radioactive ill-effects</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) First industrial isolation of Heavy water</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'C', 'NCERT mentions that seeing the ill-effects of radioactivity after the Hiroshima-Nagasaki bombings motivated this application.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.1: What Do We Know?</h3>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Green plants synthesize the organic compounds they require through photosynthesis, making them categorizable as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Heterotrophs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Chemoorganotrophs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Autotrophs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Saprophytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'All oxygenic photosynthetic organisms creating light-driven substrates are autotrophs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Photosynthesis is a physico-chemical process that provides the foundational baseline for what two crucial ecological parameters?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Primary source of all food on earth and release of oxygen into the atmosphere</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Soil chemical buffering and nitrogen tracking bases</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Assimilation of methane and global water precipitation curves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Exclusively glucose production without affecting gas mixtures</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'A', 'NCERT establishes two main reasons: primary food source and oxygen release.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. When a starch test is performed on a variegated leaf or a leaf partially covered with black paper, starch formation is found to occur only in:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) The completely covered sections</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) The green parts of the leaves in the presence of light</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) The colorless epidermal hairs only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Both shaded and yellow parts simultaneously</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'B', 'Starch production is localized exclusively to green (chlorophyllous) parts exposed to light.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. In the half-leaf experiment with KOH, the portion of the leaf that was enclosed inside the tube containing KOH-soaked cotton showed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Positive test for starch indicating autonomous synthesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Negative test for starch because CO2 was unavailable</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Instant bright blue coloration with standard iodine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Destruction of the complete chloroplast internal grana system</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'B', 'Without CO2 absorbed by KOH, photosynthesis fails, leading to a negative starch test.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.2: Early Experiments</h3>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Joseph Priestley hypothesized in 1774 that plants restore to the air whatever breathing animals and burning candles remove. Which plant did he use in his famous bell-jar experiment?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Hydrilla plant</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Mint plant</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) Vallisneria strand</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Cladophora filament</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'Priestley deployed a mint plant to restore air quality for the mouse and candle.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. Jan Ingenhousz modified Priestley’s setup to show that sunlight is essential. He used an aquatic plant to show that bubbles are formed around green parts. What did those bubbles consist of?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Carbon dioxide gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Pure nitrogen matrix</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Oxygen gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Hydrogen sulfide vapor</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'C', 'Ingenhousz later identified these light-dependent aquatic bubbles as oxygen.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. It was not until ______ that Julius von Sachs provided evidence that production of glucose occurs when plants grow.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) 1774</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) 1854</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) 1911</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) 1930</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'B', 'Julius von Sachs provided these seminal insights regarding glucose production and storage in the year 1854.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Julius von Sachs demonstrated that glucose is usually stored in plants in the form of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Soluble fructose chains</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Starch</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Sucrose droplets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Glycogen aggregates</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'B', 'Sachs showed that the initial soluble glucose is stored as insoluble starch.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. T.W. Engelmann plotted the first action spectrum of photosynthesis. In his experiment, the aerobic bacteria accumulated mainly in the zone of which colors of split light?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Green and Yellow zones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Infrared and Ultraviolet borders</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Blue and Red light zones</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Violet and Orange intersections</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'C', 'Bacteria gathered where maximum oxygen was evolved, which corresponds to the blue and red light regions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. By the middle of the nineteenth century, the key features of plant photosynthesis were known, summarized by an empirical equation yielding [CH2O]. What does [CH2O] represent in that empirical framework?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) A complex amino acid polymer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) A carbohydrate (e.g., glucose)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Formaldehyde toxic gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) A form of structural lipid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'B', '[CH2O] represented the empirical formula for a generic carbohydrate unit like glucose.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Microbiologist Cornelius van Niel demonstrated that photosynthesis is essentially a light-dependent reaction in which hydrogen from a suitable oxidizable compound reduces carbon dioxide to carbohydrates. What equation model did he establish?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) 2H2A + CO2 + Light &rarr; 2A + CH2O + H2O</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) CO2 + H2O &rarr; H2CO3</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) H2S + O2 &rarr; H2SO4 + ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) C6H12O6 + 6O2 &rarr; 6CO2 + 6H2O</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'A', 'This generalized formula represents the reduction of CO2 by a hydrogen donor (H2A).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. When purple and green sulphur bacteria utilize H2S as a hydrogen donor, the oxidation product released is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Pure molecular Oxygen gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Ozone layer blocks</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Sulphur or Sulphate depending on the organism</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Solid ammonia crystals</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'C', 'Since they do not split H2O, these anoxygenic bacteria evolve sulphur or sulphate instead of oxygen.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. The definitive confirmation that oxygen evolved during green plant photosynthesis comes from H2O was eventually proven using which advanced methodology?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) X-ray diffraction tracking</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Radio-isotopic techniques (using 18O isotopes)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Ultra-centrifugation separation patterns</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Paper chromatography mapping</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'Radioisotope techniques confirmed Van Niel\'s hypothesis by tracing 18O from water into oxygen gas.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. In the completely balanced chemical equation for photosynthesis noted in NCERT, how many water molecules are explicitly represented as inputs alongside 6 molecules of CO2?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) 6 H2O</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) 12 H2O</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) 18 H2O</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) 24 H2O</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'The correct balanced formula is 6CO2 + 12H2O &rarr; C6H12O6 + 6H2O + 6O2.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.3: Where Does Photosynthesis Take Place?</h3>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. Photosynthesis occurs in the green leaves of plants, but it can also take place in which other plant structures?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Non-green woody roots</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Other green parts of the plants (like green stems)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Internal sieve tube systems</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Dead mechanical sclerenchyma cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'B', 'Any plant organ containing active chloroplasts, like a green stem, can perform photosynthesis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. Within a mesophyll cell, the chloroplasts typically align themselves along the walls to optimize light absorption. Under what conditions do they align parallel to the walls, and when do they orient perpendicular?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Parallel under low light to maximize absorption, perpendicular under high light to minimize damage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Perpendicular in complete darkness only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) They never adjust their physical positions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Parallel under high light to undergo destructive solarization</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'A', 'Chloroplasts align parallel to the cell wall under low light to maximize surface exposure, and change orientation under intense light to avoid damage.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. There is a clear division of labour within the chloroplast. The membrane system (grana and stroma lamellae) is responsible for:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Fixing CO2 into organic compounds directly</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Trapping light energy and synthesizing ATP and NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Converting starch back into simple sucrose monomers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Dissolving rubisco enzymes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'B', 'The membrane system drives the light-dependent generation of energy carriers.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. The reactions occurring in the stroma incorporate CO2 into sugars. Because they are not directly driven by light but depend on the products of light reactions, they are termed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Exclusively independent of light reactions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Dark reactions (or biosynthetic phase)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Photolytic cleavage actions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Substrate level phosphorylations</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'B', 'They are named dark reactions or the biosynthetic phase because they depend on ATP and NADPH rather than direct illumination.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.4: How Many Pigments are Involved in Photosynthesis?</h3>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. Through which analytical technique can we separate leaf pigments to observe their distinct colors?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Gel electrophoresis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Paper chromatography</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Differential centrifugation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Spectrophotometry only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'B', 'Paper chromatography separates plant pigments based on their differential solubility and migration rates.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Match the pigment with its exact color shade as described in the NCERT text:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Chlorophyll a: yellow-green; Chlorophyll b: blue-green</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Chlorophyll a: bright or blue-green; Chlorophyll b: yellow-green</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Xanthophylls: yellow-orange; Carotenoids: yellow only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Chlorophyll a: yellow; Carotenoids: green</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'NCERT specifies Chlorophyll a is bright or blue-green, and Chlorophyll b is yellow-green.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. What colors are the Xanthophylls and Carotenoids on a chromatogram?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Xanthophylls: blue; Carotenoids: violet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Xanthophylls: green-blue; Carotenoids: dark green</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Xanthophylls: yellow; Carotenoids: yellow to yellow-orange</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Both are consistently deep red</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'C', 'Xanthophylls show a yellow color band, while carotenoids span from yellow to yellow-orange.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Absorption spectra graphs show that chlorophyll a absorbs maximum light in which wavelength regions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Green and Yellow regions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Blue and Red regions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Infrared boundaries only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Ultraviolet bands only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'B', 'Chlorophyll a shows distinct absorption peaks in the blue and red spectral regions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. Though the absorption peaks of chlorophyll a match the peaks of the photosynthetic action spectrum, the two curves do not overlap perfectly. Why?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Chlorophyll a is non-functional at peak absorption</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Accessory pigments also absorb light energy and transfer it to chlorophyll a</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Reflection of light by the plant cell wall distorts the signal</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Stroma enzymes absorb most of the red light</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'Accessory pigments widen the absorption spectrum for photosynthesis, meaning photosynthesis occurs outside the exact absorption profile of chlorophyll a alone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. In addition to enabling a wider range of wavelengths of incoming light to be utilized for photosynthesis, accessory pigments also:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Act directly as primary electron donors</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Protect chlorophyll a from photo-oxidation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Synthesize sucrose in the thylakoid lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Fix carbon dioxide when light levels are low</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'Accessory pigments prevent photo-oxidation (bleaching) of the reaction center under high light intensities.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.5: What is Light Reaction?</h3>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. Which of the following steps are part of the light reaction (photochemical phase)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Light absorption and water splitting only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Oxygen release and formation of high-energy chemical intermediates (ATP and NADPH)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Carboxylation of RuBP sugars</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Both A and B</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'D', 'The light reactions include light absorption, water photolysis, oxygen evolution, and ATP/NADPH synthesis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. The Light Harvesting Complexes (LHC) are composed of hundreds of pigment molecules bound to proteins. The single isolated molecule that forms the reaction center is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Carotenoid monomer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Chlorophyll b</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) A specific chlorophyll a molecule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Xanthophyll complex</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'The reaction center is always formed by a single chlorophyll a molecule; all other pigments form the antenna complex.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. Photosystem I and Photosystem II are named based on:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) The order of their location in electron transport chain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) The sequence of their discovery</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Their respective molecular weights</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) The number of chlorophyll b links they contain</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'The numbering reflects the chronological sequence of discovery, not their functional order.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. The absorption maxima of the reaction centers in PS I and PS II are:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) PS I: P680; PS II: P700</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) PS I: P700; PS II: P680</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) PS I: P500; PS II: P600</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Both share an identical P680 center</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'PS I has an absorption peak at 700 nm (P700), while PS II peaks at 680 nm (P680).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.6: The Electron Transport System</h3>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. In the electron transport system, electrons excited from PS II are first picked up by a primary electron acceptor, which passes them to an electron transport system consisting of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) RuBisCO clusters</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) ATP synthase channels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Cytochromes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Pyruvate dehydrogenase units</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'C', 'The primary acceptor transfers electrons to a downhill chain composed of cytochromes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. The movement of electrons down the transport chain from PS II to PS I is energetically:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Uphill against a redox potential gradient</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Downhill in terms of a redox potential gradient</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Dependent on structural ATP hydrolysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Static without changes in free energy</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'The transport chain is arranged in a downhill redox potential gradient.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. The classic name given to the shape of the non-cyclic electron transport scheme involving PS II, the cytochrome chain, PS I, and reduction of NADP+ is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) The O-Scheme</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) The Z-scheme (due to its characteristic shape)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) The C-Loop track</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) The Linear-X map</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'It is called the Z-scheme because of its zig-zag shape when plotted against a redox potential scale.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. How does PS II replace the electrons lost to the electron transport chain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) By absorbing electrons directly from gaseous CO2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Via electrons provided by the splitting of water</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Through cyclic backwards flow from NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) By importing electrons from the stroma matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'Water photolysis supplies electrons to the oxidized reaction center of PS II.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Write the exact stoichiometric formula for the water-splitting reaction as presented in NCERT:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) H2O &rarr; H2 + O</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) 2H2O &rarr; 4H+ + O2 + 4e-</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) 4H2O &rarr; 4H2 + 2O2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) H2O + CO2 &rarr; CH2O + O2</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'B', 'NCERT provides this equation for water photolysis, yielding protons, oxygen, and electrons.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Where is the water-splitting complex physically located within the chloroplast anatomy?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Soluble stroma environment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Outer chloroplast membrane sheet</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) On the inner side of the thylakoid membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Embedded inside the stroma lamellae core only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'C', 'The water-splitting complex is associated with PS II on the inner face of the thylakoid membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.6.1 & 11.6.2: Cyclic and Non-cyclic Photophosphorylation</h3>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. Phosphorylation is defined as the process through which ATP is synthesized by cells. When this synthesis occurs in the presence of light inside chloroplasts, it is called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Oxidative phosphorylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Photophosphorylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Substrate-level degradation synthesis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Chemo-phosphorylation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'B', 'Light-driven ATP synthesis in chloroplasts is called photophosphorylation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. When the two photosystems work in a series (first PS II and then PS I), the process is called non-cyclic photophosphorylation. What energy carriers are generated as a result?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) ATP only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) NADPH only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Both ATP and NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Neither ATP nor NADPH</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'C', 'Non-cyclic electron flow produces both ATP and NADPH.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Under what condition does cyclic photophosphorylation occur in a plant cell?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) When only light of wavelengths beyond 680 nm is available</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) When CO2 concentrations are extremely high</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) When water splitting is artificially accelerated</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) During complete dark hours only</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'A', 'When light wavelengths exceed 680 nm, PS II cannot be excited, shifting the system to cyclic electron flow via PS I.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. The stroma lamellae membranes lack PS II and the NADP reductase enzyme. Therefore, cyclic photophosphorylation results in the synthesis of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) NADPH only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Both ATP and NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) ATP only but no NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Starch directly without energy currencies</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'C', 'Without NADP reductase, cyclic electron flow around PS I generates ATP but no NADPH.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.6.3: Chemiosmotic Hypothesis</h3>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. The chemiosmotic hypothesis explains the mechanism of ATP synthesis. While ATP synthesis in respiration is linked to a proton gradient across the inner mitochondrial membrane, in photosynthesis it occurs across the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Outer chloroplast envelope membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Thylakoid membrane</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Intermembrane space lining</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Plasma membrane surface</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'Photosynthetic chemiosmosis relies on a proton gradient across the thylakoid membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. During photosynthetic electron transport, protons accumulate in high concentrations within the:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Stroma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Thylakoid lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Cytoplasm matrix</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Peroxisome core</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'Protons are translocated into or released within the thylakoid lumen, causing a low internal pH.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Protons are removed from the stroma through three main mechanisms. Which of the following is one of those mechanisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Photolysis of water on the stroma side</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Removal of protons from the stroma when NADP+ is reduced via NADP reductase on the stroma side</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Passive leakage of protons through the lipid bilayer</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Destruction of ATP synthase complexes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'NADP reductase consumes stroma-side protons to form NADPH + H+, decreasing the proton concentration in the stroma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. The primary electron acceptor of PS II transfers its electron not directly to an electron carrier but to an H-carrier (plastoquinone). This H-carrier removes a proton from the stroma while transporting the electron. Where does it release this proton?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Back into the stroma matrix</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) On the inner side of the membrane into the thylakoid lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Into the chloroplast envelope space</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Directly to the RuBisCO active site</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'The hydrogen carrier releases the proton into the lumen when it transfers the electron to the cytochrome complex.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. The proton gradient across the thylakoid membrane is broken down when protons move through the transmembrane channel of which component of ATP synthase?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) CF1 segment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) CF0 segment</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Cytochrome b6f complex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Plastoquinone hub</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'CF0 forms the integrated transmembrane channel that allows facilitated diffusion of protons across the membrane.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. The CF1 component of ATP synthase undergoes conformational changes driven by the breakdown of the proton gradient. Where is CF1 located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Embedded inside the hydrophobic thylakoid core</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Protruding on the outer surface of the thylakoid membrane facing the stroma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Free-floating within the thylakoid lumen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Inside the nucleus matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'CF1 extends into the stroma, where it synthesizes ATP from ADP and inorganic phosphate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. Chemiosmosis requires four structural components: a membrane, a proton pump, a proton gradient, and:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) RuBisCO enzymes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) NADP+ molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) ATP synthase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) PEP carboxylase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'C', 'Chemiosmosis requires a membrane, a proton pump, a proton gradient, and ATP synthase.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.7: Where are the ATP and NADPH Used?</h3>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. The products of light reaction are ATP, NADPH and O2. Of these, which molecule diffuses out of the chloroplast?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) ATP</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) O2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Both ATP and NADPH</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'C', 'Oxygen diffuses out of the chloroplast as a gaseous byproduct of water splitting.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. The primary carbon dioxide acceptor in the Calvin cycle is a 5-carbon ketose sugar named:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) 3-Phosphoglyceric acid (PGA)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Oxaloacetic acid (OAA)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Ribulose-1,5-bisphosphate (RuBP)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Phosphoenolpyruvate (PEP)</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'C', 'The primary CO2 acceptor in C3 plants is the 5-carbon ketose sugar RuBP.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. The Calvin cycle is divided into three distinct phases. Choose the option that lists them in the correct sequence:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Reduction &rarr; Carboxylation &rarr; Regeneration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Carboxylation &rarr; Reduction &rarr; Regeneration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Regeneration &rarr; Reduction &rarr; Carboxylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Carboxylation &rarr; Regeneration &rarr; Reduction</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'B', 'The three sequential phases of the Calvin cycle are carboxylation, reduction, and regeneration.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Which phase of the Calvin cycle is defined as the most crucial step, where CO2 is fixed into a stable organic intermediate using the enzyme RuBisCO?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) Reduction</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) Carboxylation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) Regeneration</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Decarboxylation</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'Carboxylation is the initial fixation step and is the most crucial phase of the cycle.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. During the reduction phase of the Calvin cycle, how many molecules of ATP and NADPH are consumed for every individual molecule of CO2 fixed?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) 1 ATP and 1 NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) 2 ATP and 2 NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) 3 ATP and 2 NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) 2 ATP and 1 NADPH</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'The reduction phase consumes 2 ATP and 2 NADPH per molecule of CO2 fixed.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. The regeneration phase of the CO2 acceptor RuBisCO requires an additional investment of how many ATP molecules?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) 1 ATP molecule</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) 2 ATP molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) 3 ATP molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) No ATP is required for regeneration</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'A', 'Regeneration requires 1 ATP molecule per turn to phosphorylate ribulose phosphate back to RuBP.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. What are the total net inputs and outputs for the synthesis of one single molecule of glucose via the Calvin Cycle?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) In: 1 CO2, 3 ATP, 2 NADPH | Out: 1 Glucose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) In: 6 CO2, 18 ATP, 12 NADPH | Out: 1 Glucose, 18 ADP, 12 NADP+</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) In: 6 CO2, 12 ATP, 18 NADPH | Out: 1 Glucose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) In: 3 CO2, 9 ATP, 6 NADPH | Out: 0.5 Glucose</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'Fixing 6 CO2 to produce one glucose molecule requires 18 ATP and 12 NADPH.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Section 11.8: The C4 Pathway</h3>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Plants adapted to dry tropical regions often use the C4 pathway. While they form a 4-carbon oxaloacetic acid as the first stable product, they still use which pathway for their primary biosynthetic sugar production?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) A specialized bacterial path</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) The C3 Calvin cycle pathway</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) A lipid degradation pathway</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) They bypass the biosynthetic phase completely</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'The C3 Calvin cycle is the universal pathway for sugar synthesis in all photosynthetic plants, including C4 plants.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. The large cells clustered around the vascular bundles of C4 plants, giving their leaves a wreath-like appearance, are called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Spongy parenchyma units</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Bundle sheath cells (Kranz Anatomy)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Guard cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Epidermal hairs</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'These specialized layers form Kranz anatomy (\'Kranz\' meaning wreath).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Which of the following describes the structural features of the bundle sheath cells in C4 plants?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Thin cell walls, large intercellular spaces, few chloroplasts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Thick cell walls impervious to gas exchange, no intercellular spaces, and a high density of chloroplasts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Complete absence of cell walls</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Lack of chloroplasts and high rate of photorespiration</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'These thick, tightly packed walls isolate the RuBisCO enzyme from atmospheric oxygen.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. The primary CO2 acceptor in C4 plants is the 3-carbon molecule Phosphoenolpyruvate (PEP). In which cells is it located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Bundle sheath cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Mesophyll cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Epidermal tissue cell line</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Vascular cambium</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'Initial CO2 fixation via PEP carboxylase takes place in the mesophyll cells of C4 plants.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. Mesophyll cells of C4 plants contain the enzyme PEP carboxylase (PEPcase) but completely lack which major enzyme?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Malate dehydrogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) RuBisCO</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) ATP synthase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Peroxidase</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'The mesophyll cells of C4 plants lack RuBisCO, which is located inside the bundle sheath cells.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Sections 11.9 & 11.10: Photorespiration & Factors Affecting Photosynthesis</h3>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. RuBisCO is the most abundant enzyme in the world. Its active site can bind both CO2 and O2, but it has a much higher affinity for:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Oxygen gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) CO2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Nitrogen gas</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Carbon monoxide</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'RuBisCO has a significantly higher binding affinity for CO2 than for O2.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. When RuBisCO binds oxygen instead of CO2 in C3 plants, RuBP is converted into one molecule of phosphoglycerate and one molecule of phosphoglycolate via photorespiration. This pathway results in:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) Synthesis of ATP and NADPH</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) Production of glucose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) No synthesis of ATP or sugar, and a waste of fixed carbon through the release of CO2</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Rapid oxygen evolution</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'C', 'Photorespiration is a wasteful process that consumes ATP and releases CO2 without producing sugars.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Why does photorespiration NOT occur in C4 plants?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) They lack the RuBisCO enzyme completely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) They increase the CO2 concentration at the enzyme site when C4 acids break down in the bundle sheath cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) They only perform photosynthesis at night</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) They operate at low temperatures where oxygen cannot bind</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'The C4 pump concentrates CO2 around RuBisCO in the bundle sheath cells, suppressing its oxygenase activity.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. Blackman’s Law of Limiting Factors (1905) states that if a chemical process is affected by more than one factor, its rate will be determined by the factor that is:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Present in the greatest abundance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Closest to its minimal value (directly limiting the process)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Commercially synthesized at the highest rate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Environmentally volatile</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'B', 'The law dictates that the factor in shortest supply relative to its requirement limits the overall rate.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. At what percentage of full sunlight does light saturation typically occur for most plants?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) 2 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) 10 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) 50 percent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) 100 percent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'NCERT explicitly states that light saturation occurs at 10 percent of full sunlight, meaning light is rarely a limiting factor in nature except in dense forests or shade.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric">
+            <span>Attempted:</span>
+            <span class="score-val" id="stat-attempted">0 / 65</span>
+        </div>
+        <div class="score-metric">
+            <span>Correct:</span>
+            <span class="score-val" id="stat-correct" style="color: var(--correct-color);">0</span>
+        </div>
+        <div class="score-metric">
+            <span>Incorrect:</span>
+            <span class="score-val" id="stat-incorrect" style="color: var(--incorrect-color);">0</span>
+        </div>
+        <div class="score-metric score-total">
+            <span>Net Score:</span>
+            <span class="score-val" id="stat-score">0 Marks</span>
+        </div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching NCERT Biology standards.
+    </footer>
+
+    <script>
+        const totalQuestions = 65;
+        const answersState = {}; 
+
+        function checkAnswer(qNum, correctLetter, feedbackText) {
+            if (answersState[qNum]) return; 
+
+            const options = document.getElementsByName('q' + qNum);
+            let selectedValue = null;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedValue = options[i].value;
+                    break;
+                }
+            }
+
+            if (!selectedValue) {
+                alert("Please select an option before submitting!");
+                return;
+            }
+
+            const block = document.getElementById('qblock-' + qNum);
+            const radios = block.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => r.disabled = true);
+            block.querySelector('.submit-btn').disabled = true;
+
+            const feedbackDiv = document.getElementById('feedback-' + qNum);
+            const listItems = block.querySelectorAll('.option-item');
+            
+            listItems.forEach(item => {
+                const radioInput = item.querySelector('input');
+                if (radioInput.value === correctLetter) {
+                    item.classList.add('correct');
+                }
+                if (radioInput.checked && radioInput.value !== correctLetter) {
+                    item.classList.add('incorrect');
+                }
+            });
+
+            let scoreChange = 0;
+            let isCorrect = false;
+
+            if (selectedValue === correctLetter) {
+                isCorrect = true;
+                scoreChange = 4;
+                feedbackDiv.textContent = "✓ Correct! " + feedbackText;
+                feedbackDiv.className = "feedback-message correct-bg";
+            } else {
+                scoreChange = -1;
+                feedbackDiv.textContent = "✗ Incorrect! The correct option is (" + correctLetter + "). " + feedbackText;
+                feedbackDiv.className = "feedback-message incorrect-bg";
+            }
+
+            answersState[qNum] = { correct: isCorrect, points: scoreChange };
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            let attempted = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let totalScore = 0;
+
+            for (let key in answersState) {
+                attempted++;
+                if (answersState[key].correct) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+                totalScore += answersState[key].points;
+            }
+
+            document.getElementById('stat-attempted').textContent = attempted + " / " + totalQuestions;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-incorrect').textContent = incorrectCount;
+            document.getElementById('stat-score').textContent = totalScore + " / " + (totalQuestions * 4) + " M";
+        }
+    </script>
+</body>
+</html>

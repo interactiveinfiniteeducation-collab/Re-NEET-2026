@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Chemical Coordination and Integration Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e; /* Deep forest green */
+            --accent-color: #008080;  /* Teal accent */
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --correct-color: #27ae60;
+            --correct-bg: #e8f8f5;
+            --incorrect-color: #cb4335;
+            --incorrect-bg: #feadad;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #bdc3c7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            margin-right: 280px; /* Leave space for floating widget on desktop */
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                margin-right: auto;
+            }
+        }
+
+        .rules-card {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .rules-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .section-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eaeded;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-block {
+            background: #fafbfc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 1rem 0;
+        }
+
+        .option-item {
+            margin-bottom: 0.6rem;
+            padding: 0.6rem 1rem;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .option-item:hover {
+            background-color: #f5f6fa;
+        }
+
+        .option-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 0.8rem;
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #006666;
+        }
+
+        .submit-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Target state evaluations styles */
+        .option-correct {
+            border-color: var(--correct-color) !important;
+            background-color: var(--correct-bg) !important;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .option-incorrect {
+            border-color: var(--incorrect-color) !important;
+            background-color: var(--incorrect-bg) !important;
+            color: #78281f;
+        }
+
+        /* Floating Score Tracker Widget */
+        .score-dashboard {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            width: 230px;
+            background-color: #ffffff;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            padding: 1.2rem;
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            margin: 0 0 1rem 0;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.4rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            border-top: 1px dashed #bdc3c7;
+            padding-top: 0.6rem;
+            margin-top: 0.6rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        #stat-score {
+            color: var(--accent-color);
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        @media (max-width: 1024px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                left: 0;
+                right: 0;
+                width: 100%;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+                padding: 0.6rem 1rem;
+                margin: 0;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+            }
+            .score-dashboard h4 {
+                display: none;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                gap: 5px;
+            }
+            .score-total {
+                border-top: none;
+                padding-top: 0;
+                margin-top: 0;
+            }
+            body {
+                padding-bottom: 80px; /* Avoid overlaying by floating toolbar */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 19: Chemical Coordination and Integration — Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every conceptual assertion within the text has been systematically isolated into a testing prompt. Assessment is instantaneous upon submitting an individual question block. Scoring criteria: <strong>+4 Marks</strong> for a correct choice and <strong>-1 Mark</strong> for an incorrect choice.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.1 Endocrine Glands and Hormones</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Why is a special kind of coordination and integration required in the body despite the presence of a rapid neural system?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) Nerve fibres only innervate organs of special senses.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) Neural coordination is slow and long-lived, requiring hormonal back-up.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) Nerve fibres do not innervate all cells of the body and cellular functions need continuous regulation.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) Neural coordination is energy-intensive and fails during exercise.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'C', 'NCERT Page 240, Section 19.1: As nerve fibres do not innervate all cells of the body and cellular functions need to be continuously regulated, special coordination via hormones is provided.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. Which of the following statements represents the CURRENT scientific definition of hormones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Nutrient chemicals produced by ductless glands released directly into target tissue.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Non-nutrient chemicals which act as intercellular messengers and are produced in trace amounts.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Intracellular messengers produced in large quantities by organised endocrine glands only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Organic catalysts that lack ductless transport mechanism.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'B', 'NCERT Page 240: Current scientific definition states hormones are non-nutrient chemicals which act as intercellular messengers and are produced in trace amounts.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Compare endocrine systems across structural complexities: Invertebrates possess ________ endocrine systems with ________ hormones.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) highly complex; a large number of</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) very simple; few</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) network-like; zero</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) intracellular; lipid-soluble</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'NCERT Page 240: Invertebrates possess very simple endocrine systems with few hormones, whereas vertebrates have a large number of chemicals providing coordination.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2 & 19.2.1 Human Endocrine System & The Hypothalamus</h3>
+            
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Which of the following sets contains ONLY organised endocrine bodies present in the human body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) Pituitary, Pineal, Liver, Kidney</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) Thyroid, Adrenal, Pancreas, Gastrointestinal Tract</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) Pituitary, Pineal, Thyroid, Adrenal, Pancreas, Parathyroid, Thymus, Gonads</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) Hypothalamus, Heart, Kidney, Salivary Glands</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'NCERT Page 240, Section 19.2: Organised endocrine bodies include pituitary, pineal, thyroid, adrenal, pancreas, parathyroid, thymus, and gonads.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Anatomically, the hypothalamus forms the basal part of which region of the brain?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) Mesencephalon, midbrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) Diencephalon, forebrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) Cerebellum, hindbrain</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) Medulla oblongata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'NCERT Page 240, Section 19.2.1: The hypothalamus is the basal part of diencephalon, forebrain.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. The groups of neurosecretory cells in the hypothalamus that synthesise and produce hormones are termed:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Islets</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Follicles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Nuclei</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Ganglia</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'C', 'NCERT Page 240: The hypothalamus contains several groups of neurosecretory cells called nuclei which produce hormones.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. Match the hypothalamic hormone to its correct classification: Gonadotrophin-releasing hormone (GnRH) and Somatostatin are respectively:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Inhibiting hormone, Releasing hormone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Releasing hormone, Releasing hormone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Releasing hormone, Inhibiting hormone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Both are systemic nutrient catalysts</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'NCERT Page 240: GnRH stimulates pituitary synthesis and release of gonadotrophins (releasing), while somatostatin inhibits the release of growth hormone (inhibiting).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Through which physiological pathway do hypothalamic regulatory hormones reach and control the anterior pituitary gland?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Direct axonal axonal transport down the infundibular stalk</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Portal circulatory system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) General systemic arterial circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) Cerebrospinal fluid diffusion</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'NCERT Page 240: These hormones reach the pituitary gland through a portal circulatory system and regulate the functions of the anterior pituitary.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. The posterior pituitary gland is under what kind of regulation by the hypothalamus?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Feedback inhibition portal regulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Indirect portal circulatory loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) Direct neural regulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) Localized paracrine diffusion mechanism</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'C', 'NCERT Page 240: The posterior pituitary is under the direct neural regulation of the hypothalamus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.2 The Pituitary Gland</h3>
+            
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. Name the bony cavity of the skull within which the pituitary gland is lodged.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Foramen magnum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Sella tursica</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Cribriform plate</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Glenoid cavity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'B', 'NCERT Page 241, Section 19.2.2: The pituitary gland is located in a bony cavity called sella tursica.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Anatomically, the pituitary is divided into:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) Pars distalis and Pars intermedia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) Adenohypophysis and Neurohypophysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) Pars nervosa and Infundibulum stalk</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) Corpus callosum and Pineal stalk</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'B', 'NCERT Page 241: It is divided anatomically into an adenohypophysis and a neurohypophysis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. Which two portions constitute the adenohypophysis region?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) Pars distalis and Pars nervosa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) Pars distalis and Pars intermedia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) Pars intermedia and Neurohypophysis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) Adeno-cortex and Medullary cords</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'B', 'NCERT Page 241: Adenohypophysis consists of two portions, pars distalis and pars intermedia.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Which region of the pituitary is commonly referred to as the anterior pituitary?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Pars nervosa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Pars intermedia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Pars distalis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Neurohypophysis</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'C', 'NCERT Page 241: The pars distalis region of pituitary is commonly called anterior pituitary.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Identify the statement that correctly represents the relationship of pars intermedia in humans.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) It is a highly developed separate lobe secreting multiple tropic hormones.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) It is completely absent from embryonic life onwards.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) It is almost merged with pars distalis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) It is merged directly with neurohypophysis to store vasopressin.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'C', 'NCERT Page 241: In humans, the pars intermedia is almost merged with pars distalis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. Where are the hormones oxytocin and vasopressin ACTUALLY synthesised?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) Pars nervosa / Posterior Pituitary</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) Pars intermedia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) Pineal gland</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'B', 'NCERT Page 241: Oxytocin and vasopressin are actually synthesised by the hypothalamus and are transported axonally to neurohypophysis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. Excess secretion of growth hormone in adults, especially in middle age, causes severe facial disfigurement called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) Gigantism</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) Acromegaly</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) Cretinism</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) Addison's disease</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'NCERT Page 241: Excess secretion of growth hormone in adults especially in middle age can result in severe disfigurement (especially of the face) called Acromegaly.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Which pituitary hormone regulates the growth of the mammary glands and the formation of milk within them?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Oxytocin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Prolactin (PRL)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Luteinizing hormone (LH)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Progesterone</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'NCERT Page 241: Prolactin regulates the growth of the mammary glands and formation of milk in them.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. ACTH stimulates the synthesis and secretion of which specific class of steroid hormones from the adrenal cortex?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) Mineralocorticoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) Androgens</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) Glucocorticoids</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) Catecholamines</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'C', 'NCERT Page 241: ACTH stimulates the synthesis and secretion of steroid hormones called glucocorticoids from the adrenal cortex.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. In males, LH and FSH respectively regulate:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Spermatogenesis, Leydig cell development</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Synthesis/secretion of androgens from testis, Spermatogenesis (along with androgens)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) High pitch of voice, muscular atrophy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Melanin production, calcium levels</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'B', 'NCERT Page 241: In males, LH stimulates synthesis and secretion of androgens from testis. FSH and androgens regulate spermatogenesis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. What is the specific role of LH and FSH in females?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) LH stimulates milk secretion; FSH causes uterine breakdown.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) LH induces ovulation of fully mature graafian follicles & maintains corpus luteum; FSH stimulates growth/development of ovarian follicles.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) LH causes regression of corpus luteum; FSH prevents follicle development.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Both act identically on melanocytes to alter pigmentation during pregnancy.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'B', 'NCERT Page 241: In females, LH induces ovulation of fully mature follicles (graafian follicles) and maintains the corpus luteum... FSH stimulates growth and development of the ovarian follicles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Melanocyte stimulating hormone (MSH) is secreted specifically by which part of the pituitary?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Pars distalis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) Pars nervosa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Pars intermedia</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Hypothalamic stalk cells</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'C', 'NCERT Page 241: Pars intermedia secretes only one hormone called melanocyte stimulating hormone (MSH).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. In females, which hormone acts on the smooth muscles of the body to stimulate a vigorous contraction of the uterus at child birth?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Vasopressin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Prolactin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Oxytocin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Progesterone</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'C', 'NCERT Page 242: Oxytocin acts on the smooth muscles... in females, it stimulates a vigorous contraction of uterus at the time of child birth.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. By what mechanism does Vasopressin / Anti-diuretic Hormone (ADH) prevent diuresis?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Decreasing glomerular filtration rate globally.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Stimulating resorption of water and electrolytes by the distal tubules of the kidney.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Excreting excess sodium into the Henle’s loop loop.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) Constricting the urinary bladder walls directly.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'B', 'NCERT Page 242: Vasopressin acts mainly at the kidney and stimulates resorption of water and electrolytes by the distal tubules and thereby reduces loss of water through urine.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. An impairment affecting synthesis or release of ADH results in a condition characterized by severe dehydration known as:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) Diabetes Mellitus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) Diabetes Insipidus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) Bright's disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) Addison's disease</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'B', 'NCERT Page 242: Diminished ability of the kidney to conserve water leading to water loss and dehydration is known as Diabetes Insipidus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.3 & 19.2.4 The Pineal Gland & Thyroid Gland</h3>
+            
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Where is the pineal gland located, and what major hormone does it secrete?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Ventral side of midbrain; Melanin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Dorsal side of forebrain; Melatonin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) In a bony cavity behind sternum; Thymosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Ventral side of diencephalon; Serotonin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'B', 'NCERT Page 242, Section 19.2.3: The pineal gland is located on the dorsal side of forebrain. Pineal secretes a hormone called melatonin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. Which of the following biological processes is influenced by melatonin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) Only sleep-wake cycle and body temperature</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) Metabolism, pigmentation, and menstrual cycle only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) Sleep-wake cycle, body temperature, metabolism, pigmentation, menstrual cycle, and defense capability</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) Blood pressure and glucose homeostasis exclusively</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'C', 'NCERT Page 242: Melatonin helps maintain sleep-wake cycle, body temperature, and influences metabolism, pigmentation, the menstrual cycle as well as our defense capability.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. The two lobes of the thyroid gland are interconnected across the trachea with a thin flap of connective tissue called:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Henle's loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Isthmus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Stalk</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Infundibulum</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'B', 'NCERT Page 242, Section 19.2.4: Both the lobes are interconnected with a thin flap of connective tissue called isthmus.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. Structurally, the thyroid gland is composed of:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) Only follicular cells enclosing no cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) Follicles and stromal tissues</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Macrophages and cords</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Chromaffin cells and cortex layers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'NCERT Page 242: The thyroid gland is composed of follicles and stromal tissues.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. What are the correct chemical names for the two principal thyroid hormones T4 and T3?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Tetraiodothyronine (thyroxine) and Triiodothyronine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Triiodothyronine (thyroxine) and Diiodothyronine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Thyrocalcitonin and Thyronine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Tyrosine-4 and Tyrosine-3 derivatives</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'A', 'NCERT Page 242: These follicular cells synthesise two hormones: tetraiodothyronine or thyroxine (T4) and triiodothyronine (T3).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. Hypothryoidism during pregnancy causes a condition in the growing baby called cretinism. Which of the following is NOT a feature of cretinism?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Stunted growth and mental retardation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Low intelligence quotient and abnormal skin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Protrusion of eyeballs and increased BMR</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Deaf-mutism</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'C', 'NCERT Pages 242-243: Cretinism includes stunted growth, mental retardation, low IQ, abnormal skin, deaf-mutism. Protrusion of eyeballs is a feature of hyperthyroidism (Graves\' disease).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. Exophthalmic goitre (Graves' disease) is characterized clinically by which group of symptoms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) Stunted growth, deaf-mutism, regular menses.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) Enlargement of thyroid gland, protrusion of eyeballs, increased basal metabolic rate, and weight loss.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) Acute muscle weakness, hyperpigmentation of skin, weight gain.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) Decreased BMR, hypocalcemia, bradycardia.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'B', 'NCERT Page 243: Exophthalmic goitre is a form of hyperthyroidism, characterised by enlargement of the thyroid gland, protrusion of the eyeballs, increased basal metabolic rate, and weight loss.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. Which statement correctly encapsulates the key physiological roles of thyroid hormones?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) Regulate BMR, support RBC formation, control carbohydrate/protein/fat metabolism, and influence water/electrolyte balance.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) Inhibit RBC formation and elevate blood calcium levels solely.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Regulate T-lymphocyte differentiation exclusively.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Suppress metabolic expenditure during stressful conditions.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'A', 'NCERT Page 243: Thyroid hormones regulate BMR, support RBC formation, control metabolism of macronutrients, and maintain water/electrolyte balance.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. What type of hormone is thyrocalcitonin (TCT), and what is its specific effect on blood calcium?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Steroid hormone; increases blood calcium levels.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Protein hormone; regulates (decreases) blood calcium levels.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Amino acid derivative; absorbs calcium into bones exclusively.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Intracellular receptor; triggers hypophosphatemia.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'NCERT Page 243: Thyroid gland secretes a protein hormone called thyrocalcitonin (TCT) which regulates blood calcium levels.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.5 & 19.2.6 Parathyroid Gland & Thymus</h3>
+            
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. Specify the exact location and total number of parathyroid glands present in humans.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Two glands; on the ventral side of the trachea.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Four glands; present on the back side of the thyroid gland, one pair each in the two lobes.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Four glands; scattered uniformly throughout the stromal connective tissue of the neck.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Eight glands; embedded entirely inside the thymus gland.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'NCERT Page 243, Section 19.2.5: In humans, four parathyroid glands are present on the back side of the thyroid gland, one pair each in the two lobes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. By which functional pathways does Parathyroid Hormone (PTH) maximize blood Ca2+ levels?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Stimulates bone resorption (dissolution/demineralisation) only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) Stimulates reabsorption of Ca2+ by renal tubules only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Increases Ca2+ absorption from digested food only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) All of the above (bone resorption, renal tubule reabsorption, and digested food absorption).</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'D', 'NCERT Page 243: PTH acts on bones (resorption), stimulates renal reabsorption of Ca2+, and increases Ca2+ absorption from digested food. Thus, it is a hypercalcemic hormone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Which pair of hormones play a dynamic antagonistic role in maintaining calcium balance in the body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Thyroxine and Triiodothyronine</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Insulin and Glucagon</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) TCT (Thyrocalcitonin) and PTH (Parathyroid Hormone)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Adrenaline and Cortisol</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'C', 'NCERT Page 243: Along with TCT, PTH plays a significant role in calcium balance in the body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. Identify the location of the thymus gland in the human body.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Dorsal side of the forebrain behind the sella tursica.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Lobular structure located between lungs behind sternum on the ventral side of aorta.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Enclosed completely within the connective tissue flap of the thyroid isthmus.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Anterior pole of both kidneys.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'B', 'NCERT Page 243, Section 19.2.6: The thymus gland is a lobular structure located between lungs behind sternum on the ventral side of aorta.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. What are the specific dual immunological roles executed by thymosins?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Differentiation of T-lymphocytes (cell-mediated immunity) and promotion of antibody production (humoral immunity).</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) RBC formation and microglial cell maturation.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Suppressing inflammatory reactions and decreasing overall basal metabolic rate.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Reabsorbing electrolytes and eliminating circulating autoantigens.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'A', 'NCERT Page 243: Thymosins play a major role in the differentiation of T-lymphocytes, which provide cell-mediated immunity. In addition, thymosins promote production of antibodies to provide humoral immunity.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. What age-related changes occur in the thymus gland, and what is its direct impact on immunity?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) It hypertrophies, leading to autoimmune hypersensitivity.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) It degenerates in old individuals, resulting in decreased thymosin production and weak immune responses.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) It calcifies to enhance bone calcium reserves.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) It completely transforms into an exocrine secretory structure.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'B', 'NCERT Page 243: Thymus is degenerated in old individuals resulting in a decreased production of thymosins. As a result, the immune responses of old persons become weak.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.7 Adrenal Gland</h3>
+            
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. Identify the two distinct tissue regions composing the pair of adrenal glands located at the anterior part of each kidney.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Islets and Stromal cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Centrally located adrenal medulla, and outer adrenal cortex</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Pars distalis and Pars nervosa units</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Follicular zones and parafollicular cords</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'NCERT Page 244, Section 19.2.7: The centrally located tissue is called the adrenal medulla, and outside this lies the adrenal cortex.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Underproduction of hormones by the adrenal cortex alters carbohydrate metabolism, causing acute weakness and fatigue leading to:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) Diabetes Insipidus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) Graves' disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) Addison's disease</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) Acromegaly</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'C', 'NCERT Page 244: Underproduction of hormones by the adrenal cortex alters carbohydrate metabolism causing acute weakness and fatigue leading to a disease called Addison\'s disease.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Which hormones are together classified as catecholamines?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Cortisol and Aldosterone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Adrenaline (epinephrine) and Noradrenaline (norepinephrine)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Insulin and Glucagon</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Estrogen and Progesterone</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'NCERT Page 244: The adrenal medulla secretes two hormones called adrenaline or epinephrine and noradrenaline or norepinephrine. These are commonly called as catecholamines.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Which of the following is NOT a physiological effect of catecholamines?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Increased alertness, pupillary dilation, piloerection, and sweating.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Increased heart beat, strength of heart contraction, and rate of respiration.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Acceleration of glycogenesis to minimize circulating glucose concentration.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Breakdown of lipids and proteins.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'C', 'NCERT Pages 244-245: Catecholamines stimulate the breakdown of glycogen (glycogenolysis) resulting in an increased concentration of glucose in blood, not glycogenesis.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Chronologically map the three concentric layers of the adrenal cortex from the inside out.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Zona glomerulosa -> Zona fasciculata -> Zona reticularis</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Zona reticularis -> Zona fasciculata -> Zona glomerulosa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) Zona fasciculata -> Zona reticularis -> Zona glomerulosa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) Zona glomerulosa -> Zona reticularis -> Zona fasciculata</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'NCERT Page 245: The adrenal cortex can be divided into three layers, called zona reticularis (inner layer), zona fasciculata (middle layer) and zona glomerulosa (outer layer).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. Identify the primary glucocorticoid and the primary mineralocorticoid produced by the human body.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Epinephrine and Noradrenaline</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Cortisol and Aldosterone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Estradiol and Testosterone</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Thymosin and Calcitonin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'NCERT Page 245: In our body, cortisol is the main glucocorticoid. Aldosterone is the main mineralocorticoid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Glucocorticoids perform which group of metabolic actions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Stimulate glycogenesis and promote cellular amino acid uptake.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Stimulate gluconeogenesis, lipolysis, and proteolysis; and inhibit cellular uptake/utilisation of amino acids.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Lower blood glucose concentration by depositing fat into adipocytes.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Increase T-lymphocyte differentiation exclusively.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'B', 'NCERT Page 245: Glucocorticoids stimulate gluconeogenesis, lipolysis and proteolysis; and inhibit cellular uptake and utilisation of amino acids.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. Beyond carbohydrate metabolism, what supplementary roles are served by Cortisol?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Decreases RBC production and induces inflammatory reactions.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Maintains cardiovascular system, kidney functions, produces anti-inflammatory reactions, suppresses immune response, and stimulates RBC production.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Causes water retention via distal tubules exclusively.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Stimulates growth of axial hair during early childhood.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'B', 'NCERT Page 245: Cortisol is involved in maintaining cardiovascular system and kidney functions; produces anti-inflammatory reactions, suppresses immune responses, and stimulates RBC production.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. Specify the precise target action of Aldosterone.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Acts on hepatocytes to store glycogen.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Acts at the renal tubules to stimulate reabsorption of Na+ and water, and excretion of K+ and phosphate ions.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Stimulates bone dissolution to elevate blood phosphate concentration.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Directly elevates cardiac output via paracrine feedback loop.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'NCERT Page 245: Aldosterone acts mainly at the renal tubules and stimulates the reabsorption of Na+ and water and excretion of K+ and phosphate ions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.8 Pancreas</h3>
+            
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Why is the pancreas classified as a composite gland?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) It consists of both structural follicles and stromal tissue.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) It acts as both an exocrine and an endocrine gland.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) It is active during both fetal development and old age.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) It secretes both steroid and amino acid derivative hormones.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'B', 'NCERT Page 245, Section 19.2.8: Pancreas is a composite gland which acts as both exocrine and endocrine gland.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Quantify the relative presence of 'Islets of Langerhans' in a normal human pancreas.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) 10 to 20 million, accounting for 50% of the tissue.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) 1 to 2 million, representing only 1 to 2 per cent of the total pancreatic tissue.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) 50,000 cells total, localized inside the pancreatic duct lines.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Highly variable, disappearing completely with advanced age.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'NCERT Page 245: There are about 1 to 2 million Islets of Langerhans in a normal human pancreas representing only 1 to 2 per cent of the pancreatic tissue.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. State the respective secretory outputs of the alpha and beta cells of the Islets of Langerhans.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Alpha cells secrete insulin, beta cells secrete glucagon.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Alpha cells secrete glucagon, beta cells secrete insulin.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Alpha cells secrete somatostatin, beta cells secrete cortisol.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Both cells secrete identical prohormones.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'B', 'NCERT Page 245: The alpha-cells secrete a hormone called glucagon, while the beta-cells secrete insulin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Why is glucagon defined as a hyperglycemic hormone?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) It converts serum glucose to fat deposits.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) It acts on liver cells to stimulate glycogenolysis and gluconeogenesis, while reducing cellular glucose uptake/utilisation.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) It acts exclusively on muscle cells to trigger rapid glycolysis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) It prevents excretion of glucose via distal tubules.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'NCERT Page 245: Glucagon acts on liver cells (hepatocytes) stimulating glycogenolysis and gluconeogenesis, and reduces cellular glucose uptake and utilisation, causing hyperglycemia.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. By what primary target tissue actions does Insulin produce hypoglycemia?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Inhibiting fat digestion in the small intestine.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Acting on hepatocytes and adipocytes to enhance cellular glucose uptake/utilisation, and stimulating glycogenesis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Forcing immediate excretion of blood sugar through the urinary bladder.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Converting raw proteins into complex storage carbs.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'NCERT Pages 245-246: Insulin acts mainly on hepatocytes and adipocytes, enhancing cellular glucose uptake and utilisation. It also stimulates conversion of glucose to glycogen (glycogenesis).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. Prolonged hyperglycemia leading to diabetes mellitus is characteristically associated with:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Complete conservation of water and profound hypercalcemia.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Loss of glucose through urine and formation of harmful compounds known as ketone bodies.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) Protrusion of eyeballs and progressive facial disfigurement.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) Weakening of humoral immunity pathways solely.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'B', 'NCERT Page 246: Diabetes mellitus is associated with loss of glucose through urine and formation of harmful compounds known as ketone bodies.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.2.9 & 19.2.10 Testis & Ovary</h3>
+            
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. Name the specific cells in the testis that produce androgens (primarily testosterone), and state their location.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) Sertoli cells located within the lumen of seminiferous tubules.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) Leydig cells or interstitial cells, located in the intertubular spaces.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) Macrophages present in the scrotal sac linings.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) Epithelial follicular lining blocks.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'NCERT Page 246, Section 19.2.9: The Leydig cells or interstitial cells, which are present in the intertubular spaces produce a group of hormones called androgens mainly testosterone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. Beyond spermatogenesis and accessory sex organ regulation, what systemic metabolic effect is produced by androgens?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Catabolic effects on lipid structures.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Anabolic (synthetic) effects on protein and carbohydrate metabolism.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Selective feedback suppression of erythropoiesis.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Inducing high pitch of voice at puberty.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'NCERT Page 246: Androgens produce anabolic (synthetic) effects on protein and carbohydrate metabolism.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. In females, what are the primary secretory sites for estrogen and progesterone within the ovary?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) Estrogen is secreted by corpus luteum, progesterone by growing follicles.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) Estrogen is synthesised/secreted mainly by growing ovarian follicles; progesterone is secreted mainly by the corpus luteum.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) Both hormones are produced concurrently by stromal connective tissues only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) Estrogen is produced exclusively after menopause settles.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'B', 'NCERT Page 246, Section 19.2.10: The estrogen is synthesised and secreted mainly by the growing ovarian follicles. After ovulation, the ruptured follicle is converted to a structure called corpus luteum, which secretes mainly progesterone.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. What specific target effects are exerted by Progesterone on the female mammary glands?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Induces rapid atrophy of storage ducts.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Stimulates the formation of alveoli (sac-like structures which store milk) and milk secretion.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Converts mammary tissue into steroid producing follicles.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Restricts blood flow to minimize lactation volume.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'NCERT Page 247: Progesterone acts on the mammary glands and stimulates the formation of alveoli (sac-like structures which store milk) and milk secretion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.3 Hormones of Heart, Kidney and Gastrointestinal Tract</h3>
+            
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. Which peptide hormone is secreted by the atrial wall of the heart, and what is its dynamic effect on blood pressure?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Erythropoietin; elevates systemic pressure.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Atrial Natriuretic Factor (ANF); decreases blood pressure via dilation of blood vessels.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Gastrin; induces vasoconstriction.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Secretin; regulates myocardial cellular division loops.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'NCERT Page 247, Section 19.3: The atrial wall of our heart secretes a very important peptide hormone called atrial natriuretic factor (ANF), which decreases blood pressure by causing dilation of blood vessels.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. Name the hormone produced by the juxtaglomerular (JG) cells of the kidney, along with its specific role.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) Angiotensinogen; restricts urine concentration.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) Erythropoietin; stimulates erythropoiesis (formation of RBC).</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) Aldosterone; stimulates potassium resorption.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Renin; acts as a localized second messenger molecule directly.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'NCERT Page 247: The juxtaglomerular cells of kidney produce a peptide hormone called erythropoietin which stimulates erythropoiesis (formation of RBC).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Map the target actions for the major GI tract hormones: Gastrin and Secretin.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) Gastrin stimulates water release; Secretin releases pepsinogen.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) Gastrin acts on gastric glands to stimulate HCl and pepsinogen secretion; Secretin acts on exocrine pancreas to stimulate water and bicarbonate ion secretion.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) Both hormones act systematically on gallbladder to release thick bile juice extracts.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) Gastrin inhibits overall stomach motility patterns completely.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'NCERT Page 247: Gastrin acts on gastric glands and stimulates secretion of HCl and pepsinogen. Secretin acts on exocrine pancreas and stimulates water and bicarbonate ion secretion.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. What are the specific physiological target actions of Cholecystokinin (CCK) and Gastric Inhibitory Peptide (GIP)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) CCK triggers HCl storage; GIP accelerates stomach movement parameters.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) CCK acts on both pancreas and gall bladder to stimulate pancreatic enzymes and bile juice secretion; GIP inhibits gastric secretion and motility.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) CCK acts strictly as a cellular growth factor; GIP releases bicarbonate minerals into saliva.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) Both hormones function to amplify cardiac output indices during feeding sequences.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'B', 'NCERT Page 247: CCK acts on both pancreas and gall bladder to stimulate secretion of pancreatic enzymes and bile juice, respectively. GIP inhibits gastric secretion and motility.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">19.4 Mechanism of Hormone Action</h3>
+            
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Classify hormone receptors based on their specific intracellular topography.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) All receptors are localized exclusively on external plasma membranes.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Membrane-bound receptors (on target cell membrane) and Intracellular receptors (inside target cells, mostly nuclear receptors).</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Free floating cytoplasmic transport catalysts only.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Extracellular matrix trapping nets.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'NCERT Page 247, Section 19.4: Receptors on cell membrane are membrane-bound receptors, and receptors present inside target cells are intracellular receptors, mostly nuclear.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. Based on the textbook's precise chemical classification, match these categories with their accurate exemplars:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Peptide/Protein: Cortisol; Steroid: Insulin.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Peptide/Protein: Insulin, glucagon, pituitary/hypothalamic hormones; Steroids: Cortisol, testosterone, estradiol, progesterone; Iodothyronines: Thyroid hormones; Amino-acid derivatives: Epinephrine.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Amino-acid derivatives: Testosterone; Iodothyronines: Epinephrine.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Steroids: All hormones originating from pituitary structures.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'B', 'NCERT Page 248: Classifications are: (i) peptide, polypeptide, protein (insulin, glucagon, pituitary/hypothalamic), (ii) steroids (cortisol, testosterone, estradiol, progesterone), (iii) iodothyronines (thyroid), (iv) amino-acid derivatives (epinephrine).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. How do water-soluble hormones (e.g., peptide hormones interacting with membrane-bound receptors) modify target cell physiology?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) They pass freely through phospholipid barriers and bind straight to DNA strands.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) They do not enter the target cell, but generate second messengers (e.g., cyclic AMP, IP3, Ca++) which regulate cellular metabolism.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) They break down membrane integrity via localized enzymatic digestion sequences.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) They function as absolute external co-enzymes within serum lines.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'NCERT Page 248: Hormones interacting with membrane-bound receptors normally do not enter the target cell, but generate second messengers (cyclic AMP, IP3, Ca++) which regulate metabolism.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. Specify the absolute mechanistic sequence of lipid-soluble hormones like steroids and iodothyronines.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) They bind to membrane-bound receptors and initiate Cyclic AMP cascades.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) They interact with intracellular receptors to regulate gene expression or chromosome function by the interaction of the hormone-receptor complex with the genome.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) They degrade nuclear membranes rapidly to increase chromosome mutation indices.</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) They behave exclusively as paracrine factors within adjacent tissues.</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'NCERT Page 248: Hormones interacting with intracellular receptors mostly regulate gene expression or chromosome function by the interaction of hormone-receptor complex with the genome.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 66</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: #27ae60;">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: #cb4335;">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook standards.
+    </footer>
+
+    <script>
+        // Comprehensive state management matching single-file architecture
+        const totalQuestions = 66;
+        const userStates = {}; // key: questionId, value: { attempted: true, isCorrect: boolean }
+
+        function checkAnswer(qId, correctLetter, rationaleText) {
+            // Abort if question state is already locked
+            if (userStates[qId] && userStates[qId].attempted) {
+                return;
+            }
+
+            // Fetch chosen radio input elements
+            const options = document.getElementsByName('q' + qId);
+            let selectedValue = null;
+            let selectedRadio = null;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedValue = options[i].value;
+                    selectedRadio = options[i];
+                    break;
+                }
+            }
+
+            // Validation step: abort if user clicked submit without highlighting an option
+            if (!selectedValue) {
+                alert("Please select an answer choice option before submitting!");
+                return;
+            }
+
+            // Lock the current state elements completely (prevent repetitive updates)
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+                // Style parent item elements dynamically
+                const parentLi = options[i].closest('.option-item');
+                if (options[i].value === correctLetter) {
+                    parentLi.classList.add('option-correct');
+                }
+            }
+
+            // Disable submit button element inside current block
+            const currentBlock = document.getElementById('qblock-' + qId);
+            const submitBtn = currentBlock.querySelector('.submit-btn');
+            if (submitBtn) submitBtn.disabled = true;
+
+            const isCorrect = (selectedValue === correctLetter);
+            if (!isCorrect) {
+                if (selectedRadio) {
+                    selectedRadio.closest('.option-item').classList.add('option-incorrect');
+                }
+            }
+
+            // Record choice metrics to states dictionary object
+            userStates[qId] = {
+                attempted: true,
+                isCorrect: isCorrect
+            };
+
+            // Display customized localization feedback validation block
+            const feedbackBox = document.getElementById('feedback-' + qId);
+            feedbackBox.style.display = "block";
+            if (isCorrect) {
+                feedbackBox.style.backgroundColor = "var(--correct-bg)";
+                feedbackBox.style.color = "var(--primary-color)";
+                feedbackBox.style.borderLeft = "4px solid var(--correct-color)";
+                feedbackBox.innerHTML = `<strong>🟢 CORRECT! [+4 Marks]</strong><br>${rationaleText}`;
+            } else {
+                feedbackBox.style.backgroundColor = "var(--incorrect-bg)";
+                feedbackBox.style.color = "#78281f";
+                feedbackBox.style.borderLeft = "4px solid var(--incorrect-color)";
+                feedbackBox.innerHTML = `<strong>🔴 INCORRECT! [-1 Mark] (Your choice: ${selectedValue} | Correct choice: ${correctLetter})</strong><br>${rationaleText}`;
+            }
+
+            // Recalculate global leaderboard parameters sequentially
+            computeScoreboard();
+        }
+
+        function computeScoreboard() {
+            let attemptedCount = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+
+            for (let qId in userStates) {
+                if (userStates[qId].attempted) {
+                    attemptedCount++;
+                    if (userStates[qId].isCorrect) {
+                        correctCount++;
+                    } else {
+                        incorrectCount++;
+                    }
+                }
+            }
+
+            // Compute net markings database using standard criteria: [+4 Correct] & [-1 Incorrect]
+            const netScore = (correctCount * 4) - (incorrectCount * 1);
+
+            // Export current strings directly out to interface tracker items
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            document.getElementById('stat-score').innerText = `${netScore} Marks`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Education - Body Fluids and Circulation Exhaustive Quiz</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #2c7a65;
+            --accent-color: #00a896;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --correct-color: #27ae60;
+            --correct-bg: #e8f8f0;
+            --incorrect-color: #cb4335;
+            --incorrect-bg: #fdedec;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .rules-card {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .rules-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-container {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .question-block {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            transition: border 0.3s ease, background-color 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .option-item {
+            padding: 0.6rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .option-item label {
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-item input[type="radio"] {
+            transform: scale(1.1);
+            accent-color: var(--secondary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .submit-btn:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* Result Classes generated via JavaScript */
+        .opt-correct {
+            border-color: var(--correct-color) !important;
+            background-color: var(--correct-bg) !important;
+            font-weight: 600;
+        }
+
+        .opt-incorrect {
+            border-color: var(--incorrect-color) !important;
+            background-color: var(--incorrect-bg) !important;
+        }
+
+        /* Score Dashboard - NEET Rigor Box */
+        .score-dashboard {
+            position: fixed;
+            right: 20px;
+            top: 120px;
+            width: 220px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        .score-dashboard h4 {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .score-metric {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .score-total {
+            border-top: 1px dashed #cbd5e1;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        #stat-score {
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 1200px) {
+            .score-dashboard {
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                right: 0;
+                width: 100%;
+                border-radius: 0;
+                border: none;
+                border-top: 3px solid var(--primary-color);
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+                padding: 0.5rem 1rem;
+                box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            }
+            .score-dashboard h4 {
+                display: none;
+            }
+            .score-metric {
+                margin-bottom: 0;
+                gap: 5px;
+            }
+            .score-total {
+                border-top: none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+            body {
+                padding-bottom: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>INTERACTIVE EDUCATION</h1>
+        <h2>By DR. SHOBHIT SAXENA</h2>
+        <div style="margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 0.4rem 1.2rem; border-radius: 20px;">
+            Chapter 15 - Body Fluids and Circulation: Complete Line-by-Line Database
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="rules-card">
+            <h3>Exhaustive Line-by-Line Review Database</h3>
+            <p>Every conceptual assertion within the text has been systematically isolated into a testing prompt. Assessment is instantaneous upon submitting an individual question block. Marking Scheme: <strong>+4 Marks</strong> for every correct entry, <strong>-1 Mark</strong> for errors.</p>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">Chapter Introduction</h3>
+            
+            <div class="question-block" id="qblock-1">
+                <div class="question-text">Q1. Why must waste or harmful substances produced by living cells be removed continuously?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q1" value="A"> A) To maintain cellular structure shape</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="B"> B) For healthy functioning of tissues</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="C"> C) To preserve systemic body heat</label></li>
+                    <li class="option-item"><label><input type="radio" name="q1" value="D"> D) For reducing the fluid volume requirements</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(1, 'B', 'According to the text, waste or harmful substances have to be removed continuously for the healthy functioning of tissues.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-1"></div>
+            </div>
+
+            <div class="question-block" id="qblock-2">
+                <div class="question-text">Q2. Which structural mechanism is utilized by simple organisms like sponges and coelenterates to facilitate substance exchange?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q2" value="A"> A) Closed vascular branching vessels</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="B"> B) Special fluids packed with formed elements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="C"> C) Circulation of water from surroundings through body cavities</label></li>
+                    <li class="option-item"><label><input type="radio" name="q2" value="D"> D) Specialized lymphatic drainage tubules</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(2, 'C', 'Simple organisms like sponges and coelenterates circulate water from their surroundings through their body cavities to facilitate cells to exchange substances.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-2"></div>
+            </div>
+
+            <div class="question-block" id="qblock-3">
+                <div class="question-text">Q3. Beside blood, which other body fluid helps in the transport of certain substances in higher organisms?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Synovial fluid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Lymph</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Hemolymph</label></li>
+                    <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Cerebrospinal fluid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(3, 'B', 'The text mentions that another body fluid, lymph, also helps in the transport of certain substances.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-3"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.1.1 Plasma</h3>
+
+            <div class="question-block" id="qblock-4">
+                <div class="question-text">Q4. Plasma is a straw-coloured, viscous fluid that constitutes nearly what percentage of the blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q4" value="A"> A) 45 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="B"> B) 90 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="C"> C) 55 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q4" value="D"> D) 65 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(4, 'C', 'Plasma constitutes nearly 55 per cent of the blood volume.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-4"></div>
+            </div>
+
+            <div class="question-block" id="qblock-5">
+                <div class="question-text">Q5. Water accounts for ________ percent of plasma, while proteins contribute ________ percent of it.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q5" value="A"> A) 55%, 45%</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="B"> B) 90-92%, 6-8%</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="C"> C) 60-65%, 20-25%</label></li>
+                    <li class="option-item"><label><input type="radio" name="q5" value="D"> D) 80%, 20%</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(5, 'B', 'The textbook notes that 90-92 per cent of plasma is water and proteins contribute 6-8 per cent of it.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-5"></div>
+            </div>
+
+            <div class="question-block" id="qblock-6">
+                <div class="question-text">Q6. Which of the following sets correctly describes the major proteins present in plasma?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q6" value="A"> A) Collagen, Elastin, Myosin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="B"> B) Fibrinogen, Globulins, Albumins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="C"> C) Hemoglobin, Heparin, Serotonin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q6" value="D"> D) Thrombokinase, Prothrombin, Actomyosin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(6, 'B', 'Fibrinogen, globulins, and albumins are explicitly named as the major proteins of plasma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-6"></div>
+            </div>
+
+            <div class="question-block" id="qblock-7">
+                <div class="question-text">Q7. Match the plasma protein with its principal physiological role:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q7" value="A"> A) Fibrinogen-Defense, Globulin-Clotting, Albumin-Osmotic Balance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="B"> B) Fibrinogen-Osmotic Balance, Globulin-Clotting, Albumin-Defense</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="C"> C) Fibrinogen-Clotting, Globulin-Defense mechanisms, Albumin-Osmotic balance</label></li>
+                    <li class="option-item"><label><input type="radio" name="q7" value="D"> D) Fibrinogen-Defense, Globulin-Osmotic Balance, Albumin-Clotting</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(7, 'C', 'Fibrinogens are needed for clotting, globulins are involved in defense mechanisms, and albumins help in osmotic balance.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-7"></div>
+            </div>
+
+            <div class="question-block" id="qblock-8">
+                <div class="question-text">Q8. Which specific list of minerals is stated to be present in small amounts in human plasma?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q8" value="A"> A) Fe, Cu, Zn, Mn</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="B"> B) Na+, Ca++, Mg++, HCO3-, Cl-</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="C"> C) K+, I-, PO4---, SO4--</label></li>
+                    <li class="option-item"><label><input type="radio" name="q8" value="D"> D) NH4+, Al+++, Fe+++, F-</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(8, 'B', 'The text mentions small amounts of minerals like Na, Ca++, Mg, HCO3-, Cl-, etc., are present.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-8"></div>
+            </div>
+
+            <div class="question-block" id="qblock-9">
+                <div class="question-text">Q9. Why are organic nutrients like glucose, amino acids, and lipids always present in the plasma?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q9" value="A"> A) Because they act as clotting catalysts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="B"> B) Because they are always in transit in the body</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="C"> C) To maintain plasma color structure</label></li>
+                    <li class="option-item"><label><input type="radio" name="q9" value="D"> D) They are synthesized exclusively by plasma proteins</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(9, 'B', 'Glucose, amino acids, lipids, etc., are present in the plasma as they are always in transit in the body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-9"></div>
+            </div>
+
+            <div class="question-block" id="qblock-10">
+                <div class="question-text">Q10. What is plasma termed when it completely lacks the factors required for coagulation/clotting?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q10" value="A"> A) Lymph</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="B"> B) Interstitial fluid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="C"> C) Serum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q10" value="D"> D) Viscous matrix</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(10, 'C', 'The textbook states: \"Plasma without the clotting factors is called serum.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-10"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.1.2 Formed Elements</h3>
+
+            <div class="question-block" id="qblock-11">
+                <div class="question-text">Q11. Collectively, what percentage of blood is accounted for by the formed elements?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q11" value="A"> A) 55 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="B"> B) 45 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="C"> C) 60 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q11" value="D"> D) 35 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(11, 'B', 'Erythrocytes, leucocytes and platelets form the formed elements and constitute nearly 45 per cent of blood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-11"></div>
+            </div>
+
+            <div class="question-block" id="qblock-12">
+                <div class="question-text">Q12. What is the average number of RBCs present per cubic millimeter (mm⁻³) of blood in a healthy adult man?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q12" value="A"> A) 1.5 million to 3.5 million</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="B"> B) 6000 to 8000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="C"> C) 5 millions to 5.5 millions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q12" value="D"> D) 12 to 16 millions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(12, 'C', 'A healthy adult man has, on an average, 5 millions to 5.5 millions of RBCs mm⁻³ of blood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-12"></div>
+            </div>
+
+            <div class="question-block" id="qblock-13">
+                <div class="question-text">Q13. Where are erythrocytes uniquely formed in adult humans?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q13" value="A"> A) Yellow bone marrow</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="B"> B) Spleen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="C"> C) Red bone marrow</label></li>
+                    <li class="option-item"><label><input type="radio" name="q13" value="D"> D) Megakaryocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(13, 'C', 'The text confirms: \"RBCs are formed in the red bone marrow in the adults.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-13"></div>
+            </div>
+
+            <div class="question-block" id="qblock-14">
+                <div class="question-text">Q14. Which two structural morphological properties are characteristic of mammalian RBCs?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q14" value="A"> A) Nucleated and spherical</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="B"> B) Devoid of nucleus and biconcave shape</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="C"> C) Multinucleated and irregular shape</label></li>
+                    <li class="option-item"><label><input type="radio" name="q14" value="D"> D) Nucleated and biconvex shape</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(14, 'B', 'RBCs are devoid of nucleus in most of the mammals and are biconcave in shape.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-14"></div>
+            </div>
+
+            <div class="question-block" id="qblock-15">
+                <div class="question-text">Q15. What quantity of hemoglobin is typically present in every 100 ml of blood of a healthy individual?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q15" value="A"> A) 5 - 5.5 gms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="B"> B) 6 - 8 gms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="C"> C) 12 - 16 gms</label></li>
+                    <li class="option-item"><label><input type="radio" name="q15" value="D"> D) 60 - 65 gms</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(15, 'C', 'A healthy individual has 12-16 gms of haemoglobin in every 100 ml of blood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-15"></div>
+            </div>
+
+            <div class="question-block" id="qblock-16">
+                <div class="question-text">Q16. What is the average lifespan of RBCs, and where are they destroyed?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q16" value="A"> A) 100 days; Red bone marrow</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="B"> B) 120 days; Spleen</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="C"> C) 60 days; Liver</label></li>
+                    <li class="option-item"><label><input type="radio" name="q16" value="D"> D) 150 days; Megakaryocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(16, 'B', 'RBCs have an average life span of 120 days after which they are destroyed in the spleen (graveyard of RBCs).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-16"></div>
+            </div>
+
+            <div class="question-block" id="qblock-17">
+                <div class="question-text">Q17. Why are leucocytes completely colourless?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q17" value="A"> A) Due to the absence of a nucleus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="B"> B) Due to the lack of haemoglobin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="C"> C) Due to high concentration of lipid fragments</label></li>
+                    <li class="option-item"><label><input type="radio" name="q17" value="D"> D) Due to their short life span</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(17, 'B', 'Leucocytes are also known as white blood cells (WBC) as they are colourless due to the lack of haemoglobin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-17"></div>
+            </div>
+
+            <div class="question-block" id="qblock-18">
+                <div class="question-text">Q18. What is the average quantitative distribution of Leucocytes per cubic millimeter of blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q18" value="A"> A) 5,000,00 to 5,500,00</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="B"> B) 6000 - 8000 mm³</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="C"> C) 1,500,00 - 3,500,00</label></li>
+                    <li class="option-item"><label><input type="radio" name="q18" value="D"> D) 20 - 25 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(18, 'B', 'The text states that leucocytes are nucleated and relatively lesser in number, which averages 6000-8000 mm³ of blood.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-18"></div>
+            </div>
+
+            <div class="question-block" id="qblock-19">
+                <div class="question-text">Q19. Identify the correct sub-classification groups of white blood cells into granulocytes and agranulocytes:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q19" value="A"> A) Granulocytes: Lymphocytes, Monocytes; Agranulocytes: Neutrophils, Eosinophils, Basophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="B"> B) Granulocytes: Neutrophils, Lymphocytes; Agranulocytes: Monocytes, Eosinophils, Basophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="C"> C) Granulocytes: Neutrophils, Eosinophils, Basophils; Agranulocytes: Lymphocytes, Monocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q19" value="D"> D) Granulocytes: Megakaryocytes, Thrombocytes; Agranulocytes: Leucocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(19, 'C', 'Neutrophils, eosinophils, and basophils are granulocytes, while lymphocytes and monocytes are agranulocytes.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-19"></div>
+            </div>
+
+            <div class="question-block" id="qblock-20">
+                <div class="question-text">Q20. Which cell type is the most abundant and which is the least abundant among total WBCs?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q20" value="A"> A) Most: Monocytes; Least: Lymphocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="B"> B) Most: Neutrophils; Least: Basophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="C"> C) Most: Eosinophils; Least: Neutrophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q20" value="D"> D) Most: Lymphocytes; Least: Monocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(20, 'B', 'Neutrophils are the most abundant cells (60-65%) and basophils are the least (0.5-1%) among total WBCs.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-20"></div>
+            </div>
+
+            <div class="question-block" id="qblock-21">
+                <div class="question-text">Q21. Which two types of white blood cells act as phagocytic cells that destroy foreign organisms entering the body?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q21" value="A"> A) Basophils and Eosinophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="B"> B) B and T lymphocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="C"> C) Neutrophils and monocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q21" value="D"> D) Megakaryocytes and Platelets</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(21, 'C', 'Neutrophils and monocytes (6-8 per cent) are phagocytic cells which destroy foreign organisms entering the body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-21"></div>
+            </div>
+
+            <div class="question-block" id="qblock-22">
+                <div class="question-text">Q22. What chemical substances are secreted by basophils, and what is their functional involvement?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q22" value="A"> A) Antibodies; for agglutination of antigens</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="B"> B) Histamine, serotonin, heparin; involved in inflammatory reactions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="C"> C) Hemoglobin and Fibrinogen; involved in gas delivery</label></li>
+                    <li class="option-item"><label><input type="radio" name="q22" value="D"> D) Thrombokinase enzyme; involved in clot cascade</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(22, 'B', 'Basophils secrete histamine, serotonin, heparin, etc., and are involved in inflammatory reactions.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-22"></div>
+            </div>
+
+            <div class="question-block" id="qblock-23">
+                <div class="question-text">Q23. Which leukocyte group forms 2-3 per cent of total WBCs, resists infections, and is associated with allergic reactions?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q23" value="A"> A) Neutrophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="B"> B) Monocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="C"> C) Eosinophils</label></li>
+                    <li class="option-item"><label><input type="radio" name="q23" value="D"> D) B lymphocytes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(23, 'C', 'The text says: \"Eosinophils (2-3 per cent) resist infections and are also associated with allergic reactions.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-23"></div>
+            </div>
+
+            <div class="question-block" id="qblock-24">
+                <div class="question-text">Q24. Lymphocytes constitute ________ percent of total white blood cells and are divided into ________ forms.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q24" value="A"> A) 60-65%; Granular and Agranular</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="B"> B) 6-8%; Phagocytic and Non-phagocytic</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="C"> C) 20-25%; 'B' and 'T'</label></li>
+                    <li class="option-item"><label><input type="radio" name="q24" value="D"> D) 0.5-1%; Inactive and Active</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(24, 'C', 'Lymphocytes (20-25 per cent) are of two major types \'B\' and \'T\' forms.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-24"></div>
+            </div>
+
+            <div class="question-block" id="qblock-25">
+                <div class="question-text">Q25. Platelets (thrombocytes) are cell fragments derived from which special cells in the bone marrow?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q25" value="A"> A) Erythroblasts</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="B"> B) Purkinje cells</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="C"> C) Megakaryocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q25" value="D"> D) Monocyte progenitors</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(25, 'C', 'Platelets also called thrombocytes, are cell fragments produced from megakaryocytes (special cells in the bone marrow).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-25"></div>
+            </div>
+
+            <div class="question-block" id="qblock-26">
+                <div class="question-text">Q26. What is the normal baseline concentration range of platelets per cubic millimeter of human blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q26" value="A"> A) 6,000 - 8,000</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="B"> B) 1,500,00 - 3,500,00</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="C"> C) 5,000,00 - 5,500,00</label></li>
+                    <li class="option-item"><label><input type="radio" name="q26" value="D"> D) 12,000 - 16,000</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(26, 'B', 'Blood normally contains 1,500,00-3,500,00 platelets mm⁻³.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-26"></div>
+            </div>
+
+            <div class="question-block" id="qblock-27">
+                <div class="question-text">Q27. What pathological consequence occurs due to a significant reduction in the number of blood platelets?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q27" value="A"> A) Suppression of all active immune responses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="B"> B) Clumping and immediate destruction of healthy mammalian RBCs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="C"> C) Clotting disorders leading to excessive loss of blood from the body</label></li>
+                    <li class="option-item"><label><input type="radio" name="q27" value="D"> D) Immediate cessation of red bone marrow activity</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(27, 'C', 'A reduction in platelet number can lead to clotting disorders which will lead to excessive loss of blood from the body.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-27"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.1.3 Blood Groups (ABO & Rh)</h3>
+
+            <div class="question-block" id="qblock-28">
+                <div class="question-text">Q28. The categorization of the ABO blood grouping system is determined by the presence or absence of two surface antigens on the RBCs named:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q28" value="A"> A) anti-A and anti-B</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="B"> B) A and B</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="C"> C) Rh positive and Rh negative</label></li>
+                    <li class="option-item"><label><input type="radio" name="q28" value="D"> D) Alpha and Beta</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(28, 'B', 'ABO grouping is based on the presence or absence of two surface antigens on the RBCs namely A and B.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-28"></div>
+            </div>
+
+            <div class="question-block" id="qblock-29">
+                <div class="question-text">Q29. According to Table 15.1, what antigens are present on RBCs and what antibodies are in the plasma of blood group 'AB'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q29" value="A"> A) Antigens: nil; Antibodies: anti-A, B</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="B"> B) Antigens: A, B; Antibodies: anti-A, B</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="C"> C) Antigens: A, B; Antibodies: nil</label></li>
+                    <li class="option-item"><label><input type="radio" name="q29" value="D"> D) Antigens: A; Antibodies: anti-B</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(29, 'C', 'Table 15.1 shows that Blood Group AB has antigens \'A, B\' on RBCs and \'nil\' antibodies in the plasma.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-29"></div>
+            </div>
+
+            <div class="question-block" id="qblock-30">
+                <div class="question-text">Q30. Why are group 'O' blood individuals designated as 'universal donors'?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q30" value="A"> A) Because they have no antibodies in their plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="B"> B) Because their blood can be donated to persons with any other blood group due to absence of A and B surface antigens</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="C"> C) Because they have both A and B antigens on their RBC surface</label></li>
+                    <li class="option-item"><label><input type="radio" name="q30" value="D"> D) Because they match perfectly with the Rhesus monkey antigen pattern</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(30, 'B', 'Group \'O\' blood can be donated to persons with any other blood group because it lacks surface antigens (nil on RBC), making them universal donors.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-30"></div>
+            </div>
+
+            <div class="question-block" id="qblock-31">
+                <div class="question-text">Q31. Approximately what percentage of human individuals possess the Rh antigen on the surface of their RBCs?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q31" value="A"> A) 20 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="B"> B) 55 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="C"> C) 80 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q31" value="D"> D) 45 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(31, 'C', 'The text mentions that the Rh antigen is observed on the surface of RBCs of majority (nearly 80 per cent) of humans.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-31"></div>
+            </div>
+
+            <div class="question-block" id="qblock-32">
+                <div class="question-text">Q32. In erythroblastosis foetalis, why are the maternal and foetal blood systems safely separated during the first pregnancy?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q32" value="A"> A) By the thick muscular interventricular septum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="B"> B) By the presence of anti-Rh antibodies</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="C"> C) Because they are well separated by the placenta</label></li>
+                    <li class="option-item"><label><input type="radio" name="q32" value="D"> D) Due to lack of active clotting factors in the foetus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(32, 'C', 'Rh antigens of the foetus do not get exposed to the Rh-ve blood of the mother in the first pregnancy as the two bloods are well separated by the placenta.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-32"></div>
+            </div>
+
+            <div class="question-block" id="qblock-33">
+                <div class="question-text">Q33. What severe clinical presentation can occur in a subsequent Rh+ve foetus if maternal Rh antibodies leak into its blood?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q33" value="A"> A) Inflammatory basophil degradation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="B"> B) Severe anaemia and jaundice</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="C"> C) Complete loss of megakaryocytes</label></li>
+                    <li class="option-item"><label><input type="radio" name="q33" value="D"> D) Immediate transformation into a myogenic condition</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(33, 'B', 'The text specifies that destruction of foetal RBCs could be fatal or could cause severe anaemia and jaundice to the baby.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-33"></div>
+            </div>
+
+            <div class="question-block" id="qblock-34">
+                <div class="question-text">Q34. How can the occurrence of erythroblastosis foetalis be successfully avoided in medical practice?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q34" value="A"> A) Transfusing group O blood into the placenta during gestation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="B"> B) Administering anti-Rh antibodies to the mother immediately after the delivery of the first child</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="C"> C) Removing the spleen of the mother before a subsequent pregnancy</label></li>
+                    <li class="option-item"><label><input type="radio" name="q34" value="D"> D) Injecting thrombokinase complex directly to the foetus</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(34, 'B', 'This condition can be avoided by administering anti-Rh antibodies to the mother immediately after the delivery of the first child.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-34"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.1.4 Coagulation of Blood</h3>
+
+            <div class="question-block" id="qblock-35">
+                <div class="question-text">Q35. What is the dark reddish brown scum formed at the site of an injury comprised of?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q35" value="A"> A) Pure collections of inactive serum albumins</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="B"> B) A network of threads called fibrins in which dead and damaged formed elements are trapped</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="C"> C) Concentrated minerals like Ca++ and Na+ ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q35" value="D"> D) Accumulations of active lymphocytes and basophils</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(35, 'B', 'The scum is a clot or coagulam formed mainly of a network of threads called fibrins in which dead and damaged formed elements of blood are trapped.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-35"></div>
+            </div>
+
+            <div class="question-block" id="qblock-36">
+                <div class="question-text">Q36. Fibrins are formed by the conversion of inactive fibrinogens in the plasma by which specific active enzyme?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q36" value="A"> A) Prothrombin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="B"> B) Thrombokinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="C"> C) Thrombin</label></li>
+                    <li class="option-item"><label><input type="radio" name="q36" value="D"> D) Serotonin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(36, 'C', 'Fibrins are formed by the conversion of inactive fibrinogens in the plasma by the enzyme thrombin.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-36"></div>
+            </div>
+
+            <div class="question-block" id="qblock-37">
+                <div class="question-text">Q37. What specific catalytic enzyme complex is mandatory for the conversion of inactive prothrombin into active thrombin?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q37" value="A"> A) Fibrinogenase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="B"> B) Thrombokinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="C"> C) Heparinase</label></li>
+                    <li class="option-item"><label><input type="radio" name="q37" value="D"> D) Angiotensin</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(37, 'B', 'Thrombins are formed from prothrombin. An enzyme complex, thrombokinase, is required for this reaction.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-37"></div>
+            </div>
+
+            <div class="question-block" id="qblock-38">
+                <div class="question-text">Q38. The linked enzymic reactions forming the thrombokinase complex are collectively known as a:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q38" value="A"> A) Homeostatic circle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="B"> B) Transit mechanism</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="C"> C) Cascade process</label></li>
+                    <li class="option-item"><label><input type="radio" name="q38" value="D"> D) Myogenic cycle</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(38, 'C', 'The text mentions this complex is formed by a series of linked enzymic reactions (cascade process).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-38"></div>
+            </div>
+
+            <div class="question-block" id="qblock-39">
+                <div class="question-text">Q39. Which metal ions play a crucial, highlighted role in the biochemical pathways of blood clotting?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q39" value="A"> A) Sodium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="B"> B) Magnesium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="C"> C) Calcium ions</label></li>
+                    <li class="option-item"><label><input type="radio" name="q39" value="D"> D) Iron ions</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(39, 'C', 'The textbook clearly states: \"Calcium ions play a very important role in clotting.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-39"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.2 Lymph (Tissue Fluid)</h3>
+
+            <div class="question-block" id="qblock-40">
+                <div class="question-text">Q40. As blood passes through tissue capillaries, what substances are left behind inside the blood vessels?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q40" value="A"> A) Small water-soluble minerals and glucose</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="B"> B) Larger proteins and most of the formed elements</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="C"> C) Only oxygen and dissolved carbon dioxide molecules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q40" value="D"> D) Inactive histamine and heparin packages</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(40, 'B', 'The fluid moves out into the spaces leaving the larger proteins and most of the formed elements in the blood vessels.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-40"></div>
+            </div>
+
+            <div class="question-block" id="qblock-41">
+                <div class="question-text">Q41. Which of the following is true regarding the mineral distribution of interstitial fluid?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q41" value="A"> A) It lacks sodium and chloride entirely</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="B"> B) It has the same mineral distribution as that in plasma</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="C"> C) It matches the dense hemoglobin composition of RBCs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q41" value="D"> D) It is completely unique and lacks any mineral trace</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(41, 'B', 'The textbook states: \"It has the same mineral distribution as that in plasma.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-41"></div>
+            </div>
+
+            <div class="question-block" id="qblock-42">
+                <div class="question-text">Q42. Dietary fats are absorbed through lymph specifically in which structures present in the intestinal villi?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q42" value="A"> A) Purkinje tubules</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="B"> B) Lacteals</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="C"> C) Sinuses</label></li>
+                    <li class="option-item"><label><input type="radio" name="q42" value="D"> D) Branching venules</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(42, 'B', 'The text states: \"Fats are absorbed through lymph in the lacteals present in the intestinal villi.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-42"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.3 Circulatory Pathways (Comparative Account)</h3>
+
+            <div class="question-block" id="qblock-43">
+                <div class="question-text">Q43. Which taxonomic groups of animals possess an open circulatory system involving blood flow into spaces called sinuses?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q43" value="A"> A) Annelids and Chordates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="B"> B) Arthropods and Molluscs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="C"> C) Sponges and Coelenterates</label></li>
+                    <li class="option-item"><label><input type="radio" name="q43" value="D"> D) Amphibians and Reptiles</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(43, 'B', 'Open circulatory system is present in arthropods and molluscs in which blood pumped by the heart passes through large vessels into open spaces or body cavities called sinuses.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-43"></div>
+            </div>
+
+            <div class="question-block" id="qblock-44">
+                <div class="question-text">Q44. Why is a closed circulatory pattern functionally considered to be more advantageous?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q44" value="A"> A) Because it allows blood to pool directly inside tissue gaps</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="B"> B) Because the flow of fluid can be more precisely regulated</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="C"> C) It completely eliminates the need for muscular atria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q44" value="D"> D) It permits the mixing of oxygenated and deoxygenated pathways</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(44, 'B', 'This pattern is considered to be more advantageous as the flow of fluid can be more precisely regulated.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-44"></div>
+            </div>
+
+            <div class="question-block" id="qblock-45">
+                <div class="question-text">Q45. Match the vertebrate group with its corresponding heart chamber count:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q45" value="A"> A) Fishes-3 chambers; Amphibians-4 chambers; Birds-2 chambers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="B"> B) Fishes-2 chambers; Amphibians-3 chambers; Crocodiles-4 chambers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="C"> C) Fishes-4 chambers; Reptiles-2 chambers; Mammals-3 chambers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q45" value="D"> D) Fishes-2 chambers; Reptiles-4 chambers; Birds-3 chambers</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(45, 'B', 'Fishes have 2 chambers, amphibians/reptiles have 3 chambers, while crocodiles, birds, and mammals possess a 4-chambered heart.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-45"></div>
+            </div>
+
+            <div class="question-block" id="qblock-46">
+                <div class="question-text">Q46. Which pattern of circulation is exhibited by amphibians and reptiles where mixed blood is pumped out from a single ventricle?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q46" value="A"> A) Single circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="B"> B) Complete double circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="C"> C) Incomplete double circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q46" value="D"> D) Open systemic sinus pathway</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(46, 'C', 'In amphibians and reptiles, blood gets mixed up in the single ventricle which pumps out mixed blood, a pattern known as incomplete double circulation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-46"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.3.1 Human Circulatory System (Anatomy)</h3>
+
+            <div class="question-block" id="qblock-47">
+                <div class="question-text">Q47. From which embryonic germ layer is the human heart derived, and where is it anatomically situated?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q47" value="A"> A) Ectodermally derived; abdominal cavity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="B"> B) Endodermally derived; cranial workspace</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="C"> C) Mesodermally derived; thoracic cavity in between the two lungs</label></li>
+                    <li class="option-item"><label><input type="radio" name="q47" value="D"> D) Mesodermally derived; behind the intestinal villi</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(47, 'C', 'Heart, the mesodermally derived organ, is situated in the thoracic cavity, in between the two lungs, slightly tilted to the left.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-47"></div>
+            </div>
+
+            <div class="question-block" id="qblock-48">
+                <div class="question-text">Q48. The double-walled membranous bag protecting the human heart is called the ________, enclosing the ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q48" value="A"> A) Pleura; pleural fluid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="B"> B) Pericardium; pericardial fluid</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="C"> C) Atrio-ventricular septum; nodal serum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q48" value="D"> D) Tunica externa; collagen fluid</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(48, 'B', 'The heart is protected by a double walled membranous bag, pericardium, enclosing the pericardial fluid.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-48"></div>
+            </div>
+
+            <div class="question-block" id="qblock-49">
+                <div class="question-text">Q49. Name the muscular structures/septa that separate the right/left atria and left/right ventricles respectively:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q49" value="A"> A) Thick inter-atrial septum and thin inter-ventricular septum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="B"> B) Fibrous atrio-ventricular septum only</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="C"> C) Thin muscular inter-atrial septum and thick-walled inter-ventricular septum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q49" value="D"> D) Tunica media and tunica intima</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(49, 'C', 'A thin, muscular wall called the inter-atrial septum separates the atria, whereas a thick-walled, the inter-ventricular septum, separates the ventricles.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-49"></div>
+            </div>
+
+            <div class="question-block" id="qblock-50">
+                <div class="question-text">Q50. Identify the anatomical locations of the tricuspid and bicuspid (mitral) valves in the human heart:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q50" value="A"> A) Tricuspid: opening of left ventricle into aorta; Bicuspid: opening of right ventricle into pulmonary artery</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="B"> B) Tricuspid: between right atrium and right ventricle; Bicuspid: between left atrium and left ventricle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="C"> C) Tricuspid: upper corner of right atrium; Bicuspid: lower corner of right atrium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q50" value="D"> D) Both are located exclusively within the pulmonary vein exits</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(50, 'B', 'The opening between right atrium and right ventricle is guarded by the tricuspid valve, whereas a bicuspid or mitral valve guards the opening between left atrium and left ventricle.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-50"></div>
+            </div>
+
+            <div class="question-block" id="qblock-51">
+                <div class="question-text">Q51. What specific structures guard the exits where ventricles empty into the pulmonary artery and aorta?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q51" value="A"> A) Tricuspid flaps</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="B"> B) Mitral fibrous cords</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="C"> C) Semilunar valves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q51" value="D"> D) Purkinje nodes</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(51, 'C', 'The openings of the right and the left ventricles into the pulmonary artery and the aorta respectively are provided with the semilunar valves.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-51"></div>
+            </div>
+
+            <div class="question-block" id="qblock-52">
+                <div class="question-text">Q52. Specify the locations of the Sino-atrial node (SAN) and Atrio-ventricular node (AVN) within the right atrium:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q52" value="A"> A) SAN: lower left corner; AVN: right upper corner</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="B"> B) SAN: right upper corner; AVN: lower left corner close to the atrio-ventricular septum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="C"> C) SAN: inside the left atrium; AVN: inside the interventricular septum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q52" value="D"> D) Both nodes are spread uniformly across the ventricular apex base</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(52, 'B', 'SAN is present in the right upper corner of the right atrium. AVN is seen in the lower left corner of the right atrium close to the atrio-ventricular septum.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-52"></div>
+            </div>
+
+            <div class="question-block" id="qblock-53">
+                <div class="question-text">Q53. Why is the sino-atrial node (SAN) uniquely designated as the "pacemaker" of the heart?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q53" value="A"> A) Because it is the only muscle block that lacks autoexcitability</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="B"> B) Because it generates the maximum number of action potentials (70-75 min⁻¹) and maintains rhythmic contractile activity</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="C"> C) Because it converts mechanical sound waves into the 'dub' heartbeat sound</label></li>
+                    <li class="option-item"><label><input type="radio" name="q53" value="D"> D) Because it directly opens the semilunar valves during joint diastole</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(53, 'B', 'The SAN can generate the maximum number of action potentials, i.e., 70-75 min⁻¹, and is responsible for initiating and maintaining the rhythmic contractile activity of the heart. Hence, it is called the pacemaker.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-53"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.3.2 Cardiac Cycle</h3>
+
+            <div class="question-block" id="qblock-54">
+                <div class="question-text">Q54. To begin a cycle, when all four chambers are in joint diastole, what is the opening/closure state of the valves?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q54" value="A"> A) Tricuspid and bicuspid open; Semilunar closed</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="B"> B) Tricuspid and bicuspid closed; Semilunar open</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="C"> C) All valves inside the muscular chambers are completely open</label></li>
+                    <li class="option-item"><label><input type="radio" name="q54" value="D"> D) All valves inside the muscular chambers are tightly closed</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(54, 'A', 'During joint diastole, the tricuspid and bicuspid valves are open, while the semilunar valves are closed.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-54"></div>
+            </div>
+
+            <div class="question-block" id="qblock-55">
+                <div class="question-text">Q55. By what approximate percentage does atrial systole increase the total flow of blood into the ventricles?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q55" value="A"> A) 55 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="B"> B) 30 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="C"> C) 45 per cent</label></li>
+                    <li class="option-item"><label><input type="radio" name="q55" value="D"> D) 70 per cent</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(55, 'B', 'Atrial systole increases the flow of blood into the ventricles by about 30 per cent.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-55"></div>
+            </div>
+
+            <div class="question-block" id="qblock-56">
+                <div class="question-text">Q56. What causes the definitive closure of the tricuspid and bicuspid valves early during ventricular systole?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q56" value="A"> A) Action potentials generated directly by the Purkinje fibers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="B"> B) Increased ventricular pressure due to attempted backflow of blood into atria</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="C"> C) Direct hormonal stimulation from the adrenal medulla</label></li>
+                    <li class="option-item"><label><input type="radio" name="q56" value="D"> D) Falling pressure inside the systemic dorsal aorta</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(56, 'B', 'Ventricular systole increases ventricular pressure causing the closure of tricuspid and bicuspid valves due to attempted backflow of blood into the atria.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-56"></div>
+            </div>
+
+            <div class="question-block" id="qblock-57">
+                <div class="question-text">Q57. Based on a standard heart rate of 72 beats per minute, what is the exact calculated duration of a single cardiac cycle?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q57" value="A"> A) 1.0 second</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="B"> B) 0.5 seconds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="C"> C) 0.8 seconds</label></li>
+                    <li class="option-item"><label><input type="radio" name="q57" value="D"> D) 1.2 seconds</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(57, 'C', 'It could be deduced that the duration of a cardiac cycle is 0.8 seconds (60 seconds / 72 beats).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-57"></div>
+            </div>
+
+            <div class="question-block" id="qblock-58">
+                <div class="question-text">Q58. Define stroke volume and calculate the baseline average cardiac output for a healthy individual:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q58" value="A"> A) Stroke volume: 50 mL; Cardiac output: 3500 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="B"> B) Stroke volume: 70 mL; Cardiac output: ~5000 mL or 5 litres</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="C"> C) Stroke volume: 100 mL; Cardiac output: 7200 mL</label></li>
+                    <li class="option-item"><label><input type="radio" name="q58" value="D"> D) Stroke volume: 12-16 mL; Cardiac output: 1000 mL</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(58, 'B', 'Each ventricle pumps out approx 70 mL of blood (stroke volume). Stroke volume multiplied by heart rate gives cardiac output, which averages ~5000 mL or 5 litres.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-58"></div>
+            </div>
+
+            <div class="question-block" id="qblock-59">
+                <div class="question-text">Q59. The first heart sound (lub) is associated with ________, whereas the second heart sound (dub) is associated with ________.</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q59" value="A"> A) Opening of AV valves; Closing of Semilunar valves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="B"> B) Closure of tricuspid and bicuspid valves; Closure of semilunar valves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="C"> C) Atrial contraction spark; Ventricular contraction wave</label></li>
+                    <li class="option-item"><label><input type="radio" name="q59" value="D"> D) Closure of semilunar valves; Closure of tricuspid and bicuspid valves</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(59, 'B', 'The first heart sound (lub) is associated with the closure of the tricuspid and bicuspid valves whereas the second heart sound (dub) is associated with the closure of the semilunar valves.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-59"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.3.3 Electrocardiograph (ECG)</h3>
+
+            <div class="question-block" id="qblock-60">
+                <div class="question-text">Q60. To register a standard baseline ECG, what is the exact configuration of the three mandatory electrical leads attached to the patient?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q60" value="A"> A) One to each shoulder and one to the chest region</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="B"> B) One to each wrist and one to the left ankle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="C"> C) One to each ankle and one to the right wrist</label></li>
+                    <li class="option-item"><label><input type="radio" name="q60" value="D"> D) Three leads wrapped closely surrounding the chest wall cage</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(60, 'B', 'A patient is connected to the machine with three electrical leads (one to each wrist and to the left ankle) that continuously monitor heart activity.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-60"></div>
+            </div>
+
+            <div class="question-block" id="qblock-61">
+                <div class="question-text">Q61. Match the specific ECG deflection waves to their correct matching electrical events:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q61" value="A"> A) P-wave: Ventricular contraction; QRS: Atrial excitation; T-wave: Joint diastole</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="B"> B) P-wave: Depolarisation of atria; QRS complex: Depolarisation of ventricles; T-wave: Repolarisation of ventricles</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="C"> C) P-wave: Repolarisation of atria; QRS: Repolarisation of ventricles; T-wave: Depolarisation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q61" value="D"> D) P-wave: SAN excitation; QRS complex: AVN division; T-wave: Purkinje reset</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(61, 'B', 'P-wave represents depolarisation of atria; QRS represents depolarisation of ventricles; T-wave represents return of ventricles to normal state (repolarisation).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-61"></div>
+            </div>
+
+            <div class="question-block" id="qblock-62">
+                <div class="question-text">Q62. What structural feature marks the end of the physiological ventricular systole on an ECG printout?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q62" value="A"> A) The start of the P-wave wave</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="B"> B) The lowest point of the Q drop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="C"> C) The end of the T-wave</label></li>
+                    <li class="option-item"><label><input type="radio" name="q62" value="D"> D) The peak height of the R vector wave</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(62, 'C', 'The text explicitly asserts: \"The end of the T-wave marks the end of systole.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-62"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.4 Double Circulation & Vascular Anatomy</h3>
+
+            <div class="question-block" id="qblock-63">
+                <div class="question-text">Q63. Name the three fundamental tissue layers configuring human arteries and veins from inner to outer:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q63" value="A"> A) Tunica externa, Tunica media, Tunica intima</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="B"> B) Tunica intima (squamous endothelium), Tunica media (smooth muscle/elastic fibers), Tunica externa (fibrous connective tissue with collagen)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="C"> C) Collagen lining, Myogenic layer, Pericardium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q63" value="D"> D) Squamous epithelium, Purkinje layer, Sinus wall</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(63, 'B', 'Each artery/vein consists of an inner tunica intima, a middle tunica media, and an external tunica externa as detailed on Page 9.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-63"></div>
+            </div>
+
+            <div class="question-block" id="qblock-64">
+                <div class="question-text">Q64. Which layer is comparatively thin in human veins when structurally compared to human arteries?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q64" value="A"> A) Tunica intima</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="B"> B) Tunica media</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="C"> C) Tunica externa</label></li>
+                    <li class="option-item"><label><input type="radio" name="q64" value="D"> D) Pericardium layer</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(64, 'B', 'The text mentions: \"The tunica media is comparatively thin in the veins (Figure 15.4).\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-64"></div>
+            </div>
+
+            <div class="question-block" id="qblock-65">
+                <div class="question-text">Q65. Trace the pathway of human pulmonary circulation:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q65" value="A"> A) Left Ventricle -> Aorta -> Tissues -> Vena Cava -> Right Atrium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="B"> B) Right Ventricle -> Pulmonary Artery -> Lungs -> Pulmonary Veins -> Left Atrium</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="C"> C) Intestine -> Hepatic Portal Vein -> Liver -> Systemic Circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q65" value="D"> D) Right Atrium -> AV Node -> Bundle of His -> Ventricles</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(65, 'B', 'Deoxygenated blood pumped into the pulmonary artery passes to the lungs, and oxygenated blood is carried by pulmonary veins to the left atrium, constituting pulmonary circulation.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-65"></div>
+            </div>
+
+            <div class="question-block" id="qblock-66">
+                <div class="question-text">Q66. What is the unique vascular connection existing between the human digestive tract and the liver?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q66" value="A"> A) Coronary system circulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="B"> B) Hepatic portal system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="C"> C) Lymphatic interstitial link</label></li>
+                    <li class="option-item"><label><input type="radio" name="q66" value="D"> D) Pulmonary-systemic shunt</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(66, 'B', 'A unique vascular connection exists between the digestive tract and liver called hepatic portal system. The hepatic portal vein carries blood from intestine to liver.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-66"></div>
+            </div>
+
+            <div class="question-block" id="qblock-67">
+                <div class="question-text">Q67. What system of blood vessels is uniquely present exclusively for circulation to and from the cardiac musculature?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q67" value="A"> A) Hepatic venous system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="B"> B) Coronary system</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="C"> C) Nodal tissue loop</label></li>
+                    <li class="option-item"><label><input type="radio" name="q67" value="D"> D) Portal tract network</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(67, 'B', 'The text confirms: \"A special coronary system of blood vessels is present in our body exclusively for the circulation of blood to and from the cardiac musculature.\"')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-67"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.5 Regulation of Cardiac Activity</h3>
+
+            <div class="question-block" id="qblock-68">
+                <div class="question-text">Q68. Why is the human heart scientifically classified as "myogenic"?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q68" value="A"> A) Because its activities are entirely dependent on somatic nerves</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="B"> B) Because normal activities of the heart are regulated intrinsically (auto-regulated by specialized nodal musculature)</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="C"> C) Because it requires external hormones to initiate any cycle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q68" value="D"> D) Because it lacks a neural moderation center in the brain</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(68, 'B', 'Normal activities of the heart are regulated intrinsically, i.e., auto regulated by specialised muscles (nodal tissue), hence the heart is called myogenic.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-68"></div>
+            </div>
+
+            <div class="question-block" id="qblock-69">
+                <div class="question-text">Q69. Where is the special neural center that can moderate cardiac function through the Autonomic Nervous System (ANS) located?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q69" value="A"> A) Cerebellum</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="B"> B) Medulla oblongata</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="C"> C) Hypothalamus</label></li>
+                    <li class="option-item"><label><input type="radio" name="q69" value="D"> D) Thoracic spinal horn</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(69, 'B', 'A special neural centre in the medulla oblangata can moderate the cardiac function through autonomic nervous system (ANS).')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-69"></div>
+            </div>
+
+            <div class="question-block" id="qblock-70">
+                <div class="question-text">Q70. Contrast the actions of Sympathetic and Parasympathetic neural signals on cardiac metrics:</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q70" value="A"> A) Sympathetic decreases heart rate; Parasympathetic increases cardiac output</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="B"> B) Sympathetic increases heart rate/contraction strength/cardiac output; Parasympathetic decreases heart rate/conduction speed/cardiac output</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="C"> C) Sympathetic alters only atria; Parasympathetic acts only on Purkinje fibers</label></li>
+                    <li class="option-item"><label><input type="radio" name="q70" value="D"> D) Both networks work identically to increase cardiac output via adrenal hormones</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(70, 'B', 'Sympathetic nerves increase heart rate, strength of contraction, and output. Parasympathetic signals decrease heart rate, speed of conduction, and output.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-70"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title">15.6 Disorders of Circulatory System</h3>
+
+            <div class="question-block" id="qblock-71">
+                <div class="question-text">Q71. What diagnostic pressure threshold values obtained upon repeated checks define systemic Hypertension?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q71" value="A"> A) 120/80 mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="B"> B) 140/90 mm Hg or higher</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="C"> C) 100/50 mm Hg</label></li>
+                    <li class="option-item"><label><input type="radio" name="q71" value="D"> D) 90/60 mm Hg</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(71, 'B', 'If repeated checks of blood pressure of an individual is 140/90 (140 over 90) or higher, it shows hypertension.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-71"></div>
+            </div>
+
+            <div class="question-block" id="qblock-72">
+                <div class="question-text">Q72. What is Coronary Artery Disease (CAD) often referred to as, and what is its physiological cause?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q72" value="A"> A) Angina pectoris; caused by acute chest oxygen deficit</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="B"> B) Atherosclerosis; caused by deposits of calcium, fat, cholesterol, and fibrous tissues making the artery lumen narrower</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="C"> C) Heart failure; caused by pulmonary congestion</label></li>
+                    <li class="option-item"><label><input type="radio" name="q72" value="D"> D) Erythroblastosis; caused by Rh antibody leakage loops</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(72, 'B', 'Coronary Artery Disease (CAD), or atherosclerosis, is caused by deposits of calcium, fat, cholesterol, and fibrous tissues, which make the lumen of arteries narrower.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-72"></div>
+            </div>
+
+            <div class="question-block" id="qblock-73">
+                <div class="question-text">Q73. What clinical symptom defines Angina (Angina pectoris)?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q73" value="A"> A) Complete cessation of myocardial muscle beats</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="B"> B) A symptom of acute chest pain appearing when not enough oxygen reaches the heart muscle</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="C"> C) Congestion of the lungs accompanied by fluid leakage</label></li>
+                    <li class="option-item"><label><input type="radio" name="q73" value="D"> D) Sudden loss of all mammalian platelet fragments</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(73, 'B', 'Angina is a symptom of acute chest pain that appears when no enough oxygen is reaching the heart muscle.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-73"></div>
+            </div>
+
+            <div class="question-block" id="qblock-74">
+                <div class="question-text">Q74. What is Heart Failure defined as, and why is it sometimes called congestive heart failure?</div>
+                <ul class="options-list">
+                    <li class="option-item"><label><input type="radio" name="q74" value="A"> A) When the heart stops beating completely; because of unexpected cardiac arrest</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="B"> B) State when heart muscle is suddenly damaged by inadequate blood; because of cholesterol accumulation</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="C"> C) State when heart is not pumping blood effectively enough to meet body needs; because congestion of lungs is a main symptom</label></li>
+                    <li class="option-item"><label><input type="radio" name="q74" value="D"> D) Reduction of blood volume down to critical values; because of extreme water filtration errors</label></li>
+                </ul>
+                <button class="submit-btn" onclick="checkAnswer(74, 'C', 'Heart failure means the heart is not pumping blood effectively enough to meet the needs of the body. It is called congestive heart failure because congestion of the lungs is one of the main symptoms.')">Submit Answer</button>
+                <div class="feedback-message" id="feedback-74"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="score-dashboard" id="floating-score">
+        <h4>NEET Live Tracker</h4>
+        <div class="score-metric"><span>Attempted:</span><span id="stat-attempted">0 / 74</span></div>
+        <div class="score-metric"><span>Correct:</span><span id="stat-correct" style="color: #27ae60;">0</span></div>
+        <div class="score-metric"><span>Incorrect:</span><span id="stat-incorrect" style="color: #cb4335;">0</span></div>
+        <div class="score-metric score-total"><span>Net Score:</span><span id="stat-score">0 M</span></div>
+    </div>
+
+    <footer>
+        &copy; Copyright 2026. All Rights Reserved. Interactive Education System Portfolio, Dr. Shobhit Saxena. Content adapted line-by-line matching textbook standards.
+    </footer>
+
+    <script>
+        // Track states using a basic status map
+        const totalQuestions = 74;
+        let attemptedCount = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        const submittedQuestions = {};
+
+        function checkAnswer(qNum, correctLetter, explanationText) {
+            // Stop repeated evaluations
+            if (submittedQuestions[qNum]) return;
+
+            // Find selected option
+            const options = document.getElementsByName('q' + qNum);
+            let selectedValue = null;
+            let selectedItemElement = null;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedValue = options[i].value;
+                    selectedItemElement = options[i].closest('.option-item');
+                    break;
+                }
+            }
+
+            // Guard for empty selection click
+            if (!selectedValue) {
+                alert("Please pick an option before submitting!");
+                return;
+            }
+
+            // Lock this block
+            submittedQuestions[qNum] = true;
+            attemptedCount++;
+
+            // Disable all radio buttons and submit button for this block
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+            }
+            const block = document.getElementById('qblock-' + qNum);
+            const btn = block.querySelector('.submit-btn');
+            if (btn) btn.disabled = true;
+
+            // Highlight tracking
+            let isCorrect = (selectedValue === correctLetter);
+            
+            // Highlight all option items appropriately
+            for (let i = 0; i < options.length; i++) {
+                const item = options[i].closest('.option-item');
+                if (options[i].value === correctLetter) {
+                    item.classList.add('opt-correct');
+                } else if (options[i].checked && !isCorrect) {
+                    item.classList.add('opt-incorrect');
+                }
+            }
+
+            // Update stats
+            if (isCorrect) {
+                correctCount++;
+            } else {
+                incorrectCount++;
+            }
+
+            // Show localized text review feedback block
+            const feedbackBox = document.getElementById('feedback-' + qNum);
+            feedbackBox.style.display = 'block';
+            if (isCorrect) {
+                feedbackBox.style.backgroundColor = 'var(--correct-bg)';
+                feedbackBox.style.color = 'var(--correct-color)';
+                feedbackBox.innerHTML = `<strong>CORRECT!</strong><br>${explanationText}`;
+            } else {
+                feedbackBox.style.backgroundColor = 'var(--incorrect-bg)';
+                feedbackBox.style.color = 'var(--incorrect-color)';
+                feedbackBox.innerHTML = `<strong>INCORRECT (Selected ${selectedValue})</strong><br>Correct Option is ${correctLetter}.<br>${explanationText}`;
+            }
+
+            // Re-render live evaluation widget figures
+            document.getElementById('stat-attempted').innerText = `${attemptedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-incorrect').innerText = incorrectCount;
+            
+            // Calculate Net Score [+4 for Correct, -1 for Incorrect]
+            let netScore = (correctCount * 4) - (incorrectCount * 1);
+            document.getElementById('stat-score').innerText = `${netScore} M`;
+        }
+    </script>
+</body>
+</html>
